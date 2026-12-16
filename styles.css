@@ -48,7 +48,7 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
 /* ===== 탭 뷰 트랙 (네이버 모바일식 1:1 물림 스와이프) =====
    .stage가 가로 클리핑 창, .views가 손가락을 1:1로 따라 움직이는 트랙.
    높이는 JS가 활성 뷰 높이에 맞춰 잡아 준다(짧은 탭에서 빈 여백이 생기지 않게). */
-.stage{position:relative;overflow:clip;touch-action:pan-y pinch-zoom}
+.stage{position:relative;overflow:hidden;overflow:clip;touch-action:pan-y pinch-zoom}
 .views{
   display:flex;align-items:flex-start;gap:0;
   will-change:transform;
