@@ -199,10 +199,21 @@
 
     raftGroup.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
 
-    /* 홈에서는 숨기고, 홈→동네이야기로 넘어가는 동안 서서히 나타난다 */
-    var o = Math.max(0, Math.min(1, (c - 0.3) / 0.45));
-    raftBanner.style.opacity = o.toFixed(3);
-    raftBanner.setAttribute('aria-hidden', o > 0.5 ? 'false' : 'true');
+    /* 홈 ↔ 동네이야기(c < 1): 배너는 트랙(.views) 밖 stage에 있으므로,
+       동네이야기의 .banner-slot이 오른쪽에서 들어오고 나가는 만큼((1-c)×트랙폭) 오른쪽으로
+       옮겨 슬롯을 1:1로 따라가게 한다. c ≥ 1(동네이야기·맛집지도·준비가이드)에서는
+       translate3d(0,0,0)으로 제자리에 딱 고정 — 세 탭 사이 이동은 뗏목(.raft-group)만 움직인다. */
+    var w = (track && track.clientWidth) || (stage && stage.clientWidth) || 0;
+    var off = c < 1 ? (1 - c) * w : 0;
+    raftBanner.style.transform = off > 0.05
+      ? 'translate3d(' + off.toFixed(1) + 'px, 0, 0)'
+      : 'translate3d(0, 0, 0)';
+
+    /* 홈(c === 0)에서는 완전히 안 보이게 — 홈 화면을 덮지 않는다 */
+    var visible = c > 0;
+    raftBanner.style.opacity = visible ? '1' : '0';
+    raftBanner.style.pointerEvents = visible ? '' : 'none';
+    raftBanner.setAttribute('aria-hidden', visible ? 'false' : 'true');
 
     if (mode === 'instant') {
       void raftBanner.offsetWidth;

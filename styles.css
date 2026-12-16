@@ -179,7 +179,10 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
   position:absolute;z-index:5;pointer-events:none;
   border:1px solid var(--line);border-radius:16px;overflow:hidden;
   background:#FDFAF2;box-shadow:var(--shadow);
-  opacity:0;transition:opacity .3s ease;
+  opacity:0;
+  /* 트랙(.views)과 같은 .36s 곡선 — 탭 클릭으로 홈↔동네이야기를 오갈 때 배너가 슬롯과 나란히 미끄러진다 */
+  transition:opacity .36s cubic-bezier(.22,1,.36,1),transform .36s cubic-bezier(.22,1,.36,1);
+  will-change:transform,opacity;
 }
 /* 배너는 "창"이고, 그 안의 그림은 1200×430 비율 그래로 둔다
    (모바일: 기존 시안과 같은 160% 우측·하단 고정 / 600px+: 폭 100% 가운데) */
@@ -189,6 +192,7 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
   transition:transform .5s cubic-bezier(.22,1,.36,1);
   will-change:transform;
 }
+.raft-banner.is-dragging{transition:none}
 .raft-banner.is-dragging .raft-group{transition:none}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 1px 10px}
