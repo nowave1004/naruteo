@@ -117,7 +117,7 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
   height:150px;
   background:url("assets/hero.svg") no-repeat;
   background-size:200% auto;
-  background-position:97% 100%;
+  background-position:82% 100%;
 }
 
 /* ===== 섹션 공통 ===== */
@@ -158,8 +158,8 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
   height:112px;border:1px solid var(--line);border-radius:16px;overflow:hidden;
   margin:0 0 14px;box-shadow:var(--shadow);
   background:#FDFAF2 url("assets/board-banner.svg") no-repeat;
-  background-size:190% auto;
-  background-position:97% 100%;
+  background-size:160% auto;
+  background-position:100% 100%;
 }
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 1px 10px}
@@ -355,7 +355,8 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
   .card-excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .modal-dialog{border-radius:20px;margin:auto;padding:26px 26px 28px}
   .modal{align-items:center}
-  .board-banner{height:132px}
+  .board-banner{height:132px;background-size:cover;background-position:center 83%}
+  .hero-art{height:180px;background-size:cover;background-position:center 72%}
 }
 
 @media (min-width:960px){
@@ -376,14 +377,14 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
   .hero-wordmark{font-size:19px}
 .hero-latin{font-size:9.5px;letter-spacing:2.6px}
 .hero-eyebrow{font-size:10px;letter-spacing:3.2px;margin-bottom:13px}
-  .hero-art{height:auto;aspect-ratio:3/1;background-size:cover;background-position:center}
+  .hero-art{height:auto;aspect-ratio:1200/430;background-size:cover;background-position:center}
 
   .section-head h2{font-size:17px}
   .feed{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
   .card-title{font-size:14px}
   .card-body{padding:12px 13px 15px}
 
-  .board-banner{height:210px;background-size:cover;background-position:center 58%}
+  .board-banner{height:210px;background-size:cover;background-position:center 75%}
   .post-row{padding:14px 16px;gap:14px}
   .post-title{font-size:14.6px;-webkit-line-clamp:1}
   .post-thumb{width:64px;height:64px}
