@@ -332,12 +332,14 @@
     openModal(postHtml(p));
   }
 
-  function refreshPost(id) {
+  function refreshPost(id, focusComment) {
     var p = findPost(id);
     if (p && modal && !modal.hidden) {
       modalBody.innerHTML = postHtml(p);
-      var input = $('.comment-form input', modalBody);
-      if (input) input.focus();
+      if (focusComment) {
+        var input = $('.comment-form input', modalBody);
+        if (input) { input.focus(); }
+      }
     }
     renderBoard();
   }
@@ -523,7 +525,7 @@
       map[id] = map[id] || [];
       map[id].push({ author: store.get('naruteo.nick.v1', '') || '나', text: text, time: '방금 전' });
       store.set(KEYS.comments, map);
-      refreshPost(id);
+      refreshPost(id, true);
       return;
     }
   });
