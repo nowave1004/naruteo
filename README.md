@@ -39,6 +39,14 @@ assets/
 
 `app.js` 의 `store` 객체와 `allPosts() / commentsOf() / likeCount()` 만 바꾸면 화면 코드는 그대로 서버 게시판으로 옮길 수 있습니다.
 
+## 배포
+
+- 주소: https://nowave1004.github.io/naruteo/ (GitHub Pages, `built`)
+- 이 저장소의 Pages 소스는 **`gh-pages` 브랜치 /** 입니다. Pickle의 GitHub 연결(App)은 저장소 생성·Pages 설정 변경 권한이 없어, `gh-pages` 브랜치를 만들어 Pages를 켰습니다. `main`과 내용이 같습니다.
+- 수정할 때는 `main`과 `gh-pages` 두 브랜치에 함께 push 합니다:
+  `git push origin main && git push origin main:gh-pages`
+- 나중에 GitHub 설정(**Settings → Pages → Source: Deploy from a branch → `main` / (root)**)을 직접 바꾸면 `main`만 push해도 배포됩니다.
+
 ## 콘텐츠 기준
 
 - 준비 순서·보험·교육·추천인 코드 내용은 `research/rider-prep-sequence.md` (2026-12-15 조사, 2026-12 기준) 를 따랐습니다.
