@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="동네이야기 배너 — 통나무 뗏목을 탄 삿갓 쓴 사공과 슬림 부두">
+  <defs>
+    <linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FEFBF4"/>
+      <stop offset="0.6" stop-color="#F9F4E8"/>
+      <stop offset="1" stop-color="#F2EDE0"/>
+    </linearGradient>
+    <linearGradient id="bwater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DFE7EF"/>
+      <stop offset="1" stop-color="#C7D2E0"/>
+    </linearGradient>
+    <linearGradient id="log" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#586684"/>
+      <stop offset="1" stop-color="#33405C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bsky)"/>
+  <path d="M0 210c58-10 100-46 166-54 66-8 106 14 168 26 62 12 104-26 172-34 68-8 108 24 172 28 64 4 106-32 168-36 62-4 106 28 170 32 62 4 106-16 184-20v48H0Z" fill="#EFE8D8"/>
+  <path d="M0 240c60-8 104-36 172-40 68-4 104 22 172 26 68 4 106-22 174-26 68-4 108 24 176 26 68 2 108-18 176-24 68-6 112 18 180 20v18H0Z" fill="#E4DAC5"/>
+  <path d="M0 240h1200v60H0Z" fill="url(#bwater)"/>
+  <path d="M0 240h1200" stroke="#BBC8D7" stroke-width="1"/>
+
+  <g fill="none" stroke="#B2C1D2" stroke-linecap="round" opacity="0.65">
+    <path d="M120 268c26-6 52-6 78 0" stroke-width="1.8"/>
+    <path d="M300 288c26-6 52-6 78 0" stroke-width="1.6"/>
+    <path d="M816 282c24-6 48-6 72 0" stroke-width="1.6"/>
+    <path d="M1010 272c22-5 44-5 66 0" stroke-width="1.5"/>
+  </g>
+
+  <g>
+    <path d="M930 240h260v9H930Z" fill="#25314B"/>
+    <path d="M930 240h260v3H930Z" fill="#3C4B69"/>
+    <g fill="#25314B">
+      <rect x="952" y="249" width="8" height="42" rx="2"/>
+      <rect x="1030" y="249" width="8" height="42" rx="2"/>
+      <rect x="1108" y="249" width="8" height="42" rx="2"/>
+      <rect x="1170" y="249" width="8" height="42" rx="2"/>
+      <rect x="1166" y="200" width="7" height="46" rx="3"/>
+    </g>
+    <g stroke="#CBD6E4" stroke-width="2" opacity="0.6" stroke-linecap="round">
+      <path d="M958 282v16"/>
+      <path d="M1036 284v14"/>
+    </g>
+  </g>
+
+  <g>
+    <g stroke="#AFBFD1" stroke-width="2" stroke-linecap="round" opacity="0.75" fill="none">
+      <path d="M520 276c20-5 40-5 60 0"/>
+      <path d="M760 286c22-6 44-6 66 0"/>
+    </g>
+
+    <g>
+      <rect x="560" y="238" width="196" height="17" rx="8.5" fill="url(#log)"/>
+      <rect x="560" y="253" width="196" height="16" rx="8" fill="#3B4866"/>
+      <ellipse cx="560" cy="246.5" rx="4.5" ry="8.5" fill="#2B3854"/>
+      <ellipse cx="560" cy="261" rx="4.5" ry="8" fill="#2B3854"/>
+      <g fill="#C9B894" opacity="0.85">
+        <rect x="612" y="236" width="7" height="34" rx="3"/>
+        <rect x="700" y="236" width="7" height="34" rx="3"/>
+      </g>
+    </g>
+
+    <path d="M636 212c-2 11-4 20-5 28h26c-1-8-3-17-5-28Z" fill="#1F2A44"/>
+    <circle cx="644" cy="206" r="8" fill="#1F2A44"/>
+    <path d="M644 184 675 204c-8 5-54 5-62 0Z" fill="#1F2A44"/>
+    <path d="M616 202c4-9 13-14 28-14s24 5 28 14" fill="none" stroke="#F5EFE3" stroke-width="1.5" opacity="0.25"/>
+    <path d="M654 220 700 262" stroke="#1F2A44" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M698 260l10 9-13 4z" fill="#1F2A44"/>
+  </g>
+
+  <g fill="none" stroke="#A3B3C7" stroke-width="1.6" stroke-linecap="round" opacity="0.45">
+    <path d="M604 288c20-5 40-5 60 0"/>
+    <path d="M780 292c20-5 40-5 60 0"/>
+  </g>
+</svg>
