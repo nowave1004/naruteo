@@ -45,6 +45,15 @@
   var stage = null;           /* main.stage */
   var animTimer = null;       /* 스와이프 스냅 후 is-anim 해제 타이머 */
 
+  /* 탭 공통 상단 미니 배너 — 배경(산·강·부두)은 고정, 뗏목+사공만 부두 쪽으로 점진 이동 */
+  var raftBanner = null;      /* .raft-banner (트랙 밖 stage에 얹힌 배너) */
+  var raftGroup = null;       /* .raft-group (뗏목+사공 그룹) */
+  var bannerBusy = false;     /* syncBanner 재진입 방지 */
+  var bannerWidth = -1;       /* 마지막으로 page-head 높이를 맞춘 stage 폭 */
+  /* TABS 순서(home·board·food·guide)별 뗏목 translateX — SVG 사용자 단위(px)
+     · 배너 창에 보이는 구간은 x 450~1200(부두 902~1055) — 부두와 겹치지 않고 바로 앞에 서는 값으로 맞춤 */
+  var RAFT_STOPS = [0, 0, 140, 250];
+
   function userPosts() { return store.get(KEYS.posts, []); }
   function likedMap() { return store.get(KEYS.likes, {}); }
   function commentMap() { return store.get(KEYS.comments, {}); }
@@ -162,6 +171,87 @@
   function viewOf(tab) { return $('.view[data-view="' + tab + '"]'); }
   function tabIdx(tab) { var i = TABS.indexOf(tab); return i < 0 ? 0 : i; }
 
+  /* ========== 탭 공통 미니 배너: 배경 고정 · 뗏목만 점진 이동 ========== */
+
+  /* 연속 탭 위치(0=홈 … 3=준비가이드) → 뗏목 X좌표 (SVG 안에서는 CSS px = 사용자 단위) */
+  function raftXAt(cont) {
+    var i = Math.max(0, Math.min(RAFT_STOPS.length - 1, cont));
+    var a = Math.floor(i);
+    var b = Math.min(a + 1, RAFT_STOPS.length - 1);
+    return RAFT_STOPS[a] + (RAFT_STOPS[b] - RAFT_STOPS[a]) * (i - a);
+  }
+
+  /* mode: 'animate'(기본, 0.5s 미끄러짐) | 'drag'(손가락 1:1) | 'instant'(첫 그리기) */
+  function setRaft(cont, mode) {
+    if (!raftBanner || !raftGroup) return;
+    var c = Math.max(0, Math.min(TABS.length - 1, cont || 0));
+    var x = raftXAt(c);
+
+    if (mode === 'instant') {
+      raftBanner.style.transition = 'none';
+      raftGroup.style.transition = 'none';
+    } else if (mode === 'drag') {
+      raftBanner.classList.add('is-dragging');
+    } else if (raftBanner.classList.contains('is-dragging')) {
+      raftBanner.classList.remove('is-dragging');
+      void raftBanner.offsetWidth;   /* transition 규칙을 먼저 확정한 뒤 이동 */
+    }
+
+    raftGroup.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+
+    /* 홈에서는 숨기고, 홈→동네이야기로 넘어가는 동안 서서히 나타난다 */
+    var o = Math.max(0, Math.min(1, (c - 0.3) / 0.45));
+    raftBanner.style.opacity = o.toFixed(3);
+    raftBanner.setAttribute('aria-hidden', o > 0.5 ? 'false' : 'true');
+
+    if (mode === 'instant') {
+      void raftBanner.offsetWidth;
+      raftBanner.style.transition = '';
+      raftGroup.style.transition = '';
+    }
+  }
+
+  /* 세 탭 page-head 높이를 같게 맞춰 자리(banner-slot)를 일직선으로 만들고,
+     공통 배너를 그 자리에 얹는다. */
+  function syncBanner(reset) {
+    if (!raftBanner || !track || !stage || bannerBusy) return;
+    bannerBusy = true;
+
+    var heads = ['board', 'food', 'guide'].map(function (t) {
+      var v = viewOf(t);
+      return v ? $('.page-head', v) : null;
+    }).filter(Boolean);
+
+    /* 폭이 바뀌년(resize·회전·폰트 로드) 다시 재고, 탭 전환에는 재지 않고 값만 맞춘다 */
+    if (reset || bannerWidth !== stage.clientWidth) {
+      heads.forEach(function (h) { h.style.minHeight = ''; });
+      bannerWidth = stage.clientWidth;
+    }
+    var tallest = heads.reduce(function (m, h) {
+      return Math.max(m, Math.ceil(h.getBoundingClientRect().height));
+    }, 0);
+    heads.forEach(function (h) {
+      if (h.style.minHeight !== tallest + 'px') h.style.minHeight = tallest + 'px';
+    });
+
+    var view = viewOf('board');
+    var slot = view ? $('.banner-slot', view) : null;
+    if (slot) {
+      /* 보드 뷰는 스와이프 중 좌우로 밀려 있으므로 "뷰 안에서의 상대 위치"로 재고,
+         세로는 트랙이 위아래로 움직이지 않으므로 stage 기준 그대로 쓴다. */
+      var sr = stage.getBoundingClientRect();
+      var vr = view.getBoundingClientRect();
+      var r = slot.getBoundingClientRect();
+      var padLeft = parseFloat(getComputedStyle(stage).paddingLeft) || 0;
+      raftBanner.style.left = Math.round(padLeft + (r.left - vr.left)) + 'px';
+      raftBanner.style.top = Math.round(r.top - sr.top) + 'px';
+      raftBanner.style.width = Math.max(0, Math.round(r.width)) + 'px';
+      raftBanner.style.height = Math.max(0, Math.round(r.height)) + 'px';
+    }
+
+    bannerBusy = false;
+  }
+
   /* 트랙 이동값: -탭번호×100% + 손가락 dx */
   function trackX(idx, dx) {
     return 'translate3d(calc(' + (-idx * 100) + '% + ' + (dx || 0) + 'px), 0, 0)';
@@ -214,6 +304,10 @@
       b.classList.toggle('is-active', on);
       if (on) { b.setAttribute('aria-current', 'page'); } else { b.removeAttribute('aria-current'); }
     });
+
+    /* 뗏목+사공만 부두 쪽으로 — 스와이프 중이면 손가락을 1:1로 따라간다 */
+    if (!bannerBusy) syncBanner();
+    setRaft(tabIdx(tab), drag && drag.active ? 'drag' : 'animate');
 
     if (tab === 'board' && opts.filter) {
       state.cat = opts.filter;
@@ -617,6 +711,9 @@
 
     drag.dx = d;
     track.style.transform = trackX(idx, d);
+
+    /* 뗏목도 손가락 1:1로 — 탭 사이를 지나는 만큼 뗏목이 미끄러진다 */
+    setRaft(idx - d / (track.clientWidth || 1), 'drag');
   }
 
   function onPointerEnd(e) {
@@ -652,6 +749,7 @@
       animTimer = setTimeout(function () { track.classList.remove('is-anim'); }, 420);
       syncHeight();
       track.style.transform = trackX(idx, 0);
+      setRaft(idx, 'animate');
     }
   }
 
@@ -674,14 +772,20 @@
       e.stopPropagation();
     }, true);
 
-    /* 뷰 높이가 바뀌면(렌더·이미지 로드·회전) 트랙 높이를 다시 맞춘다 */
-    var reflow = function () { if (!drag || !drag.active) syncHeight(); };
+    /* 뷰 높이가 바뀌면(렌더·이미지 로드·회전) 트랙 높이·배너 자리를 다시 맞춘다 */
+    var reflow = function () {
+      if (drag && drag.active) return;
+      syncBanner(true);
+      syncHeight();
+    };
     if (window.ResizeObserver) {
       var ro = new ResizeObserver(reflow);
       $$('.view').forEach(function (v) { ro.observe(v); });
     }
     window.addEventListener('resize', reflow);
     window.addEventListener('orientationchange', function () { setTimeout(reflow, 250); });
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(reflow); }
+    window.addEventListener('load', reflow);
   }
 
   /* ---------- 이벤트 ---------- */
@@ -812,6 +916,10 @@
     renderBoard();
     renderFood();
     renderGuide();
+
+    raftBanner = $('#raftBanner');
+    raftGroup = raftBanner ? $('.raft-group', raftBanner) : null;
+
     bindSearch();
     bindSwipe();
 
@@ -819,6 +927,8 @@
     history.replaceState({ naruteo: true, t: 'home', m: null }, '');
     setTabUI('home');
     syncHeight();
+    syncBanner(true);
+    setRaft(0, 'instant');
   }
 
   if (document.readyState === 'loading') {
