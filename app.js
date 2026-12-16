@@ -1,6 +1,11 @@
 /* 나·루터 (NA+ROUTER) — app.js
  * 데이터: window.NARUTEO (data.js)
  * 저장: localStorage (글쓰기·댓글·공감) — Supabase 연동 시 store 부분만 교체
+ *
+ * 화면 이동 3원칙
+ *  1) 4개 탭은 하나의 가로 트랙(.views) — 손가락을 1:1로 따라 밀린다.
+ *  2) 탭 전환·모달 열기는 모두 history.pushState로 쌓는다.
+ *  3) 뒤로가기(popstate)는 모달 → 직전 탭 순서로 되돌린다.
  */
 (function () {
   'use strict';
@@ -30,7 +35,15 @@
     }
   };
 
+  var TABS = ['home', 'board', 'food', 'guide'];
   var state = { tab: 'home', cat: '전체', region: '전체' };
+
+  var restoring = false;      /* popstate 복원 중 — 중복 push 금지 */
+  var suppressClick = false;  /* 스와이프 직후 따라오는 클릭 차단 */
+  var drag = null;            /* 진행 중인 스와이프 제스처 */
+  var track = null;           /* .views */
+  var stage = null;           /* main.stage */
+  var animTimer = null;       /* 스와이프 스냅 후 is-anim 해제 타이머 */
 
   function userPosts() { return store.get(KEYS.posts, []); }
   function likedMap() { return store.get(KEYS.likes, {}); }
@@ -144,12 +157,58 @@
     }).join('');
   }
 
-  /* ---------- 탭 ---------- */
-  function switchTab(tab, opts) {
+  /* ================= 뷰 트랙 (1:1 물림 스와이프) ================= */
+
+  function viewOf(tab) { return $('.view[data-view="' + tab + '"]'); }
+  function tabIdx(tab) { var i = TABS.indexOf(tab); return i < 0 ? 0 : i; }
+
+  /* 트랙 이동값: -탭번호×100% + 손가락 dx */
+  function trackX(idx, dx) {
+    return 'translate3d(calc(' + (-idx * 100) + '% + ' + (dx || 0) + 'px), 0, 0)';
+  }
+
+  function activeHeight() {
+    var v = viewOf(state.tab);
+    return v ? Math.round(v.getBoundingClientRect().height) : 0;
+  }
+
+  function syncHeight(px) {
+    if (!track) return;
+    track.style.height = (px == null ? activeHeight() : Math.round(px)) + 'px';
+  }
+
+  /* 탭 상태를 화면에 반영 (히스토리·모달은 건드리지 않는다) */
+  function setTabUI(tab, opts) {
     opts = opts || {};
+    if (TABS.indexOf(tab) === -1) tab = 'home';
     state.tab = tab;
 
-    $$('.view').forEach(function (v) { v.hidden = v.dataset.view !== tab; });
+    $$('.view').forEach(function (v) {
+      var on = v.dataset.view === tab;
+      v.classList.toggle('is-active', on);
+      v.setAttribute('aria-hidden', on ? 'false' : 'true');
+      try { v.inert = !on; } catch (e) { /* 구형 브라우저 */ }
+    });
+
+    if (track) {
+      var idx = tabIdx(tab);
+      if (opts.animate) {
+        /* 스와이프로 넘어온 경우 — 밀려 들어오는 트랙을 이어서 스냅 */
+        track.classList.add('is-anim');
+        clearTimeout(animTimer);
+        animTimer = setTimeout(function () { track.classList.remove('is-anim'); }, 420);
+        track.style.transform = trackX(idx, 0);
+        syncHeight();
+      } else {
+        /* 탭바를 눌러 바로 오는 경우 — 애니메이션 없이 즉시 교체 */
+        track.classList.add('is-instant');
+        track.style.transform = trackX(idx, 0);
+        syncHeight();
+        void track.offsetHeight;
+        track.classList.remove('is-instant');
+      }
+    }
+
     $$('.tabbar .tab').forEach(function (b) {
       var on = b.dataset.tab === tab;
       b.classList.toggle('is-active', on);
@@ -166,7 +225,7 @@
       renderBoard();
     }
 
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (opts.keepScroll !== true) window.scrollTo({ top: 0, behavior: 'auto' });
 
     if (opts.step) {
       var el = $('.step[data-n="' + opts.step + '"]');
@@ -177,6 +236,46 @@
         setTimeout(function () { el.style.boxShadow = ''; }, 1400);
       }
     }
+  }
+
+  /* ================= 히스토리 (pushState / popstate) ================= */
+
+  function pushHistory(next) {
+    var cur = history.state;
+    var obj = { naruteo: true, t: next.t, m: next.m || null };
+
+    if (cur && cur.naruteo && cur.m && !obj.m) {
+      /* 모달에서 탭으로 나가는 이동은 한 칸에 합친다 (뒤로가기 한 번에 원래 탭) */
+      history.replaceState(obj, '');
+    } else if (cur && cur.naruteo && !cur.m && !obj.m && cur.t === obj.t) {
+      history.replaceState(obj, '');
+    } else {
+      history.pushState(obj, '');
+    }
+  }
+
+  /* 탭 이동 — 사용자가 부르는 유일한 창구 */
+  function switchTab(tab, opts) {
+    opts = opts || {};
+    if (TABS.indexOf(tab) === -1) tab = 'home';
+    if (modalOpen()) closeModalUI();
+    setTabUI(tab, opts);
+    if (!restoring && opts.history !== false) pushHistory({ t: tab, m: null });
+  }
+  /* popstate는 "그 자리(state)를 그대로 그린다" — 되돌리기 횟수 계산 없음 */
+  function applyHistory(st) {
+    var ok = st && st.naruteo;
+    var tab = ok && TABS.indexOf(st.t) !== -1 ? st.t : 'home';
+    var m = ok ? st.m : null;
+
+    restoring = true;
+    if (m) {
+      if (!showModal(m, true)) closeModalUI();
+    } else {
+      closeModalUI();
+    }
+    setTabUI(tab, { keepScroll: tab === state.tab });
+    restoring = false;
   }
 
   /* ---------- 검색 ---------- */
@@ -237,10 +336,12 @@
     $('#searchInput').setAttribute('aria-expanded', 'false');
   }
 
-  /* ---------- 모달 ---------- */
+  /* ================= 모달 ================= */
   var modal = null, modalBody = null, lastFocus = null;
 
-  function openModal(html) {
+  function modalOpen() { return !!(modal && !modal.hidden); }
+
+  function paintModal(html, spec) {
     modal = $('#modal');
     modalBody = $('#modalBody');
     modalBody.innerHTML = html;
@@ -249,22 +350,55 @@
     document.body.style.overflow = 'hidden';
     var dialog = $('.modal-dialog', modal);
     dialog.scrollTop = 0;
-    dialog.focus();
+    try { dialog.focus({ preventScroll: true }); } catch (e) { dialog.focus(); }
+    return spec || null;
   }
 
-  function closeModal() {
+  function closeModalUI() {
     if (!modal || modal.hidden) return;
     modal.hidden = true;
     modalBody.innerHTML = '';
     document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  /* 사용자가 닫기(✕·배경·닫기·Esc): 히스토리 한 칸을 되돌린다 */
+  function requestCloseModal() {
+    if (!modalOpen()) return;
+    var cur = history.state;
+    closeModalUI();
+    if (cur && cur.naruteo && cur.m) history.back();
+  }
+
+  /* 모달 열기: spec = {kind, id, cat} */
+  function showModal(spec, silent) {
+    var html = specHtml(spec);
+    if (!html) return false;
+    paintModal(html, spec);
+    if (!silent && !restoring) pushHistory({ t: state.tab, m: spec });
+    return true;
+  }
+
+  function specHtml(spec) {
+    if (!spec || !spec.kind) return null;
+    if (spec.kind === 'card') {
+      var c = D.cards.filter(function (x) { return x.id === spec.id; })[0];
+      return c ? cardHtml(c) : null;
+    }
+    if (spec.kind === 'post') {
+      var p = findPost(spec.id);
+      return p ? postHtml(p) : null;
+    }
+    if (spec.kind === 'food') {
+      var f = D.food.filter(function (x) { return x.id === spec.id; })[0];
+      return f ? foodHtml(f) : null;
+    }
+    if (spec.kind === 'write') return writeHtml(spec.cat);
+    return null;
   }
 
   /* ---------- 카드 상세 ---------- */
-  function openCard(id) {
-    var c = D.cards.filter(function (x) { return x.id === id; })[0];
-    if (!c) return;
-
+  function cardHtml(c) {
     var body = (c.detail || []).map(function (part) {
       if (part.h) {
         return '<h3>' + esc(part.h) + '</h3><ul>' +
@@ -276,19 +410,20 @@
     var cta = '';
     if (c.cta) {
       if (c.cta.url) {
-        cta = '<a class="btn-primary" href="' + esc(c.cta.url) + '" target="_blank" rel="noopener">' + esc(c.cta.label) + ' ↗</a>';
+        /* 우리가 만든 페이지(시뮬레이터)는 같은 탭으로 — 뒤로가기로 나·루터 복귀 */
+        cta = '<a class="btn-primary" href="' + esc(c.cta.url) + '">' + esc(c.cta.label) + ' →</a>';
       } else {
         cta = '<button class="btn-primary" type="button" data-act="go" data-tab="' + esc(c.cta.tab) + '"' +
               (c.cta.filter ? ' data-filter="' + esc(c.cta.filter) + '"' : '') + '>' + esc(c.cta.label) + '</button>';
       }
     }
 
-    openModal('' +
+    return '' +
       '<p class="modal-tag">' + esc(c.tag) + '</p>' +
       '<h2 class="modal-title" id="modalTitle">' + esc(c.title) + '</h2>' +
       '<img class="detail-img" src="' + esc(c.img) + '" alt="">' +
       '<div>' + body + '</div>' +
-      '<div class="modal-actions">' + cta + '<button class="btn-ghost" type="button" data-act="close-modal">닫기</button></div>');
+      '<div class="modal-actions">' + cta + '<button class="btn-ghost" type="button" data-act="close-modal">닫기</button></div>';
   }
 
   /* ---------- 글 상세 + 댓글 ---------- */
@@ -326,15 +461,9 @@
       '<p class="form-note">지금은 이 브라우저에만 저장됩니다. 로그인·서버 저장(Supabase)은 다음 단계에서 붙입니다.</p>';
   }
 
-  function openPost(id) {
-    var p = findPost(id);
-    if (!p) return;
-    openModal(postHtml(p));
-  }
-
   function refreshPost(id, focusComment) {
     var p = findPost(id);
-    if (p && modal && !modal.hidden) {
+    if (p && modalOpen()) {
       modalBody.innerHTML = postHtml(p);
       if (focusComment) {
         var input = $('.comment-form input', modalBody);
@@ -345,12 +474,12 @@
   }
 
   /* ---------- 글쓰기 ---------- */
-  function openWrite(cat) {
+  function writeHtml(cat) {
     var cats = ['질문', '맛집', '장비', '알뜰신잡'];
     var pick = cats.indexOf(cat) !== -1 ? cat : '질문';
     var nick = store.get('naruteo.nick.v1', '');
 
-    openModal('' +
+    return '' +
       '<p class="modal-tag">글쓰기</p>' +
       '<h2 class="modal-title" id="modalTitle">동네에 글 남기기</h2>' +
       '<p class="form-note" style="margin:-6px 0 14px">광고·욕설·타인 명의 권유 글은 지웁니다. 실제로 겪은 것만 적어 주세요.</p>' +
@@ -373,7 +502,7 @@
           '<button class="btn-ghost" type="button" data-act="close-modal">취소</button>' +
         '</div>' +
       '</form>' +
-      '<p class="form-note">지금은 이 브라우저(localStorage)에 저장됩니다. 서버 게시판으로 옮길 때 같은 화면·같은 저장 구조를 그대로 씁니다.</p>');
+      '<p class="form-note">지금은 이 브라우저(localStorage)에 저장됩니다. 서버 게시판으로 옮길 때 같은 화면·같은 저장 구조를 그대로 씁니다.</p>';
   }
 
   function submitWrite(form) {
@@ -403,17 +532,14 @@
     store.set(KEYS.posts, posts);
     store.set('naruteo.nick.v1', nick);
 
-    closeModal();
     switchTab('board', { filter: cat });
     renderBoard();
     toast('글이 등록됐습니다');
   }
 
   /* ---------- 맛집 상세 ---------- */
-  function openFood(id) {
-    var f = D.food.filter(function (x) { return x.id === id; })[0];
-    if (!f) return;
-    openModal('' +
+  function foodHtml(f) {
+    return '' +
       '<p class="modal-tag">맛집지도 · ' + esc(f.region) + '</p>' +
       '<h2 class="modal-title" id="modalTitle">' + esc(f.name) + '</h2>' +
       '<p class="modal-meta"><span>' + esc(f.kind) + '</span><span>' + esc(f.time) + '</span><span>픽업 대기 ' + esc(f.wait) + '</span></p>' +
@@ -426,7 +552,7 @@
       '<div class="modal-actions">' +
         '<button class="btn-primary" type="button" data-act="write" data-cat="맛집">이 집 정보 알려주기</button>' +
         '<button class="btn-ghost" type="button" data-act="close-modal">닫기</button>' +
-      '</div>');
+      '</div>';
   }
 
   /* ---------- 토스트 ---------- */
@@ -439,13 +565,131 @@
     toastTimer = setTimeout(function () { t.hidden = true; }, 2200);
   }
 
+  /* ================= 1:1 물림 스와이프 제스처 ================= */
+
+  function beginDrag(e) {
+    var idx = tabIdx(state.tab);
+    var h = 0;
+    [idx - 1, idx, idx + 1].forEach(function (i) {
+      var v = TABS[i] ? viewOf(TABS[i]) : null;
+      if (v) h = Math.max(h, Math.round(v.getBoundingClientRect().height));
+    });
+    drag.active = true;
+    drag.pid = e.pointerId;
+    track.style.transition = 'none';
+    track.classList.add('is-dragging');
+    syncHeight(h);
+    try { track.setPointerCapture(e.pointerId); } catch (err) { /* 미지원 */ }
+  }
+
+  function onPointerDown(e) {
+    if (modalOpen()) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('input, textarea, select, option, [contenteditable=""], [contenteditable="true"]')) return;
+
+    drag = {
+      x0: e.clientX, y0: e.clientY, dx: 0, active: false,
+      v: 0, lx: e.clientX, lt: (window.performance || Date).now(), pid: e.pointerId
+    };
+  }
+
+  function onPointerMove(e) {
+    if (!drag || e.pointerId !== drag.pid) return;
+
+    var dx = e.clientX - drag.x0;
+    var dy = e.clientY - drag.y0;
+
+    if (!drag.active) {
+      /* 세로 스크롤이 우세하면 가로 스와이프 포기 */
+      if (Math.abs(dy) > 9 && Math.abs(dy) >= Math.abs(dx)) { drag = null; return; }
+      if (Math.abs(dx) < 9 || Math.abs(dx) <= Math.abs(dy)) return;
+      beginDrag(e);
+    }
+
+    var now = (window.performance || Date).now();
+    var dt = now - drag.lt;
+    if (dt > 0) { drag.v = (e.clientX - drag.lx) / dt; drag.lx = e.clientX; drag.lt = now; }
+
+    var idx = tabIdx(state.tab);
+    var d = dx;
+    /* 양 끝에서는 고무줄 저항 */
+    if ((idx === 0 && d > 0) || (idx === TABS.length - 1 && d < 0)) d *= 0.3;
+
+    drag.dx = d;
+    track.style.transform = trackX(idx, d);
+  }
+
+  function onPointerEnd(e) {
+    if (!drag || (e && e.pointerId != null && e.pointerId !== drag.pid)) return;
+
+    var d = drag;
+    drag = null;
+    if (!d.active) return;
+
+    var idx = tabIdx(state.tab);
+    var w = track.clientWidth || 1;
+    var dist = Math.abs(d.dx);
+    var flick = Math.abs(d.v) > 0.5 && dist > 16;
+    var dir = d.dx < 0 ? 1 : -1;
+    var target = idx + dir;
+    var canGo = target >= 0 && target < TABS.length;
+    var commit = canGo && (dist > Math.min(96, w * 0.26) || flick);
+
+    track.classList.remove('is-dragging');
+    track.style.transition = '';
+    try { track.releasePointerCapture(d.pid); } catch (err) { /* 미지원 */ }
+
+    if (dist > 6) {
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 500);
+    }
+
+    if (commit) {
+      switchTab(TABS[target], { animate: true });
+    } else {
+      track.classList.add('is-anim');
+      clearTimeout(animTimer);
+      animTimer = setTimeout(function () { track.classList.remove('is-anim'); }, 420);
+      syncHeight();
+      track.style.transform = trackX(idx, 0);
+    }
+  }
+
+  function bindSwipe() {
+    stage = $('#app');
+    track = $('#views');
+    if (!stage || !track) return;
+
+    stage.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerup', onPointerEnd);
+    window.addEventListener('pointercancel', onPointerEnd);
+    stage.addEventListener('dragstart', function (e) { if (drag && drag.active) e.preventDefault(); });
+
+    /* 스와이프 직후 카드/버튼 클릭이 따라 붙지 않게 */
+    document.addEventListener('click', function (e) {
+      if (!suppressClick) return;
+      suppressClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+
+    /* 뷰 높이가 바뀌면(렌더·이미지 로드·회전) 트랙 높이를 다시 맞춘다 */
+    var reflow = function () { if (!drag || !drag.active) syncHeight(); };
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(reflow);
+      $$('.view').forEach(function (v) { ro.observe(v); });
+    }
+    window.addEventListener('resize', reflow);
+    window.addEventListener('orientationchange', function () { setTimeout(reflow, 250); });
+  }
+
   /* ---------- 이벤트 ---------- */
   function onAction(el) {
     var act = el.dataset.act;
 
     if (act === 'tab' || act === 'go') {
-      if (el.tagName === 'A') return; /* 시뮬레이터 등 외부 링크는 그대로 */
-      if (el.closest('#modal') && !$('#modal').hidden) closeModal();
+      if (el.tagName === 'A') return; /* 시뮬레이터 등 실제 링크는 그대로 이동 */
       switchTab(el.dataset.tab, { filter: el.dataset.filter });
       clearSearch();
       return;
@@ -473,11 +717,11 @@
       return;
     }
 
-    if (act === 'card') { openCard(el.dataset.id); return; }
-    if (act === 'post') { openPost(el.dataset.id); return; }
-    if (act === 'food') { openFood(el.dataset.id); return; }
-    if (act === 'write') { openWrite(el.dataset.cat); return; }
-    if (act === 'close-modal') { closeModal(); return; }
+    if (act === 'card') { showModal({ kind: 'card', id: el.dataset.id }); return; }
+    if (act === 'post') { showModal({ kind: 'post', id: el.dataset.id }); return; }
+    if (act === 'food') { showModal({ kind: 'food', id: el.dataset.id }); return; }
+    if (act === 'write') { showModal({ kind: 'write', cat: el.dataset.cat }); return; }
+    if (act === 'close-modal') { requestCloseModal(); return; }
 
     if (act === 'like') {
       var id = el.dataset.id;
@@ -491,9 +735,9 @@
     if (act === 'sr') {
       var kind = el.dataset.kind, sid = el.dataset.id;
       clearSearch();
-      if (kind === 'card') openCard(sid);
-      else if (kind === 'post') openPost(sid);
-      else if (kind === 'food') openFood(sid);
+      if (kind === 'card') showModal({ kind: 'card', id: sid });
+      else if (kind === 'post') showModal({ kind: 'post', id: sid });
+      else if (kind === 'food') showModal({ kind: 'food', id: sid });
       else if (kind === 'guide') switchTab('guide', { step: sid });
       return;
     }
@@ -532,7 +776,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (modal && !modal.hidden) { closeModal(); return; }
+      if (modalOpen()) { requestCloseModal(); return; }
       if (!$('#searchResults').hidden) { clearSearch(); $('#searchInput').blur(); }
     }
     if (e.key === 'Enter' && document.activeElement && document.activeElement.id === 'searchInput') {
@@ -540,6 +784,8 @@
       if (first) { e.preventDefault(); first.click(); }
     }
   });
+
+  window.addEventListener('popstate', function (e) { applyHistory(e.state); });
 
   var inputEl = null;
   function bindSearch() {
@@ -567,7 +813,12 @@
     renderFood();
     renderGuide();
     bindSearch();
-    switchTab('home');
+    bindSwipe();
+
+    /* 첫 진입: 현재 자리를 히스토리에 새겨 두고(뒤로가기 기준점) 홈을 그린다 */
+    history.replaceState({ naruteo: true, t: 'home', m: null }, '');
+    setTabUI('home');
+    syncHeight();
   }
 
   if (document.readyState === 'loading') {

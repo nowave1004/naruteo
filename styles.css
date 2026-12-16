@@ -42,8 +42,24 @@ a{color:inherit}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.wrap{--gutter:16px;max-width:960px;margin:0 auto;padding:0 var(--gutter)}
 main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-bottom))}
+
+/* ===== 탭 뷰 트랙 (네이버 모바일식 1:1 물림 스와이프) =====
+   .stage가 가로 클리핑 창, .views가 손가락을 1:1로 따라 움직이는 트랙.
+   높이는 JS가 활성 뷰 높이에 맞춰 잡아 준다(짧은 탭에서 빈 여백이 생기지 않게). */
+.stage{position:relative;overflow:clip;touch-action:pan-y pinch-zoom}
+.views{
+  display:flex;align-items:flex-start;gap:0;
+  will-change:transform;
+  transition:transform .36s cubic-bezier(.22,1,.36,1),height .36s cubic-bezier(.22,1,.36,1);
+}
+.views.is-dragging{transition:none;user-select:none;-webkit-user-select:none}
+.views.is-instant{transition:none !important}
+.views.is-dragging .view,.views.is-anim .view{visibility:visible}
+.view{flex:0 0 100%;min-width:100%;visibility:hidden}
+.view.is-active{visibility:visible}
+.view img{-webkit-user-drag:none}
 
 /* ===== 헤더 ===== */
 .site-header{
@@ -361,7 +377,7 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
 
 @media (min-width:960px){
   body{font-size:15.5px}
-  .wrap{padding:0 22px}
+  .wrap{padding:0 22px;--gutter:22px}
   .header-inner{height:64px}
   .brand-icon{width:36px;height:36px}
   .brand-text strong{font-size:20px}
