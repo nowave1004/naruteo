@@ -1,0 +1,15 @@
+{
+  "name": "나·루터 — 내 길과 사람을 잇는 디지털 나루터",
+  "short_name": "나·루터",
+  "description": "양산 라이더들의 배달 준비 순서, 동네 맛집, 겨울 장비, 알뜰신잡을 한 곳에.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#1F2A44",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
