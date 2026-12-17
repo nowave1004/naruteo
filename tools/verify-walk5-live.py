@@ -58,7 +58,9 @@ with sync_playwright() as p:
             'thumb_loaded': c.locator('img').evaluate('i => i.complete && i.naturalWidth > 0'),
         })
     res['home_h_overflow'] = home.evaluate('document.documentElement.scrollWidth - window.innerWidth')
-    home.locator('#walk').scroll_into_view_if_needed(); home.wait_for_timeout(500)
+    # 대문 캡처는 5호 카드가 화면 가운데 오도록 스크롤 (탭바에 가리지 않게)
+    home.evaluate("document.getElementById('walkCard5').scrollIntoView({block:'center'})")
+    home.wait_for_timeout(700)
     home.screenshot(path=os.path.join(OUT, 'narouter-walk5-home.png'))
 
     # 카드 눌러 상세로 (사용자 동선)
