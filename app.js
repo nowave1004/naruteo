@@ -438,13 +438,13 @@
 
   /* '다른 이야기 이어 보기' 카드 목록 — 각 글 맨 아래(공유 버튼 아래)에 지금 글만 밖고 쌓는다 */
   var WALK_CARDS = [
-    { id: 'walk1', no: '1호 동네 산책', title: '혹시 아시나요, 매일 차로만 지나치던 동네의 다른 얼굴',
+    { id: 'walk1', no: '1호 동네 산책', title: '차로만 지나치던 덕계 육교, 올라가 본 적 있으신가요?',
       thumb: 'assets/posts/deokgye-walk-1/overpass-blur.jpg' },
     { id: 'walk2', no: '2호 동네 산책', title: '까악~! 서창 길가 화단에서 움직이는 하얀 솜뭉치의 정체는?',
       thumb: 'assets/posts/seochang-rabbit-2/thumb-mystery.jpg' },
-    { id: 'walk3', no: '3호 동네 쉼표', title: '혹시 평일 오후 2시, 2층 창가를 통째로 빌려보신 적 있으신가요?',
+    { id: 'walk3', no: '3호 동네 쉼표', title: '덕계 평일 오후 2시, 2층 통창을 통째로 빌리는 법',
       thumb: 'assets/posts/deokgye-mcd-3/window-seat.jpg' },
-    { id: 'walk4', no: '4호 다른 동네 나들이', title: '포항 출장 갔다가 숙박비 3배 ㄷㄷㄷ… 하지만 인정이다, 이건',
+    { id: 'walk4', no: '4호 다른 동네 나들이', title: '출장 숙박비 15만 원 ㄷㄷ… 그래도 인정한 포항의 밤',
       thumb: 'assets/posts/pohang-fireworks-4/thumb-homigot.jpg', low: true }
   ];
 
