@@ -18,7 +18,7 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#" data-act="tab" data-tab="home" aria-label="나·루터 홈으로">
+    <a class="brand" href="#" data-act="home-top" aria-label="나·루터 홈 대문 맨 위로">
       <img class="brand-icon" src="assets/icon.svg" alt="" width="36" height="36">
       <span class="brand-text">
         <strong>나<span class="brand-dot">·</span>루터</strong>
@@ -124,115 +124,24 @@
       <div class="hero-art" role="img" aria-label="삿갓 쓴 사공이 전통 나룻배를 젓는 잔잔한 강과 아스라한 산 능선, 오른쪽에 슬림한 부두"></div>
     </section>
 
-    <!-- ============ 1호 동네 산책 (양산 덕계) — 홈 1페이지 콘텐츠 ============ -->
+    <!-- ============ 1호 동네 산책 (양산 덕계) — 대문 요약 카드 ============ -->
     <section class="walk" id="walk" aria-labelledby="walk-heading">
       <div class="section-head">
         <h2 id="walk-heading">1호 동네 산책</h2>
         <span class="section-note">양산 덕계 · 사진 13장 · 영상 1개</span>
       </div>
 
-      <!-- 표지 카드: 누르면 아래 본문으로 바로 내려간다 -->
-      <button class="walk-cover" id="walkCover" type="button" data-act="walk" aria-label="1호 동네 산책 본문 읽기 — 혹시 아시나요, 매일 차로만 지나치던 동네의 다른 얼굴">
-        <img src="assets/posts/deokgye-walk-1/overpass-blur.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async">
-        <span class="walk-cover-shade" aria-hidden="true"></span>
-        <span class="walk-cover-copy">
-          <span class="walk-cover-tag">1호 동네 산책 · 양산 덕계</span>
-          <span class="walk-cover-title">혹시 아시나요,<br>매일 차로만 지나치던 동네의 다른 얼굴</span>
-          <span class="walk-cover-sub">무던한 가을 산책 · 사진 13장 + 낙엽 소리 영상</span>
-          <span class="walk-cover-cta">전문 읽기 <span aria-hidden="true">↓</span></span>
+      <!-- 요약 카드: 누르면 상세 읽기 뷰(#reader)가 열리고 history에 한 칸 쌓인다 -->
+      <button class="walk-card" id="walkCard" type="button" data-act="walk"
+              aria-label="1호 동네 산책 전문 읽기 — 혹시 아시나요, 매일 차로만 지나치던 동네의 다른 얼굴">
+        <img class="walk-card-thumb" src="assets/posts/deokgye-walk-1/overpass-blur.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async">
+        <span class="walk-card-body">
+          <span class="walk-card-tag">1호 동네 산책 · 양산 덕계</span>
+          <span class="walk-card-title">혹시 아시나요, 매일 차로만 지나치던 동네의 다른 얼굴</span>
+          <span class="walk-card-sub">무던한 가을 산책 · 사진 13장 + 낙엽 소리 영상</span>
+          <span class="walk-card-cta">전문 읽기 <span aria-hidden="true">→</span></span>
         </span>
       </button>
-
-      <article class="walk-article" id="walkArticle" aria-labelledby="walk-title">
-        <header class="walk-head">
-          <p class="walk-eyebrow">1호 동네 산책</p>
-          <h3 class="walk-title" id="walk-title">혹시 아시나요,<br>매일 차로만 지나치던 동네의 다른 얼굴</h3>
-          <p class="walk-sub">양산 덕계 · 무던한 가을 산책</p>
-          <p class="walk-meta"><span>나·루터</span><span>2026.12.17</span><span>사진 13장 · 영상 1개</span></p>
-        </header>
-
-        <p>혹시 아시나요? 우리가 매일 사는 동네인데도, 정작 두 발로 천천히 걸어본 길은 생각보다 몇 군데 안 된다는 걸요.</p>
-        <p>특별할 것 없는 무던한 가을날, 따뜻한 커피 한 잔 손에 쥐고 그저 걷고 싶어 나와 봤습니다.</p>
-
-        <figure class="walk-fig walk-fig--single">
-          <img src="assets/posts/deokgye-walk-1/coffee-blur.jpg" width="900" height="1200" alt="손에 든 따뜻한 가을 커피 한 잔" loading="lazy" decoding="async">
-        </figure>
-
-        <p>늘 차만 타고 스쳐 지나가던 대승1차 앞 육교와 횡단보도. 한때는 수많은 발길이 오르내렸을 육교가 바로 옆에 새로 깔린 횡단보도에 밀려 덩그러니 혼자 서 있더라고요. 더 빠르고 편한 길에 밀려난 오래된 아날로그의 자리 같아 괜히 발걸음이 멈췄습니다.</p>
-
-        <div class="walk-pair">
-          <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/overpass-blur.jpg" width="900" height="1200" alt="대승1차 앞 횡단보도와 그 옆에 서 있는 육교" loading="lazy" decoding="async"></figure>
-          <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/overpass-sign.jpg" width="900" height="1200" alt="전방 보행자 주의 표지판과 육교" loading="lazy" decoding="async"></figure>
-        </div>
-
-        <p>계단 틈새에 작은 풀잎까지 자란 입구를 따라, 저는 늘 아래로만 건넜던 그 육교 위로 조용히 올라가 봤습니다.</p>
-
-        <figure class="walk-fig walk-fig--single">
-          <img src="assets/posts/deokgye-walk-1/overpass-stairs.jpg" width="900" height="1601" alt="계단 틈새에 풀잎이 자란 민트색 육교 입구" loading="lazy" decoding="async">
-        </figure>
-
-        <p>난간 너머로 내려다보니 동네를 감싸 안은 산과 하늘, 그리고 조금 전 지나온 횡단보도와 바쁜 차들이 한눈에 펼쳐지더라고요. 남들이 다 지나치는 편한 길을 비켜 올라서야만 만날 수 있는, 전혀 다른 시야였어요.</p>
-
-        <div class="walk-pair">
-          <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/overpass-road.jpg" width="900" height="1600" alt="육교 위에서 내려다본 도로와 산" loading="lazy" decoding="async"></figure>
-          <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/overpass-sky.jpg" width="900" height="1600" alt="육교 위에서 내려다본 횡단보도와 하늘" loading="lazy" decoding="async"></figure>
-        </div>
-
-        <p>다시 내려와 좁은 인도로 들어서니, 속도를 줄인 만큼만 보이는 풍경들이 하나씩 이어지더라고요. 아스팔트 옆으로 수북이 쌓인 은행잎, 그리고 오래된 나무 아래 조용히 서 있던 정자.</p>
-
-        <div class="walk-pair">
-          <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/ginkgo-path.jpg" width="900" height="1200" alt="아스팔트 옆으로 은행잎이 수북이 쌓인 인도" loading="lazy" decoding="async"></figure>
-          <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/pavilion.jpg" width="900" height="1200" alt="은행잎 아래 조용히 서 있던 정자" loading="lazy" decoding="async"></figure>
-        </div>
-
-        <p>모퉁이 하나를 돌았을 뿐인데 회색 아파트 사이로 넓은 들판이 펼쳐지고, 마른 풀 위로 철새 떼가 날아오르는 모습까지 마주치게 되더라고요.</p>
-
-        <figure class="walk-fig walk-fig--single">
-          <img src="assets/posts/deokgye-walk-1/field-birds.jpg" width="900" height="1200" alt="겨울 들판 위로 날아오르는 철새 떼" loading="lazy" decoding="async">
-        </figure>
-
-        <p>잠깐 걸음을 멈추고 펼쳐 본 책 속 문장이 문득 마음에 닿았습니다.</p>
-        <blockquote class="walk-quote">“사람은 도시를 만들고, 도시는 사람을 만든다.”</blockquote>
-
-        <figure class="walk-fig walk-fig--single">
-          <img src="assets/posts/deokgye-walk-1/book-line.jpg" width="900" height="1200" alt="논밭 풍경과 책 속의 문구" loading="lazy" decoding="async">
-        </figure>
-
-        <p>다시 발걸음을 옮기니 발밑에선 마른 은행잎 밟는 소리가 사각사각 들려오더라고요. 아무 말 없이 그 소리만 들으며 걷는 기분이 꽤 좋았습니다.</p>
-
-        <figure class="walk-fig walk-fig--video walk-video">
-          <video controls playsinline preload="metadata" poster="assets/posts/deokgye-walk-1/leaf-poster.jpg" width="720" height="1280" aria-label="은행잎을 밟으며 걷는 낙엽 소리 영상">
-            <source src="assets/posts/deokgye-walk-1/leaf-walk.mp4" type="video/mp4">
-            이 브라우저에서는 영상을 재생할 수 없습니다. <a href="assets/posts/deokgye-walk-1/leaf-walk.mp4">영상 내려받기</a>
-          </video>
-          <figcaption class="walk-video-cap"><span aria-hidden="true">🔊</span> 소리를 켜고 재생해 보세요 — 발밑에서 들리는 낙엽 밟는 소리 ‘사각사각’</figcaption>
-        </figure>
-
-        <p>가만히 걸어보니 결국 우리가 만든 길 위에서 우리가 다시 숨을 고르는 것 같았습니다. 데크 다리를 건너 산과 아파트가 마주 보는 산책로까지 이어지니, 그제야 계절이 눈에 들어옵니다.</p>
-
-        <div class="walk-pair">
-          <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/deck-bridge.jpg" width="900" height="1200" alt="산책로로 이어지는 데크 다리" loading="lazy" decoding="async"></figure>
-          <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/trail-entrance.jpg" width="900" height="1200" alt="산책로 입구" loading="lazy" decoding="async"></figure>
-        </div>
-        <figure class="walk-fig walk-fig--single">
-          <img src="assets/posts/deokgye-walk-1/stream-trail.jpg" width="900" height="1200" alt="산과 아파트가 마주 보는 천변 산책로" loading="lazy" decoding="async">
-        </figure>
-
-        <p class="walk-ending">멀리 안 가셔도 늘 지나치던 동네 한 바퀴에서 마치 여행을 다녀온 듯한 기분을 얻었습니다.^^ 여러분도 오늘 동네 한 바퀴 걸어보시는 건 어떠실까요?</p>
-
-        <aside class="walk-next" aria-label="다음 편 예고">
-          <img class="walk-next-thumb" src="assets/posts/deokgye-walk-1/overpass-road.jpg" width="900" height="1600" alt="육교 위에서 본 도로와 산 (다음 편 예고)" loading="lazy" decoding="async">
-          <div class="walk-next-copy">
-            <p class="walk-next-tag">다음 편 예고 · 같은 자리, 다른 시간</p>
-            <p class="walk-next-title">해가 지고 불이 켜질 무렵,<br>같은 자리에서는 또 어떤 동네가 보일까요?</p>
-          </div>
-        </aside>
-
-        <footer class="walk-foot">
-          <p class="walk-sign">나·루터 · 1호 동네 산책 — 양산 덕계 · 2026.12.17</p>
-          <button class="walk-top" type="button" data-act="walk-top">↑ 글 처음으로</button>
-        </footer>
-      </article>
     </section>
 
     <section class="feed-section" aria-labelledby="feed-title">
@@ -342,6 +251,112 @@
     </button>
   </div>
 </nav>
+
+<!-- ============ 상세 읽기 뷰 — 1호 동네 산책 전문 ============
+     여는 순간 history.pushState, 폰 뒤로가기(popstate)·← 버튼은 직전 단계로.
+     상단 '나·루터' 로고를 누르면 어디에 있든 홈 대문 맨 위로. -->
+<section class="reader" id="reader" aria-label="1호 동네 산책 전문" hidden>
+  <div class="reader-bar">
+    <button class="reader-back" type="button" data-act="reader-back" aria-label="직전 화면으로 돌아가기">←</button>
+    <button class="reader-brand" type="button" data-act="home-top" aria-label="나·루터 홈 대문으로">
+      <img src="assets/icon.svg" alt="" width="26" height="26">
+      <span class="reader-brand-text">나<span class="brand-dot">·</span>루터</span>
+    </button>
+    <span class="reader-tag">1호 동네 산책</span>
+  </div>
+  <div class="reader-scroll" id="readerScroll">
+        <article class="walk-article" id="walkArticle" aria-labelledby="walk-title">
+          <header class="walk-head">
+            <p class="walk-eyebrow">1호 동네 산책</p>
+            <h3 class="walk-title" id="walk-title">혹시 아시나요,<br>매일 차로만 지나치던 동네의 다른 얼굴</h3>
+            <p class="walk-sub">양산 덕계 · 무던한 가을 산책</p>
+            <p class="walk-meta"><span>나·루터</span><span>2026.12.17</span><span>사진 13장 · 영상 1개</span></p>
+          </header>
+
+          <p>혹시 아시나요? 우리가 매일 사는 동네인데도, 정작 두 발로 천천히 걸어본 길은 생각보다 몇 군데 안 된다는 걸요.</p>
+          <p>특별할 것 없는 무던한 가을날, 따뜻한 커피 한 잔 손에 쥐고 그저 걷고 싶어 나와 봤습니다.</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/deokgye-walk-1/coffee-blur.jpg" width="900" height="1200" alt="손에 든 따뜻한 가을 커피 한 잔" loading="lazy" decoding="async">
+          </figure>
+
+          <p>늘 차만 타고 스쳐 지나가던 대승1차 앞 육교와 횡단보도. 한때는 수많은 발길이 오르내렸을 육교가 바로 옆에 새로 깔린 횡단보도에 밀려 덩그러니 혼자 서 있더라고요. 더 빠르고 편한 길에 밀려난 오래된 아날로그의 자리 같아 괜히 발걸음이 멈췄습니다.</p>
+
+          <div class="walk-pair">
+            <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/overpass-blur.jpg" width="900" height="1200" alt="대승1차 앞 횡단보도와 그 옆에 서 있는 육교" loading="lazy" decoding="async"></figure>
+            <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/overpass-sign.jpg" width="900" height="1200" alt="전방 보행자 주의 표지판과 육교" loading="lazy" decoding="async"></figure>
+          </div>
+
+          <p>계단 틈새에 작은 풀잎까지 자란 입구를 따라, 저는 늘 아래로만 건넜던 그 육교 위로 조용히 올라가 봤습니다.</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/deokgye-walk-1/overpass-stairs.jpg" width="900" height="1601" alt="계단 틈새에 풀잎이 자란 민트색 육교 입구" loading="lazy" decoding="async">
+          </figure>
+
+          <p>난간 너머로 내려다보니 동네를 감싸 안은 산과 하늘, 그리고 조금 전 지나온 횡단보도와 바쁜 차들이 한눈에 펼쳐지더라고요. 남들이 다 지나치는 편한 길을 비켜 올라서야만 만날 수 있는, 전혀 다른 시야였어요.</p>
+
+          <div class="walk-pair">
+            <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/overpass-road.jpg" width="900" height="1600" alt="육교 위에서 내려다본 도로와 산" loading="lazy" decoding="async"></figure>
+            <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/overpass-sky.jpg" width="900" height="1600" alt="육교 위에서 내려다본 횡단보도와 하늘" loading="lazy" decoding="async"></figure>
+          </div>
+
+          <p>다시 내려와 좁은 인도로 들어서니, 속도를 줄인 만큼만 보이는 풍경들이 하나씩 이어지더라고요. 아스팔트 옆으로 수북이 쌓인 은행잎, 그리고 오래된 나무 아래 조용히 서 있던 정자.</p>
+
+          <div class="walk-pair">
+            <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/ginkgo-path.jpg" width="900" height="1200" alt="아스팔트 옆으로 은행잎이 수북이 쌓인 인도" loading="lazy" decoding="async"></figure>
+            <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/pavilion.jpg" width="900" height="1200" alt="은행잎 아래 조용히 서 있던 정자" loading="lazy" decoding="async"></figure>
+          </div>
+
+          <p>모퉁이 하나를 돌았을 뿐인데 회색 아파트 사이로 넓은 들판이 펼쳐지고, 마른 풀 위로 철새 떼가 날아오르는 모습까지 마주치게 되더라고요.</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/deokgye-walk-1/field-birds.jpg" width="900" height="1200" alt="겨울 들판 위로 날아오르는 철새 떼" loading="lazy" decoding="async">
+          </figure>
+
+          <p>잠깐 걸음을 멈추고 펼쳐 본 책 속 문장이 문득 마음에 닿았습니다.</p>
+          <blockquote class="walk-quote">“사람은 도시를 만들고, 도시는 사람을 만든다.”</blockquote>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/deokgye-walk-1/book-line.jpg" width="900" height="1200" alt="논밭 풍경과 책 속의 문구" loading="lazy" decoding="async">
+          </figure>
+
+          <p>다시 발걸음을 옮기니 발밑에선 마른 은행잎 밟는 소리가 사각사각 들려오더라고요. 아무 말 없이 그 소리만 들으며 걷는 기분이 꽤 좋았습니다.</p>
+
+          <figure class="walk-fig walk-fig--video walk-video">
+            <video controls playsinline preload="metadata" poster="assets/posts/deokgye-walk-1/leaf-poster.jpg" width="720" height="1280" aria-label="은행잎을 밟으며 걷는 낙엽 소리 영상">
+              <source src="assets/posts/deokgye-walk-1/leaf-walk.mp4" type="video/mp4">
+              이 브라우저에서는 영상을 재생할 수 없습니다. <a href="assets/posts/deokgye-walk-1/leaf-walk.mp4">영상 내려받기</a>
+            </video>
+            <figcaption class="walk-video-cap"><span aria-hidden="true">🔊</span> 소리를 켜고 재생해 보세요 — 발밑에서 들리는 낙엽 밟는 소리 ‘사각사각’</figcaption>
+          </figure>
+
+          <p>가만히 걸어보니 결국 우리가 만든 길 위에서 우리가 다시 숨을 고르는 것 같았습니다. 데크 다리를 건너 산과 아파트가 마주 보는 산책로까지 이어지니, 그제야 계절이 눈에 들어옵니다.</p>
+
+          <div class="walk-pair">
+            <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/deck-bridge.jpg" width="900" height="1200" alt="산책로로 이어지는 데크 다리" loading="lazy" decoding="async"></figure>
+            <figure class="walk-fig"><img src="assets/posts/deokgye-walk-1/trail-entrance.jpg" width="900" height="1200" alt="산책로 입구" loading="lazy" decoding="async"></figure>
+          </div>
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/deokgye-walk-1/stream-trail.jpg" width="900" height="1200" alt="산과 아파트가 마주 보는 천변 산책로" loading="lazy" decoding="async">
+          </figure>
+
+          <p class="walk-ending">멀리 안 가셔도 늘 지나치던 동네 한 바퀴에서 마치 여행을 다녀온 듯한 기분을 얻었습니다.^^ 여러분도 오늘 동네 한 바퀴 걸어보시는 건 어떠실까요?</p>
+
+          <aside class="walk-next" aria-label="다음 편 예고">
+            <img class="walk-next-thumb" src="assets/posts/deokgye-walk-1/overpass-road.jpg" width="900" height="1600" alt="육교 위에서 본 도로와 산 (다음 편 예고)" loading="lazy" decoding="async">
+            <div class="walk-next-copy">
+              <p class="walk-next-tag">다음 편 예고 · 같은 자리, 다른 시간</p>
+              <p class="walk-next-title">해가 지고 불이 켜질 무렵,<br>같은 자리에서는 또 어떤 동네가 보일까요?</p>
+            </div>
+          </aside>
+
+          <footer class="walk-foot">
+            <p class="walk-sign">나·루터 · 1호 동네 산책 — 양산 덕계 · 2026.12.17</p>
+            <button class="walk-top" type="button" data-act="walk-top">↑ 글 처음으로</button>
+          </footer>
+        </article>
+  </div>
+</section>
 
 <!-- 공용 모달 -->
 <div class="modal" id="modal" hidden>

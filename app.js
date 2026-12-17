@@ -2,10 +2,15 @@
  * 데이터: window.NARUTEO (data.js)
  * 저장: localStorage (글쓰기·댓글·공감) — Supabase 연동 시 store 부분만 교체
  *
- * 화면 이동 3원칙
+ * 화면 이동 규칙 (2026-12-17 갱신)
  *  1) 4개 탭은 하나의 가로 트랙(.views) — 손가락을 1:1로 따라 밀린다.
- *  2) 탭 전환·모달 열기는 모두 history.pushState로 쌓는다.
- *  3) 뒤로가기(popstate)는 모달 → 직전 탭 순서로 되돌린다.
+ *  2) 탭 전환·모달 열기·상세 읽기 뷰(#reader) 열기는 모두 history.pushState로 쌓는다.
+ *  3) 폰 뒤로가기(popstate)는 **바로 직전 단계**로 되돌린다.
+ *     (홈에서 1호 글을 열었으면 홈으로, 동네이야기에서 글을 열었으면 동네이야기로,
+ *      탭을 넘겼으면 직전 탭으로 — state 그대로 다시 그리는 방식)
+ *  4) 상단 `나·루터` 로고는 어느 상세·모달·탭에 있든 **홈 대문 1페이지 맨 위**로 보낸다.
+ *     (data-act="home-top")
+ *  5) 우리 콘텐츠는 data.js 의 숨은 표식 origin:'nr_core' 로만 구분한다 — 화면에 출력 금지.
  */
 (function () {
   'use strict';
@@ -37,6 +42,8 @@
 
   var TABS = ['home', 'board', 'food', 'guide'];
   var state = { tab: 'home', cat: '전체', region: '전체' };
+  var reader = null;          /* 상세 읽기 뷰(#reader) — 1호 동네 산책 전문 */
+  var readerScroll = null;    /* 그 안의 스크롤 상자 */
 
   var restoring = false;      /* popstate 복원 중 — 중복 push 금지 */
   var suppressClick = false;  /* 스와이프 직후 따라오는 클릭 차단 */
@@ -345,33 +352,46 @@
 
   /* ================= 히스토리 (pushState / popstate) ================= */
 
+  /* state 한 칸 = { t: 탭, m: 모달, v: 상세 뷰, y: 그 화면의 스크롤 위치 } */
   function pushHistory(next) {
     var cur = history.state;
-    var obj = { naruteo: true, t: next.t, m: next.m || null };
+    var obj = {
+      naruteo: true,
+      t: next.t || state.tab,
+      m: next.m || null,
+      v: next.v || null,
+      y: typeof next.y === 'number' ? next.y : Math.round(window.scrollY)
+    };
 
-    if (cur && cur.naruteo && cur.m && !obj.m) {
-      /* 모달에서 탭으로 나가는 이동은 한 칸에 합친다 (뒤로가기 한 번에 원래 탭) */
+    var curOk = !!(cur && cur.naruteo);
+    var curOverlay = curOk && (cur.m || cur.v);     /* 지금 모달·상세 위에 있음 */
+    var nextOverlay = obj.m || obj.v;
+
+    if (curOverlay && !nextOverlay) {
+      /* 모달·상세에서 탭으로 나가는 이동은 한 칸에 합친다 (뒤로가기 한 번에 원래 탭) */
       history.replaceState(obj, '');
-    } else if (cur && cur.naruteo && !cur.m && !obj.m && cur.t === obj.t) {
+    } else if (curOk && !curOverlay && !nextOverlay && cur.t === obj.t) {
       history.replaceState(obj, '');
     } else {
       history.pushState(obj, '');
     }
   }
 
-  /* 탭 이동 — 사용자가 부르는 유일한 창구 */
+  /* 탭 이동 — 사용자가 부르는 유일한 창구 (새 탭은 맨 위에서 시작) */
   function switchTab(tab, opts) {
     opts = opts || {};
     if (TABS.indexOf(tab) === -1) tab = 'home';
     if (modalOpen()) closeModalUI();
+    closeReaderUI();
     setTabUI(tab, opts);
-    if (!restoring && opts.history !== false) pushHistory({ t: tab, m: null });
+    if (!restoring && opts.history !== false) pushHistory({ t: tab, m: null, v: null, y: 0 });
   }
   /* popstate는 "그 자리(state)를 그대로 그린다" — 되돌리기 횟수 계산 없음 */
   function applyHistory(st) {
     var ok = st && st.naruteo;
     var tab = ok && TABS.indexOf(st.t) !== -1 ? st.t : 'home';
     var m = ok ? st.m : null;
+    var v = ok ? st.v : null;
 
     restoring = true;
     if (m) {
@@ -379,8 +399,52 @@
     } else {
       closeModalUI();
     }
-    setTabUI(tab, { keepScroll: tab === state.tab });
+    if (v && v.kind === 'walk') {
+      showReader(true);
+    } else {
+      closeReaderUI();
+    }
+    setTabUI(tab, { keepScroll: true });
     restoring = false;
+
+    /* 그 자리로 돌아오면 스크롤도 그 자리에 (상세 → 홈이면 읽던 대문 위치) */
+    if (ok && typeof st.y === 'number') window.scrollTo({ top: st.y, behavior: 'auto' });
+  }
+
+  /* ================= 상세 읽기 뷰 (#reader) ================= */
+
+  function showReader(silent) {
+    if (!reader) return false;
+    if (modalOpen()) closeModalUI();
+    reader.hidden = false;
+    document.body.classList.add('reader-open');
+    try { $('#app').inert = true; } catch (e) { /* 구형 브라우저 */ }
+    try { $('.tabbar').inert = true; } catch (e) { /* 구형 브라우저 */ }
+    if (readerScroll) readerScroll.scrollTop = 0;
+    if (!silent && !restoring) {
+      /* 열릴 때 반드시 히스토리를 한 칸 쌓는다 — 뒤로가기로 직전 단계 복귀 */
+      pushHistory({ t: state.tab, v: { kind: 'walk' }, y: Math.round(window.scrollY) });
+    }
+    var back = $('.reader-back', reader);
+    if (back && !silent) { try { back.focus({ preventScroll: true }); } catch (e) {} }
+    return true;
+  }
+
+  function closeReaderUI() {
+    if (!reader || reader.hidden) return;
+    reader.hidden = true;
+    document.body.classList.remove('reader-open');
+    try { $('#app').inert = false; } catch (e) {}
+    try { $('.tabbar').inert = false; } catch (e) {}
+  }
+
+  /* 상단 로고 — 어디에 있든 홈 대문 1페이지 맨 위로 */
+  function goHomeTop() {
+    if (modalOpen()) closeModalUI();
+    closeReaderUI();
+    switchTab('home');
+    clearSearch();
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   /* ---------- 검색 ---------- */
@@ -455,6 +519,7 @@
     modalBody.innerHTML = html;
     lastFocus = document.activeElement;
     modal.hidden = false;
+    document.body.classList.add('modal-open');
     document.body.style.overflow = 'hidden';
     var dialog = $('.modal-dialog', modal);
     dialog.scrollTop = 0;
@@ -466,6 +531,7 @@
     if (!modal || modal.hidden) return;
     modal.hidden = true;
     modalBody.innerHTML = '';
+    document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
@@ -838,8 +904,15 @@
     }
 
     if (act === 'card') { showModal({ kind: 'card', id: el.dataset.id }); return; }
-    if (act === 'walk') { scrollToWalk($('#walkArticle')); return; }
-    if (act === 'walk-top') { scrollToWalk($('#walkCover')); return; }
+    if (act === 'walk') { showReader(); return; }
+    if (act === 'reader-back') {
+      var hs = history.state;
+      if (hs && hs.naruteo && hs.v) history.back();   /* 폰 뒤로가기와 같은 한 칸 */
+      else closeReaderUI();
+      return;
+    }
+    if (act === 'walk-top') { scrollReaderTop(); return; }
+    if (act === 'home-top') { goHomeTop(); return; }
     if (act === 'post') { showModal({ kind: 'post', id: el.dataset.id }); return; }
     if (act === 'food') { showModal({ kind: 'food', id: el.dataset.id }); return; }
     if (act === 'write') { showModal({ kind: 'write', cat: el.dataset.cat }); return; }
@@ -861,23 +934,22 @@
       else if (kind === 'post') showModal({ kind: 'post', id: sid });
       else if (kind === 'food') showModal({ kind: 'food', id: sid });
       else if (kind === 'guide') switchTab('guide', { step: sid });
-      else if (kind === 'walk') scrollToWalk($('#walkArticle'));
+      else if (kind === 'walk') showReader();
       return;
     }
   }
 
-  /* 1호 동네 산책 — 표지 카드↔본문 사이를 부드럽게 오간다(히스토리는 쌓지 않는다) */
-  function scrollToWalk(el) {
-    if (!el) return;
-    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 62;
+  /* 상세 읽기 뷰 안에서 글 처음으로 — 창이 아니라 리더 스크롤 상자를 움직인다 */
+  function scrollReaderTop() {
+    if (!readerScroll) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+    readerScroll.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   }
 
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]');
     if (!el) return;
-    if (el.tagName === 'A' && el.dataset.act === 'tab') e.preventDefault();
+    if (el.tagName === 'A' && el.getAttribute('href') === '#') e.preventDefault();
     onAction(el);
   });
 
@@ -946,12 +1018,14 @@
 
     raftBanner = $('#raftBanner');
     raftGroup = raftBanner ? $('.raft-group', raftBanner) : null;
+    reader = $('#reader');
+    readerScroll = $('#readerScroll');
 
     bindSearch();
     bindSwipe();
 
     /* 첫 진입: 현재 자리를 히스토리에 새겨 두고(뒤로가기 기준점) 홈을 그린다 */
-    history.replaceState({ naruteo: true, t: 'home', m: null }, '');
+    history.replaceState({ naruteo: true, t: 'home', m: null, v: null, y: 0 }, '');
     setTabUI('home');
     syncHeight();
     syncBanner(true);

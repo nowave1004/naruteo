@@ -311,6 +311,9 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
 
 /* ===== 모달 ===== */
 .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+/* 모달이 열려 있어도 상단 `나·루터` 로고는 눌리게 헤더를 막 위로 올린다
+   (어느 모달에 있든 로고 = 홈 대문 맨 위) */
+body.modal-open .site-header{z-index:65}
 .modal-backdrop{position:absolute;inset:0;background:rgba(31,42,68,.5)}
 .modal-dialog{
   position:relative;width:100%;max-width:560px;max-height:88vh;overflow:auto;
@@ -383,38 +386,67 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
 }
 @keyframes toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 
-/* ===== 1호 동네 산책 (홈 1페이지 콘텐츠) ===== */
-.walk{margin:0 0 26px}
-.walk-cover{
-  position:relative;display:block;width:100%;padding:0;overflow:hidden;text-align:left;
-  background:var(--navy);border:1px solid var(--line);border-radius:18px;
-  box-shadow:var(--shadow);color:#fff;
+/* ===== 1호 동네 산책 (대문 요약 카드 → 상세 읽기 뷰) ===== */
+.walk{margin:0 0 24px}
+.walk-card{
+  display:flex;align-items:stretch;gap:12px;width:100%;padding:10px;text-align:left;
+  background:var(--white);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 1px 3px rgba(31,42,68,.04);
+  transition:transform .15s ease,box-shadow .15s ease;
 }
-.walk-cover img{
-  display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 42%;
-  transition:transform .5s cubic-bezier(.22,1,.36,1);
+.walk-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.walk-card-thumb{
+  flex:none;display:block;width:92px;height:118px;object-fit:cover;object-position:50% 42%;
+  border-radius:11px;background:var(--stone);
 }
-.walk-cover:hover img{transform:scale(1.03)}
-.walk-cover:active img{transform:scale(1.01)}
-.walk-cover-shade{
-  position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(31,42,68,0) 24%,rgba(31,42,68,.55) 55%,rgba(31,42,68,.95) 100%);
+.walk-card-body{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;padding:2px 2px 2px 0}
+.walk-card-tag{font-size:10px;font-weight:800;letter-spacing:.3px;color:var(--coral)}
+.walk-card-title{
+  font-size:14px;font-weight:800;line-height:1.42;letter-spacing:-.4px;color:var(--navy);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
-.walk-cover-copy{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px}
-.walk-cover-tag{align-self:flex-start;background:var(--coral);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.3px;border-radius:999px;padding:4px 10px}
-.walk-cover-title{font-size:20px;font-weight:800;line-height:1.34;letter-spacing:-.7px;color:#fff}
-.walk-cover-sub{font-size:11.5px;color:rgba(255,255,255,.84);line-height:1.5}
-.walk-cover-cta{
-  align-self:flex-start;margin-top:4px;display:inline-flex;align-items:center;gap:5px;
-  background:rgba(255,255,255,.95);color:var(--navy);font-size:12px;font-weight:800;
-  border-radius:999px;padding:8px 14px;
+.walk-card-sub{font-size:11px;color:var(--ink-2);line-height:1.45}
+.walk-card-cta{
+  margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;
+  background:var(--navy);color:#fff;font-size:11.5px;font-weight:800;
+  border-radius:999px;padding:6px 12px;
+}
+.walk-card:active .walk-card-cta{transform:translateY(1px)}
+
+/* ===== 상세 읽기 뷰 (1호 동네 산책 전문) =====
+   대문 위에 전체 화면으로 덮는 별도 뷰. 여는 순간 history.pushState,
+   폰 뒤로가기·←는 직전 단계로, 상단 '나·루터' 로고는 홈 대문 맨 위로. */
+.reader{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--stone)}
+body.reader-open{overflow:hidden}
+.reader-bar{
+  flex:none;display:flex;align-items:center;gap:4px;min-height:56px;
+  padding:env(safe-area-inset-top) 10px 0;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.reader-back{
+  flex:none;width:38px;height:38px;border-radius:50%;border:0;background:none;
+  color:var(--navy);font-size:19px;line-height:1;display:grid;place-items:center;
+}
+.reader-back:active{background:var(--stone)}
+.reader-brand{
+  display:flex;align-items:center;gap:7px;margin:0 auto 0 0;padding:4px 8px;
+  background:none;border:0;border-radius:10px;color:var(--navy);text-decoration:none;
+}
+.reader-brand:active{background:var(--stone)}
+.reader-brand img{display:block;width:26px;height:26px;border-radius:7px}
+.reader-brand-text{font-size:16px;font-weight:800;letter-spacing:-.5px}
+.reader-tag{flex:none;padding-right:6px;font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.reader-scroll{
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:0 0 calc(26px + env(safe-area-inset-bottom));
 }
 
 .walk-article{
-  margin:14px 0 0;padding:20px 16px 18px;
+  margin:12px auto 0;padding:20px 16px 18px;
   background:var(--white);border:1px solid var(--line);border-radius:18px;
   box-shadow:0 1px 3px rgba(31,42,68,.04);scroll-margin-top:66px;
 }
+.reader .walk-article{max-width:720px}
 .walk-head{margin:0 0 16px}
 .walk-eyebrow{margin:0 0 8px !important;font-size:10.5px !important;font-weight:800;letter-spacing:1.6px;color:var(--coral) !important;line-height:1.4 !important}
 .walk-title{margin:0;font-size:22px;font-weight:800;line-height:1.34;letter-spacing:-.8px;color:var(--navy)}
@@ -463,11 +495,10 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
   .banner-slot{height:132px}
   .raft-banner-inner{right:auto;left:50%;transform:translateX(-50%);width:100%}
   .hero-art{height:180px;background-size:cover;background-position:center 72%}
-  .walk-cover img{aspect-ratio:16/9;object-position:50% 46%}
-  .walk-cover-copy{padding:22px 24px 20px}
-  .walk-cover-title{font-size:26px}
-  .walk-cover-sub{font-size:12.5px}
-  .walk-article{max-width:720px;margin:16px auto 0;padding:30px 32px 26px}
+  .walk-card-thumb{width:132px;height:120px}
+  .walk-card-title{font-size:15px;-webkit-line-clamp:2}
+  .walk-card-sub{font-size:11.5px}
+  .reader .walk-article{padding:30px 32px 26px}
   .walk-title{font-size:28px}
   .walk-article p{font-size:15px}
   .walk-video video{max-width:360px}

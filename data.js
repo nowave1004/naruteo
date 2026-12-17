@@ -3,6 +3,14 @@
  * - 추후 Supabase 연동 시: posts/food 를 테이블 조회로 바꾸고
  *   app.js 의 store(글쓰기·댓글·공감) 부분만 교체하면 화면 코드는 그대로 씁니다.
  * - 글·댓글 본문은 "2026-12 기준"으로 확인된 내용과 경험담(추정)을 구분해 적었습니다.
+ *
+ * [숨은 표식 origin = 'nr_core']  (2026-12-17)
+ * - 우리(운영자)가 쓴 콘텐츠 — 1호 동네 산책(D.walk) · 오늘의 나루터 카드(D.cards) ·
+ *   시드 글(D.posts) · 맛집지도 초안(D.food) · 준비가이드(D.guide) — 의 모든 데이터 객체에
+ *   내부 식별 필드 origin: 'nr_core' 를 심어 두었습니다.
+ * - 향후 유저가 쓴 글(localStorage·Supabase)에는 이 필드가 없으므로,
+ *   NARUTEO.isCore(item) 또는 item.origin === NARUTEO.CORE_ORIGIN 으로 우리 글과 구분합니다.
+ * - 화면(UI)에는 절대 출력하지 않습니다. 관리자·운영 도구에서만 읽습니다.
  */
 window.NARUTEO = {
   site: {
@@ -12,8 +20,10 @@ window.NARUTEO = {
     simulatorUrl: 'https://nowave1004.github.io/rider-debut-quest/'
   },
 
-  /* 홈 1페이지 1호 콘텐츠 — 1호 동네 산책(양산 덕계). 본문은 index.html 안에 있다. */
+  /* 홈 1페이지 1호 콘텐츠 — 1호 동네 산책(양산 덕계).
+     대문에는 요약 카드만 두고, 전문(사진 13장·영상 1개)은 index.html 의 상세 뷰(#reader)에 있다. */
   walk: {
+    origin: 'nr_core',
     title: '혹시 아시나요, 매일 차로만 지나치던 동네의 다른 얼굴',
     sub: '양산 덕계 · 무던한 가을 산책',
     text: '동네 산책 양산 덕계 대승1차 육교 횡단보도 계단 은행잎 정자 들판 철새 논밭 책 문구 사람은 도시를 만들고 도시는 사람을 만든다 낙엽 밟는 소리 사각사각 영상 데크 다리 산책로 입구 천변 산책로 다음 편 예고 같은 자리 다른 시간'
@@ -22,7 +32,7 @@ window.NARUTEO = {
   /* 홈 2열(모바일)·4열(PC) 카드 — 클릭하면 상세 읽기 모달 */
   cards: [
     {
-      id: 'c1',
+      id: 'c1', origin: 'nr_core',
       tag: '준비 순서',
       title: '배민·쿠팡 커넥트, 가입부터 첫 배달까지 순서',
       excerpt: '가입 버튼을 누르기 전에 추천인 코드, 그다음 3시간 교육, 서류, 보험 승인. 순서를 바꾸면 첫날 콜이 안 옵니다.',
@@ -42,7 +52,7 @@ window.NARUTEO = {
       cta: { label: '준비가이드 전체 보기', tab: 'guide' }
     },
     {
-      id: 'c2',
+      id: 'c2', origin: 'nr_core',
       tag: '배달맛집',
       title: '픽업 대기 짧은 덕계·평산동 배달맛집',
       excerpt: '라이더가 다시 찾는 집 위주로 골랐습니다. 픽업 동선·주차·추천 메뉴까지 한 장에.',
@@ -60,7 +70,7 @@ window.NARUTEO = {
       cta: { label: '맛집지도 열기', tab: 'food' }
     },
     {
-      id: 'c3',
+      id: 'c3', origin: 'nr_core',
       tag: '겨울 장비',
       title: '12월 한파 버티는 방한장비, 뭘 먼저 살까',
       excerpt: '장갑 → 핸들 커버 → 목·발 순서. 3만 원대와 6만 원대, 실제로 다른 점.',
@@ -78,7 +88,7 @@ window.NARUTEO = {
       cta: { label: '장비 이야기 보기', tab: 'board', filter: '장비' }
     },
     {
-      id: 'c4',
+      id: 'c4', origin: 'nr_core',
       tag: '입문 체험',
       title: '첫 콜부터 정산까지, 1분 시뮬레이터로 미리',
       excerpt: '가입·교육·보험·첫 배달을 게임처럼 한 번 돌려 봅니다. 시작 전에 막히는 곳이 어디인지 보입니다.',
@@ -99,7 +109,7 @@ window.NARUTEO = {
   /* 동네이야기 시드 글 — 추천인 코드 타이밍·수입·예산·명의·맛집·장비·보험·교육·보너스·막힘 */
   posts: [
     {
-      id: 'p1', cat: '질문', hot: 1, likes: 18, time: '12분 전', author: '평산동 새내기',
+      id: 'p1', origin: 'nr_core', cat: '질문', hot: 1, likes: 18, time: '12분 전', author: '평산동 새내기',
       title: '배민커넥트 가입할 때 추천인 코드, 어디서 넣나요?',
       body: [
         '친구가 코드를 줬는데 가입 화면에서 못 보고 지나쳤습니다. 앱에는 그런 칸이 다시 안 나오더라고요.',
@@ -113,7 +123,7 @@ window.NARUTEO = {
       ]
     },
     {
-      id: 'p2', cat: '알뜰신잡', hot: 2, likes: 15, time: '38분 전', author: '양산 3년차', img: 'assets/card-prep.jpg',
+      id: 'p2', origin: 'nr_core', cat: '알뜰신잡', hot: 2, likes: 15, time: '38분 전', author: '양산 3년차', img: 'assets/card-prep.jpg',
       title: '라이더 하루 수입, 솔직히 얼마 나오나요?',
       body: [
         '처음 시작할 때 제일 궁금한 게 하루에 얼마 버는지인데, 광고에는 좋은 날만 나옵니다.',
@@ -127,7 +137,7 @@ window.NARUTEO = {
       ]
     },
     {
-      id: 'p3', cat: '알뜰신잡', hot: 3, likes: 12, time: '1시간 전', author: '덕계동 라이더',
+      id: 'p3', origin: 'nr_core', cat: '알뜰신잡', hot: 3, likes: 12, time: '1시간 전', author: '덕계동 라이더',
       title: '첫 오토바이 예산, 얼마를 잡아야 하나요?',
       body: [
         '차 값만 생각하고 시작했다가 보험·장비에서 더 나간 분들이 많습니다.',
@@ -140,7 +150,7 @@ window.NARUTEO = {
       ]
     },
     {
-      id: 'p4', cat: '질문', hot: 4, likes: 21, time: '2시간 전', author: '나·루터 운영',
+      id: 'p4', origin: 'nr_core', cat: '질문', hot: 4, likes: 21, time: '2시간 전', author: '나·루터 운영',
       title: '타인 명의로 투잡 뛰면 왜 안 되나요?',
       body: [
         '가족 명의 폰·계좌로 가입해서 뛰는 이야기가 종종 올라옵니다. 결론부터 말하면 두 플랫폼 모두 본인 명의만 됩니다.',
@@ -154,7 +164,7 @@ window.NARUTEO = {
       ]
     },
     {
-      id: 'p5', cat: '맛집', hot: 5, likes: 9, time: '3시간 전', author: '덕계 픽업러', sample: true, img: 'assets/card-food.jpg',
+      id: 'p5', origin: 'nr_core', cat: '맛집', hot: 5, likes: 9, time: '3시간 전', author: '덕계 픽업러', sample: true, img: 'assets/card-food.jpg',
       title: '덕계·평산동, 저녁에 픽업 대기 짧은 집 (초안)',
       body: [
         '저녁 6~9시에 덕계는 치킨·호프 쪽이 몰립니다. 같은 상권이라도 매장 안쪽 카운터에서 바로 주는 곳이 있고, 조리 마감을 기다려야 하는 곳이 있습니다.',
@@ -166,7 +176,7 @@ window.NARUTEO = {
       ]
     },
     {
-      id: 'p6', cat: '장비', hot: 6, likes: 11, time: '4시간 전', author: '한파 라이더', img: 'assets/card-gear.jpg',
+      id: 'p6', origin: 'nr_core', cat: '장비', hot: 6, likes: 11, time: '4시간 전', author: '한파 라이더', img: 'assets/card-gear.jpg',
       title: '12월 방한장갑, 3만 원대와 6만 원대 뭐가 다른가요',
       body: [
         '3만 원대는 방수는 되는데 두께가 얇아 30분쯤 지나면 손끝이 시립니다. 6만 원대는 안감이 두껍고 손목 조임이 있어 1시간 반까지 버팁니다.',
@@ -180,7 +190,7 @@ window.NARUTEO = {
       ]
     },
     {
-      id: 'p7', cat: '알뜰신잡', hot: 7, likes: 14, time: '5시간 전', author: '나·루터 운영',
+      id: 'p7', origin: 'nr_core', cat: '알뜰신잡', hot: 7, likes: 14, time: '5시간 전', author: '나·루터 운영',
       title: '유상운송보험, 시간제 vs 개인 — 나는 어느 쪽?',
       body: [
         '2026-12-03부터는 기존 라이더까지 유상운송보험 확인이 확대됐습니다. 보험 없이 뛰면 계약 자체가 안 됩니다.',
@@ -194,7 +204,7 @@ window.NARUTEO = {
       ]
     },
     {
-      id: 'p8', cat: '질문', hot: 8, likes: 16, time: '6시간 전', author: '가입만 한 사람',
+      id: 'p8', origin: 'nr_core', cat: '질문', hot: 8, likes: 16, time: '6시간 전', author: '가입만 한 사람',
       title: '3시간 교통안전교육, 계약 전에 꼭 들어야 하나요?',
       body: [
         '예전에는 가입하고 나중에 들어도 됐다고 하는데, 지금은 다르다고 해서요.',
@@ -207,7 +217,7 @@ window.NARUTEO = {
       ]
     },
     {
-      id: 'p9', cat: '알뜰신잡', hot: 9, likes: 10, time: '8시간 전', author: '양산 3년차',
+      id: 'p9', origin: 'nr_core', cat: '알뜰신잡', hot: 9, likes: 10, time: '8시간 전', author: '양산 3년차',
       title: '첫 배달 보너스, 조건 놓치면 못 받습니다',
       body: [
         '가입만 하면 들어오는 줄 아는 분이 많은데, 조건이 붙습니다.',
@@ -220,7 +230,7 @@ window.NARUTEO = {
       ]
     },
     {
-      id: 'p10', cat: '질문', hot: 10, likes: 13, time: '10시간 전', author: '콜 대기 중', img: 'assets/card-sim.jpg',
+      id: 'p10', origin: 'nr_core', cat: '질문', hot: 10, likes: 13, time: '10시간 전', author: '콜 대기 중', img: 'assets/card-sim.jpg',
       title: '가입했는데 콜이 안 와요. 뭐가 남은 걸까요?',
       body: [
         '가입은 끝났고 앱도 켜지는데 배차가 안 잡힙니다.',
@@ -237,23 +247,23 @@ window.NARUTEO = {
 
   /* 맛집지도 — 운영자 초안(샘플). 실제 매장명은 라이더 제보로 채웁니다. */
   food: [
-    { id: 'f1', region: '덕계·평산', name: '덕계 중앙로 국밥·분식 골목', kind: '국밥·분식', wait: '3~5분',
+    { id: 'f1', origin: 'nr_core', region: '덕계·평산', name: '덕계 중앙로 국밥·분식 골목', kind: '국밥·분식', wait: '3~5분',
       pickup: '매장 안쪽 카운터, 포장 봉투 미리 준비됨', parking: '골목 입구 2대, 5분 이내', menu: '순대국밥·수육·김밥', time: '오전 11시~오후 9시' },
-    { id: 'f2', region: '덕계·평산', name: '평산동 분식·김밥 거리', kind: '분식', wait: '2~4분',
+    { id: 'f2', origin: 'nr_core', region: '덕계·평산', name: '평산동 분식·김밥 거리', kind: '분식', wait: '2~4분',
       pickup: '카운터 앞 즉시 수령, 2차 콜 잡히는 방향', parking: '매장 앞 정차 가능', menu: '참치김밥·떡볶이·라면', time: '오전 10시 30분~오후 8시' },
-    { id: 'f3', region: '덕계·평산', name: '덕계 치킨·호프 상권', kind: '치킨·야식', wait: '10~20분',
+    { id: 'f3', origin: 'nr_core', region: '덕계·평산', name: '덕계 치킨·호프 상권', kind: '치킨·야식', wait: '10~20분',
       pickup: '저녁 6~9시 붐빔, 전화 포장 권장', parking: '뒷골목 공영주차장 30분', menu: '후라이드·양념·감자튀김', time: '오후 4시~새벽 1시' },
-    { id: 'f4', region: '물금·증산', name: '물금역 앞 카페·디저트', kind: '카페', wait: '5~8분',
+    { id: 'f4', origin: 'nr_core', region: '물금·증산', name: '물금역 앞 카페·디저트', kind: '카페', wait: '5~8분',
       pickup: '도보 픽업, 컵 홀더 필수', parking: '역 주변 정차 어려움', menu: '아메리카노·케이크·베이글', time: '오전 8시~오후 10시' },
-    { id: 'f5', region: '물금·증산', name: '증산 마라탕·중식', kind: '중식', wait: '8~15분',
+    { id: 'f5', origin: 'nr_core', region: '물금·증산', name: '증산 마라탕·중식', kind: '중식', wait: '8~15분',
       pickup: '용기가 무거움, 큰 박스 필요', parking: '상가 뒤편 주차 10분', menu: '마라탕·꿔바로우·짜장', time: '오전 11시~오후 9시 30분' },
-    { id: 'f6', region: '물금·증산', name: '증산 편의점·야식 코너', kind: '편의점', wait: '1~3분',
+    { id: 'f6', origin: 'nr_core', region: '물금·증산', name: '증산 편의점·야식 코너', kind: '편의점', wait: '1~3분',
       pickup: '24시간, 심야 콜 대응', parking: '매장 앞 정차', menu: '도시락·컵라면·안주', time: '24시간' }
   ],
 
   /* 준비가이드 — research/rider-prep-sequence.md (2026-12-15 조사) 기준 */
   guide: [
-    { n: 1, title: '시작 전 준비 — 가입 화면에 들어가기 전에',
+    { n: 1, origin: 'nr_core', title: '시작 전 준비 — 가입 화면에 들어가기 전에',
       bullets: [
         '본인 명의 휴대폰·계좌 (가족 명의 불가)',
         '만 19세 이상, 오토바이는 2종 소형 이상 면허 + 이륜차등록증',
@@ -261,14 +271,14 @@ window.NARUTEO = {
         '추천인 코드를 받았다면 미리 메모'
       ],
       tip: '배민은 추천인 ID 칸을 지나치면 되돌릴 수 없습니다. 준비 목록의 마지막 한 줄이 가장 값비쌉니다.' },
-    { n: 2, title: '앱 설치·회원가입',
+    { n: 2, origin: 'nr_core', title: '앱 설치·회원가입',
       bullets: [
         '배민커넥트 앱(배달의민족 앱 아님) / 쿠팡이츠 배달파트너 앱',
         '배민: 약관 → 본인인증 → 아이디 → 지역(시·군·구) → 배달수단(면허번호)',
         '쿠팡: 이메일 → 정책 동의 → 휴대폰 인증 → 정산계좌 → 주민번호(원천징수) → 수단 → 지역'
       ],
       tip: '지역을 잘못 고르면 배차 권역이 달라집니다. 정산 계좌가 어긋나면 보너스가 안 들어옵니다.' },
-    { n: 3, title: '추천인 코드 — 플랫폼마다 넣는 자리가 다릅니다',
+    { n: 3, origin: 'nr_core', title: '추천인 코드 — 플랫폼마다 넣는 자리가 다릅니다',
       bullets: [
         '배민: 회원가입 화면 안 "추천인 ID(선택사항)" — 가입 버튼 전이 마지막',
         '쿠팡: 가입 후 프로필 → 친구 초대 이벤트 → 첫 배달 전까지',
@@ -276,7 +286,7 @@ window.NARUTEO = {
         '누가 내 코드로 왔는지는 앱에 표시되지 않습니다 — 초대할 때 조건·기한을 문자로 남기세요'
       ],
       tip: '이 단계는 광고이기도 합니다. 내 코드를 공개하면 "이 코드로 가입하면 저도 보상을 받습니다" 한 줄을 함께 적는 게 맞습니다.' },
-    { n: 4, title: '3시간 교통안전교육 — 계약 전 필수',
+    { n: 4, origin: 'nr_core', title: '3시간 교통안전교육 — 계약 전 필수',
       bullets: [
         '2026-12-03부터 신규 종사자 계약 전 이수 의무 (생활물류서비스산업발전법)',
         '앱이 안내하는 교육 사이트에서 별도 가입(앱과 같은 이름·번호) 후 수강',
@@ -284,7 +294,7 @@ window.NARUTEO = {
         '이 교육을 들으면 산업안전보건교육도 함께 이수한 것으로 인정 — 2시간 따로가 아닙니다'
       ],
       tip: '이름·전화번호가 앱과 한 글자라도 다르면 수료가 붙지 않습니다. 반영에 1~2시간 걸리는 경우도 있습니다.' },
-    { n: 5, title: '서류·인증 — 여기서 제일 많이 막힙니다',
+    { n: 5, origin: 'nr_core', title: '서류·인증 — 여기서 제일 많이 막힙니다',
       bullets: [
         '범죄경력회보서 (생활물류법 제19조의2·19조의3) — 발급 시 플랫폼별 시설기관 ID 입력',
         '헬멧(안전모) 착용 사진 인증',
@@ -292,7 +302,7 @@ window.NARUTEO = {
         '심사에 1~7일 걸린 사례가 있어 첫 배달 날짜에서 빼 두어야 합니다'
       ],
       tip: '"가입했는데 콜이 안 온다"의 절반은 이 단계가 남아 있어서입니다.' },
-    { n: 6, title: '보험 승인 — 돈이 아니라 "승인"이 관문',
+    { n: 6, origin: 'nr_core', title: '보험 승인 — 돈이 아니라 "승인"이 관문',
       bullets: [
         '유상운송보험 없으면 계약 불가 (대인 무한·대물 2천만 원 이상)',
         '시간제보험: 뛴 시간만큼 / 개인 유상운송보험: 두 플랫폼 모두 인정',
@@ -300,7 +310,7 @@ window.NARUTEO = {
         '쿠팡: 시간제보험 자동 반영 / 개인보험은 증권 업로드 후 심사(영업일 3일 안팎)'
       ],
       tip: '이미 개인 유상운송보험이 있으면 앱에서 "개인유상보험이 있어요" 경로를 쓰면 됩니다. 보험사별로 필요한 서류가 다릅니다.' },
-    { n: 7, title: '활성화·첫 배달',
+    { n: 7, origin: 'nr_core', title: '활성화·첫 배달',
       bullets: [
         '운행 버튼은 교육·서류·보험·지역 설정이 모두 확인되어야 켜집니다',
         '첫 배달 흐름: 콜 수락 → 매장 이동 → 주문 확인·픽업 → 배달지 → 요청사항 → 완료',
@@ -317,4 +327,10 @@ window.NARUTEO = {
     { label: '쿠팡 안전보건교육 사이트', url: 'https://edp.wisehrd.com/front/usr/join.do' },
     { label: '생활물류서비스산업발전법', url: 'https://www.law.go.kr/법령/생활물류서비스산업발전법' }
   ]
+};
+
+/* 숨은 표식 — 우리 글 구분용 (화면에 출력하지 않음) */
+window.NARUTEO.CORE_ORIGIN = 'nr_core';
+window.NARUTEO.isCore = function (item) {
+  return !!item && item.origin === window.NARUTEO.CORE_ORIGIN;
 };
