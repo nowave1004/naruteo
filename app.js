@@ -398,6 +398,9 @@
     var hits = [];
     var hit = function (text) { return String(text).toLowerCase().indexOf(q) !== -1; };
 
+    if (D.walk && hit(D.walk.title + ' ' + D.walk.sub + ' ' + D.walk.text)) {
+      hits.push({ kind: 'walk', id: '1', title: D.walk.title, meta: '1호 동네 산책 · 양산 덕계' });
+    }
     D.cards.forEach(function (c) {
       if (hit(c.title + ' ' + c.excerpt + ' ' + c.tag)) {
         hits.push({ kind: 'card', id: c.id, title: c.title, meta: '홈 · ' + c.tag });
@@ -691,6 +694,8 @@
     if (modalOpen()) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (e.target.closest('input, textarea, select, option, [contenteditable=""], [contenteditable="true"]')) return;
+    /* 영상은 재생·탐색(스크러버 드래그)을 가로 스와이프로 가로채지 않는다 */
+    if (e.target.closest('video')) return;
 
     drag = {
       x0: e.clientX, y0: e.clientY, dx: 0, active: false,
@@ -833,6 +838,8 @@
     }
 
     if (act === 'card') { showModal({ kind: 'card', id: el.dataset.id }); return; }
+    if (act === 'walk') { scrollToWalk($('#walkArticle')); return; }
+    if (act === 'walk-top') { scrollToWalk($('#walkCover')); return; }
     if (act === 'post') { showModal({ kind: 'post', id: el.dataset.id }); return; }
     if (act === 'food') { showModal({ kind: 'food', id: el.dataset.id }); return; }
     if (act === 'write') { showModal({ kind: 'write', cat: el.dataset.cat }); return; }
@@ -854,8 +861,17 @@
       else if (kind === 'post') showModal({ kind: 'post', id: sid });
       else if (kind === 'food') showModal({ kind: 'food', id: sid });
       else if (kind === 'guide') switchTab('guide', { step: sid });
+      else if (kind === 'walk') scrollToWalk($('#walkArticle'));
       return;
     }
+  }
+
+  /* 1호 동네 산책 — 표지 카드↔본문 사이를 부드럽게 오간다(히스토리는 쌓지 않는다) */
+  function scrollToWalk(el) {
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 62;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
   }
 
   document.addEventListener('click', function (e) {
