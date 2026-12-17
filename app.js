@@ -414,9 +414,59 @@
 
   /* ================= 상세 읽기 뷰 (#reader) ================= */
 
-  /* 편의 동네 산책·쉼표를 한 리더(#reader) 안에서 갈아 끼운다 — walk1(덕계) / walk2(서창) / walk3(맥날 2층) */
-  var WALK_TAG = { walk1: '1호 동네 산책', walk2: '2호 동네 산책', walk3: '3호 동네 쉼표' };
-  var WALK_IDS = ['walk1', 'walk2', 'walk3'];
+  /* 편의 동네 산책·쉼표를 한 리더(#reader) 안에서 갈아 끼운다
+     — walk1(덕계) / walk2(서창) / walk3(맥날 2층) / walk4(포항 불꽃) */
+  var WALK_TAG = { walk1: '1호 동네 산책', walk2: '2호 동네 산책', walk3: '3호 동네 쉼표', walk4: '4호 다른 동네 나들이' };
+  var WALK_IDS = ['walk1', 'walk2', 'walk3', 'walk4'];
+  var currentWalk = '';       /* 지금 리더에 열린 글 id — 해시·공유 링크용 */
+
+  /* 각 글의 고유 딥링크 — https://narouter.kr/#walk1 … #walk4
+     주소창 해시를 그대로 링크로 쓰므로, 붙여넣으면 그 글이 바로 열린다. */
+  function walkUrl(id) { return 'https://narouter.kr/#' + id; }
+
+  function hashWalk() {
+    var m = /^#(walk[1-4])$/.exec(location.hash || '');
+    return m ? m[1] : '';
+  }
+
+  /* 지금 히스토리 칸의 주소만 바꾸고 (칸을 새로 쌓지 않는다) */
+  function setHash(id) {
+    var url = location.pathname + location.search + (id ? '#' + id : '');
+    if (location.pathname + location.search + (location.hash || '') === url) return;
+    try { history.replaceState(history.state, '', url); } catch (e) { /* 구형 브라우저 */ }
+  }
+
+  /* '다른 이야기 이어 보기' 카드 목록 — 각 글 맨 아래(공유 버튼 아래)에 지금 글만 밖고 쌓는다 */
+  var WALK_CARDS = [
+    { id: 'walk1', no: '1호 동네 산책', title: '혹시 아시나요, 매일 차로만 지나치던 동네의 다른 얼굴',
+      thumb: 'assets/posts/deokgye-walk-1/overpass-blur.jpg' },
+    { id: 'walk2', no: '2호 동네 산책', title: '까악~! 서창 길가 화단에서 움직이는 하얀 솜뭉치의 정체는?',
+      thumb: 'assets/posts/seochang-rabbit-2/rabbit-far.jpg' },
+    { id: 'walk3', no: '3호 동네 쉼표', title: '혹시 평일 오후 2시, 2층 창가를 통째로 빌려보신 적 있으신가요?',
+      thumb: 'assets/posts/deokgye-mcd-3/window-seat.jpg' },
+    { id: 'walk4', no: '4호 다른 동네 나들이', title: '포항 출장 갔다가 숙박비 3배 ㄷㄷㄷ… 하지만 인정이다, 이건',
+      thumb: 'assets/posts/pohang-fireworks-4/bridge-crowd.jpg', low: true }
+  ];
+
+  function renderWalkMore() {
+    $$('.walk-more-list').forEach(function (box) {
+      var own = box.dataset.own;
+      var idx = 0;
+      WALK_CARDS.forEach(function (c, i) { if (c.id === own) idx = i; });
+      /* 자기 다음 호부터 이어서 — 1호엔 2·3·4호, 3호엔 4·1·2호 */
+      var order = WALK_CARDS.slice(idx + 1).concat(WALK_CARDS.slice(0, idx));
+      box.innerHTML = order.map(function (c) {
+        return '' +
+          '<button class="walk-more-card" type="button" data-act="walk" data-post="' + esc(c.id) + '">' +
+            '<img class="walk-more-thumb' + (c.low ? ' walk-more-thumb--low' : '') + '" src="' + esc(c.thumb) + '" alt="" loading="lazy" decoding="async">' +
+            '<span class="walk-more-body">' +
+              '<span class="walk-more-no">' + esc(c.no) + '</span>' +
+              '<span class="walk-more-name">' + esc(c.title) + '</span>' +
+            '</span>' +
+          '</button>';
+      }).join('');
+    });
+  }
 
   function showReader(postId, silent) {
     if (!reader) return false;
@@ -429,6 +479,7 @@
     });
     var tag = $('#readerTag', reader);
     if (tag && WALK_TAG[id]) tag.textContent = WALK_TAG[id];
+    currentWalk = id;
     reader.hidden = false;
     document.body.classList.add('reader-open');
     try { $('#app').inert = true; } catch (e) { /* 구형 브라우저 */ }
@@ -438,6 +489,8 @@
       /* 열릴 때 반드시 히스토리를 한 칸 쌓는다 — 뒤로가기로 직전 단계 복귀 */
       pushHistory({ t: state.tab, v: { kind: 'walk', id: id }, y: Math.round(window.scrollY) });
     }
+    /* 주소창도 그 글의 딥링크(#walkN)로 — 복사·즐겨찾기에 그대로 쓴다 */
+    setHash(id);
     var back = $('.reader-back', reader);
     if (back && !silent) { try { back.focus({ preventScroll: true }); } catch (e) {} }
     return true;
@@ -445,6 +498,8 @@
 
   function closeReaderUI() {
     if (!reader || reader.hidden) return;
+    currentWalk = '';
+    setHash('');
     reader.hidden = true;
     document.body.classList.remove('reader-open');
     try { $('#app').inert = false; } catch (e) {}
@@ -483,6 +538,9 @@
     }
     if (D.walk3 && hit(D.walk3.title + ' ' + D.walk3.sub + ' ' + D.walk3.text)) {
       hits.push({ kind: 'walk', id: 'walk3', title: D.walk3.title, meta: '3호 동네 쉼표 · 양산 덕계' });
+    }
+    if (D.walk4 && hit(D.walk4.title + ' ' + D.walk4.sub + ' ' + D.walk4.text)) {
+      hits.push({ kind: 'walk', id: 'walk4', title: D.walk4.title, meta: '4호 다른 동네 나들이 · 경북 포항' });
     }
     D.cards.forEach(function (c) {
       if (hit(c.title + ' ' + c.excerpt + ' ' + c.tag)) {
@@ -769,6 +827,28 @@
       '<p class="form-note">설치형 앱이 아니라서 “앱 검사 권장” 같은 경고창은 뜨지 않습니다. 브라우저가 바로가기만 만들어 줍니다.</p>';
   }
 
+  /* ---------- 이 글 공유하기 (링크 복사 + 토스트) ---------- */
+  function copyWalkLink(id) {
+    if (WALK_IDS.indexOf(id) === -1) id = currentWalk || 'walk1';
+    var url = walkUrl(id);
+    var ok = function () {
+      toast('글 주소를 복사했어요! 카톡이나 카페에 바로 붙여넣으세요.');
+    };
+    var fail = function () {
+      toast('주소 자동 복사가 안 됐어요 — 주소창의 링크를 길게 눌러 복사해 주세요');
+    };
+
+    /* PC·모바일 공통으로 "클립보드 복사 + 토스트"가 확실히 동작하게
+       (모바일 공유 시트는 브라우저마다 달라 쓰지 않는다) */
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(ok, function () {
+        if (legacyCopy(url)) ok(); else fail();
+      });
+      return;
+    }
+    if (legacyCopy(url)) ok(); else fail();
+  }
+
   function copyShortcutUrl() {
     var url = 'https://narouter.kr/';
     var ok = function () { toast('주소를 복사했어요 — narouter.kr'); };
@@ -986,6 +1066,7 @@
     if (act === 'close-modal') { requestCloseModal(); return; }
     if (act === 'shortcut') { showModal({ kind: 'shortcut' }); return; }
     if (act === 'copy-url') { copyShortcutUrl(); return; }
+    if (act === 'share') { copyWalkLink(el.dataset.post || currentWalk); return; }
 
     if (act === 'like') {
       var id = el.dataset.id;
@@ -1059,6 +1140,17 @@
 
   window.addEventListener('popstate', function (e) { applyHistory(e.state); });
 
+  /* 페이지가 열린 채로 공유 링크를 붙여넣어 해시만 바뀌는 경우
+     — 뒤로/앞으로로 해시가 바뀈으면 그 칸(state)을 그대로 그리고, 새 링크면 한 칸 쌓는다 */
+  window.addEventListener('hashchange', function () {
+    if (restoring) return;
+    var id = hashWalk();
+    if (!id || id === currentWalk) return;
+    var st = history.state;
+    if (st && st.naruteo && st.v && st.v.id === id) { applyHistory(st); return; }
+    showReader(id);
+  });
+
   var inputEl = null;
   function bindSearch() {
     inputEl = $('#searchInput');
@@ -1084,6 +1176,7 @@
     renderBoard();
     renderFood();
     renderGuide();
+    renderWalkMore();
 
     raftBanner = $('#raftBanner');
     raftGroup = raftBanner ? $('.raft-group', raftBanner) : null;
@@ -1099,6 +1192,14 @@
     syncHeight();
     syncBanner(true);
     setRaft(0, 'instant');
+
+    /* 공유 링크(narouter.kr/#walk1~#walk4)로 들어오면 그 글을 바로 연다 */
+    var deep = hashWalk();
+    if (deep) {
+      showReader(deep, true);
+      history.replaceState({ naruteo: true, t: 'home', m: null, v: { kind: 'walk', id: deep }, y: 0 }, '');
+      setHash(deep);
+    }
   }
 
   if (document.readyState === 'loading') {

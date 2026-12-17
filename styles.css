@@ -140,6 +140,8 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
 .hero-latin{font-size:8.5px;font-weight:800;letter-spacing:2px;color:var(--coral)}
 .hero-eyebrow{margin:0 0 9px;font-size:9px;font-weight:800;letter-spacing:2.6px;color:var(--coral)}
 .hero-title{margin:0;font-size:20px;font-weight:800;line-height:1.36;letter-spacing:-.7px}
+/* 제목 두 마디 — 모바일은 한 줄(사이에 공백), PC는 두 줄 */
+.ht-line{display:inline}
 .hero-sub{margin:9px 0 14px;font-size:12px;color:var(--ink-2);line-height:1.6}
 .hero-art{
   height:150px;
@@ -412,6 +414,8 @@ body.modal-open .site-header{z-index:65}
   flex:none;display:block;width:92px;height:118px;object-fit:cover;object-position:50% 42%;
   border-radius:11px;background:var(--stone);
 }
+/* 4호(포항 불꽃) — 사진 윗부분이 밤하늘로 비어 있어 다리·사람 쪽으로 내려 잡는다 */
+.walk-card-thumb--low{object-position:50% 72%}
 .walk-card-body{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;padding:2px 2px 2px 0}
 .walk-card-tag{font-size:10px;font-weight:800;letter-spacing:.3px;color:var(--coral)}
 .walk-card-title{
@@ -501,22 +505,74 @@ body.reader-open{overflow:hidden}
   font-size:17.5px;font-weight:800;line-height:1.5;letter-spacing:-.03em;color:var(--navy);
   word-break:keep-all;text-wrap:balance;
 }
+/* 이 글 공유하기 — 본문 상단(메타 아래)과 하단(엔딩 박스 아래) 두 곳 */
+.walk-share-row{display:flex;align-items:center;gap:8px;margin:12px 0 0}
+.walk-share{
+  display:inline-flex;flex:none;white-space:nowrap;align-items:center;gap:6px;
+  background:var(--white);border:1px solid var(--line);border-radius:999px;
+  padding:7px 13px;font-size:12px;font-weight:800;color:var(--navy);letter-spacing:-.01em;
+  box-shadow:0 1px 2px rgba(31,42,68,.05);transition:transform .12s ease,box-shadow .15s ease,background .15s ease;
+}
+.walk-share:hover{box-shadow:var(--shadow)}
+.walk-share:active{transform:translateY(1px)}
+.walk-share .ws-ico{font-size:12.5px;line-height:1}
+.walk-share-row--top{margin:12px 0 0}
+.walk-share-row--bottom{margin:2px 0 14px;justify-content:center}
+.walk-share-row--bottom .walk-share{
+  padding:9px 18px;font-size:12.6px;background:var(--navy);border-color:var(--navy);color:#fff;
+  box-shadow:0 3px 10px rgba(31,42,68,.16);
+}
+
+/* 다른 이야기 이어 보기 — 공유 버튼 아래, 다른 호 카드 3개 */
+.walk-more{
+  margin:2px 0 18px;padding:13px 13px 11px;border:1px solid var(--line);
+  border-radius:16px;background:var(--stone-2);
+}
+.walk-more-title{
+  margin:0 0 9px !important;font-size:11px !important;font-weight:800;letter-spacing:.5px;
+  color:var(--coral) !important;line-height:1.4 !important;
+}
+.walk-more-list{display:flex;flex-direction:column;gap:7px}
+.walk-more-card{
+  display:flex;align-items:center;gap:10px;width:100%;padding:6px;text-align:left;
+  background:var(--white);border:1px solid var(--line);border-radius:12px;
+  transition:transform .12s ease,box-shadow .15s ease;
+}
+.walk-more-card:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.walk-more-card:active{transform:translateY(1px)}
+.walk-more-thumb{
+  flex:none;display:block;width:50px;height:50px;object-fit:cover;object-position:50% 45%;
+  border-radius:9px;background:var(--stone);
+}
+.walk-more-thumb--low{object-position:50% 72%}
+.walk-more-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.walk-more-no{font-size:10px;font-weight:800;letter-spacing:.3px;color:var(--coral);line-height:1.35}
+.walk-more-name{
+  font-size:12.6px;font-weight:700;line-height:1.42;color:var(--navy);letter-spacing:-.02em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+
 /* 3호 엔딩 박스 */
 .walk-article .walk-ending{
   margin:26px 0 20px;padding:18px 16px;border-radius:14px;background:var(--stone-2);
   border:1px solid var(--line);font-size:16.5px;font-weight:700;line-height:1.85;color:var(--navy);letter-spacing:-.015em;
 }
-.walk-next{
-  display:flex;gap:12px;align-items:center;overflow:hidden;
-  background:var(--navy);color:#fff;border-radius:16px;padding:12px;box-shadow:var(--shadow);
-}
-.walk-next-thumb{flex:none;display:block;width:86px;height:112px;object-fit:cover;border-radius:10px}
-.walk-next-copy{min-width:0}
-.walk-next-tag{margin:0 0 5px !important;font-size:10.5px !important;font-weight:800;letter-spacing:.4px;color:#FF9B8D !important;line-height:1.4 !important}
-.walk-next-title{margin:0 !important;font-size:13.6px !important;font-weight:700;line-height:1.5 !important;color:#fff !important}
 .walk-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .walk-sign{margin:0 !important;font-size:10.5px !important;color:var(--ink-3) !important;line-height:1.5 !important}
 .walk-top{flex:none;background:var(--stone);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:700;color:var(--navy)}
+
+/* ===== 모바일 대문(히어로) 컴팩트 — 첫 화면에서 동네 산책 카드가 더 위로 =====
+   390px 실측: 제목 '내 길과 사람을 잇는 고요한 공간'을 한 줄로 (기존 <br>는 모바일에서 숨김) */
+@media (max-width:599px){
+  .hero{margin:10px 0 16px}
+  .hero-copy{padding:15px 16px 0}
+  .hero-lockup{margin:0 0 7px}
+  .hero-title{font-size:clamp(18px, 5.2vw, 26px);line-height:1.28;letter-spacing:-.9px;text-wrap:balance}
+  .hero-sub{margin:7px 0 10px;font-size:11.6px;line-height:1.5}
+  .quick-menus{margin:11px 8px 2px}
+  .qm-icon{width:38px;height:38px;border-radius:12px;font-size:17px}
+  .hero-art{height:116px}
+}
 
 /* ===== 바로가기 안내 모달 ===== */
 .sc-lead{margin:10px 0 14px !important;font-size:13.6px !important;line-height:1.72 !important;color:var(--ink-2) !important}
@@ -538,14 +594,12 @@ body.reader-open{overflow:hidden}
   .banner-slot{height:132px}
   .raft-banner-inner{right:auto;left:50%;transform:translateX(-50%);width:100%}
   .hero-art{height:180px;background-size:cover;background-position:center 72%}
+  .ht-line{display:block}
   /* 태블릿: 문구 아래 오른쪽으로 모아 놓아 대문 글과 균형을 맞춘다 */
   .quick-menus{max-width:400px;margin:14px 12px 8px auto}
   .walk-card-thumb{width:132px;height:120px}
+  /* 1·2·3·4호 짝수 4개 — PC에서는 2×2로 깔끔하게 (홀수 풀폭 예외 없음) */
   .walk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  /* 3호처럼 홀수로 남는 마지막 카드는 한 줄을 다 쓴다 (오른쪽에 빈 칸이 남지 않게) */
-  .walk-card:nth-child(3){grid-column:1/-1;position:relative;padding-right:150px}
-  .walk-card:nth-child(3) .walk-card-thumb{width:196px;height:120px}
-  .walk-card:nth-child(3) .walk-card-cta{position:absolute;right:18px;bottom:18px;margin:0}
   .walk-card-title{font-size:15px;-webkit-line-clamp:2}
   .walk-card-sub{font-size:11.5px}
   .reader .walk-article{margin:12px auto 0;padding:34px 36px 30px}
@@ -575,6 +629,7 @@ body.reader-open{overflow:hidden}
   .hero{display:block}
   .hero-copy{position:absolute;left:0;top:0;width:52%;padding:34px 0 0 34px}
   .hero-title{font-size:26px;line-height:1.32;letter-spacing:-1px}
+  .ht-line{display:block}
   .hero-sub{font-size:12.8px;margin:12px 0 0;max-width:400px}
   .hero-wordmark{font-size:19px}
 .hero-latin{font-size:9.5px;letter-spacing:2.6px}

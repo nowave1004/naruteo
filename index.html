@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.json">
 <meta property="og:title" content="나·루터 — 내 길과 사람을 잇는 고요한 공간">
-<meta property="og:description" content="나와 길, 그리고 안내자가 만나, 동네의 작은 이야기와 사람을 잇는 쉼표까지, 함께 건너갑니다.">
+<meta property="og:description" content="나(NA)와 길·안내자(ROUTER)가 만나, 동네의 작은 이야기와 사람을 잇는 쉼표까지, 함께 건너갑니다.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <!-- 본문·UI 기본 서체: Pretendard Variable (상업적 무료 SIL OFL · dynamic subset이라 필요한 글자 조각만 내려받음) -->
@@ -122,8 +122,8 @@
     <section class="hero" aria-label="나·루터 대문 포스터">
       <div class="hero-copy">
         <div class="hero-lockup"><span class="hero-wordmark">나<span class="brand-dot">·</span>루터</span><span class="hero-latin">NA+ROUTER</span></div>
-        <p class="hero-title">내 길과 사람을 잇는<br>고요한 공간</p>
-        <p class="hero-sub">나와 길, 그리고 안내자가 만나, 동네의 작은 이야기와 사람을 잇는 쉼표까지, 함께 건너갑니다.</p>
+        <p class="hero-title"><span class="ht-line">내 길과 사람을 잇는</span> <span class="ht-line">고요한 공간</span></p>
+        <p class="hero-sub">나(NA)와 길·안내자(ROUTER)가 만나, 동네의 작은 이야기와 사람을 잇는 쉼표까지, 함께 건너갑니다.</p>
       </div>
       <nav class="quick-menus" aria-label="빠른 메뉴">
         <button type="button" data-act="tab" data-tab="guide"><span class="qm-icon">🧭</span><span>준비순서</span></button>
@@ -139,7 +139,7 @@
     <section class="walk" id="walk" aria-labelledby="walk-heading">
       <div class="section-head">
         <h2 id="walk-heading">동네 산책</h2>
-        <span class="section-note">1호 덕계 · 2호 서창 · 3호 맥날 2층</span>
+        <span class="section-note">1호 덕계 · 2호 서창 · 3호 맥날 2층 · 4호 포항 불꽃</span>
       </div>
 
       <div class="walk-list">
@@ -158,7 +158,7 @@
       <!-- 2호 · 서창 길가 화단의 하얀 토끼 -->
       <button class="walk-card" id="walkCard2" type="button" data-act="walk" data-post="walk2"
               aria-label="2호 동네 산책 전문 읽기 — 까악~! 서창 길가 화단에서 움직이는 하얀 솜뭉치의 정체는?">
-        <img class="walk-card-thumb" src="assets/posts/seochang-rabbit-2/rabbit-close.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async">
+        <img class="walk-card-thumb" src="assets/posts/seochang-rabbit-2/rabbit-far.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async">
         <span class="walk-card-body">
           <span class="walk-card-tag">2호 동네 산책 · 양산 서창</span>
           <span class="walk-card-title">까악~! 서창 길가 화단에서 움직이는 하얀 솜뭉치의 정체는?</span>
@@ -175,6 +175,18 @@
           <span class="walk-card-tag">3호 동네 쉼표 · 양산 덕계</span>
           <span class="walk-card-title">혹시 평일 오후 2시, 2층 창가를 통째로 빌려보신 적 있으신가요?</span>
           <span class="walk-card-sub">맥날 2층 창가 · 사진 5장 + 10초 영상</span>
+          <span class="walk-card-cta">전문 읽기 <span aria-hidden="true">→</span></span>
+        </span>
+      </button>
+
+      <!-- 4호 · 포항 출장길에 얻어걸린 불꽃놀이 -->
+      <button class="walk-card" id="walkCard4" type="button" data-act="walk" data-post="walk4"
+              aria-label="4호 다른 동네 나들이 전문 읽기 — 포항 출장 갔다가 숙박비 3배 ㄷㄷㄷ… 하지만 인정이다, 이건">
+        <img class="walk-card-thumb walk-card-thumb--low" src="assets/posts/pohang-fireworks-4/bridge-crowd.jpg" width="1080" height="1440" alt="" loading="lazy" decoding="async">
+        <span class="walk-card-body">
+          <span class="walk-card-tag">4호 다른 동네 나들이 · 경북 포항</span>
+          <span class="walk-card-title">포항 출장 갔다가 숙박비 3배 ㄷㄷㄷ… 하지만 인정이다, 이건</span>
+          <span class="walk-card-sub">경북 포항 · 사진 4장 + 11초 영상</span>
           <span class="walk-card-cta">전문 읽기 <span aria-hidden="true">→</span></span>
         </span>
       </button>
@@ -308,6 +320,9 @@
             <h3 class="walk-title" id="walk-title">혹시 아시나요, <br>매일 차로만 지나치던 동네의 다른 얼굴</h3>
             <p class="walk-sub">양산 덕계 · 무던한 가을 산책</p>
             <p class="walk-meta"><span>나·루터</span><span>2026.12.17</span><span>사진 13장 · 영상 1개</span></p>
+            <div class="walk-share-row walk-share-row--top">
+              <button class="walk-share" type="button" data-act="share" data-post="walk1" aria-label="1호 글 주소를 복사해 공유하기"><span class="ws-ico" aria-hidden="true">🔗</span> 이 글 공유하기</button>
+            </div>
           </header>
 
           <p>혹시 아시나요? 매일 사는 동네인데도, 정작 두 발로 천천히 걸어 본 길은 생각보다 몇 군데 안 된다는 걸요.</p>
@@ -385,13 +400,14 @@
 
           <p class="walk-ending">멀리 안 가셔도 늘 지나치던 동네 한 바퀴에서 마치 여행을 다녀온 듯한 기분을 얻었습니다.^^ 여러분도 오늘 동네 한 바퀴 걸어보시는 건 어떠실까요?</p>
 
-          <aside class="walk-next" aria-label="다음 편 예고">
-            <img class="walk-next-thumb" src="assets/posts/deokgye-walk-1/overpass-road.jpg" width="900" height="1600" alt="육교 위에서 본 도로와 산 (다음 편 예고)" loading="lazy" decoding="async">
-            <div class="walk-next-copy">
-              <p class="walk-next-tag">다음 편 예고 · 같은 자리, 다른 시간</p>
-              <p class="walk-next-title">해가 지고 불이 켜질 무렵,<br>같은 자리에서는 또 어떤 동네가 보일까요?</p>
-            </div>
-          </aside>
+          <div class="walk-share-row walk-share-row--bottom">
+            <button class="walk-share" type="button" data-act="share" data-post="walk1" aria-label="1호 글 주소를 복사해 공유하기"><span class="ws-ico" aria-hidden="true">🔗</span> 이 글 공유하기</button>
+          </div>
+
+          <nav class="walk-more" aria-label="다른 이야기 이어 보기">
+            <p class="walk-more-title">다른 이야기 이어 보기</p>
+            <div class="walk-more-list" data-own="walk1"></div>
+          </nav>
 
           <footer class="walk-foot">
             <p class="walk-sign">나·루터 · 1호 동네 산책 — 양산 덕계 · 2026.12.17</p>
@@ -406,6 +422,9 @@
             <h3 class="walk-title" id="walk2-title">까악~! 서창 길가 화단에서 <br>움직이는 하얀 솜뭉치의 정체는?</h3>
             <p class="walk-sub">양산 서창 · 화단 앞에서 만난 솜뭉치</p>
             <p class="walk-meta"><span>나·루터</span><span>2026.12.17</span><span>사진 3장</span></p>
+            <div class="walk-share-row walk-share-row--top">
+              <button class="walk-share" type="button" data-act="share" data-post="walk2" aria-label="2호 글 주소를 복사해 공유하기"><span class="ws-ico" aria-hidden="true">🔗</span> 이 글 공유하기</button>
+            </div>
           </header>
 
           <p>분명 늘 다니던 동네 길인데, 어느 날은 별안간 발걸음이 딱 멈춰 설 때가 있잖아요.</p>
@@ -434,6 +453,15 @@
 
           <p class="walk-ending">오늘 서창을 지나실 일이 있다면, 화단 밑을 슬쩍 들여다보세요. 어쩌면 우리 동네 작은 마스코트가 오늘도 햇볕을 쬐고 있을지도 모르니까요.^^</p>
 
+          <div class="walk-share-row walk-share-row--bottom">
+            <button class="walk-share" type="button" data-act="share" data-post="walk2" aria-label="2호 글 주소를 복사해 공유하기"><span class="ws-ico" aria-hidden="true">🔗</span> 이 글 공유하기</button>
+          </div>
+
+          <nav class="walk-more" aria-label="다른 이야기 이어 보기">
+            <p class="walk-more-title">다른 이야기 이어 보기</p>
+            <div class="walk-more-list" data-own="walk2"></div>
+          </nav>
+
           <footer class="walk-foot">
             <p class="walk-sign">나·루터 · 2호 동네 산책 — 양산 서창 · 2026.12.17</p>
             <button class="walk-top" type="button" data-act="walk-top">↑ 글 처음으로</button>
@@ -447,6 +475,9 @@
             <h3 class="walk-title" id="walk3-title">혹시 평일 오후 2시, <br>2층 창가를 통째로 빌려보신 적 있으신가요?</h3>
             <p class="walk-sub">양산 덕계 · 평일 오후 두 시의 2층</p>
             <p class="walk-meta"><span>나·루터</span><span>2026.12.17</span><span>사진 5장 + 10초 영상</span></p>
+            <div class="walk-share-row walk-share-row--top">
+              <button class="walk-share" type="button" data-act="share" data-post="walk3" aria-label="3호 글 주소를 복사해 공유하기"><span class="ws-ico" aria-hidden="true">🔗</span> 이 글 공유하기</button>
+            </div>
           </header>
 
           <p>점심시간이 막 지난 오후 두 시.</p>
@@ -492,8 +523,81 @@
 
           <p class="walk-ending">거창한 카페가 아니어도, 바쁜 하루 사이 잠깐 숨 돌릴 20분이면 충분한 오후였습니다. 오늘 잠깐, 조용한 2층 창가 자리 어때세요?^^</p>
 
+          <div class="walk-share-row walk-share-row--bottom">
+            <button class="walk-share" type="button" data-act="share" data-post="walk3" aria-label="3호 글 주소를 복사해 공유하기"><span class="ws-ico" aria-hidden="true">🔗</span> 이 글 공유하기</button>
+          </div>
+
+          <nav class="walk-more" aria-label="다른 이야기 이어 보기">
+            <p class="walk-more-title">다른 이야기 이어 보기</p>
+            <div class="walk-more-list" data-own="walk3"></div>
+          </nav>
+
           <footer class="walk-foot">
             <p class="walk-sign">나·루터 · 3호 동네 쉼표 — 양산 덕계 · 2026.12.17</p>
+            <button class="walk-top" type="button" data-act="walk-top">↑ 글 처음으로</button>
+          </footer>
+        </article>
+
+        <!-- ============ 4호 다른 동네 나들이 — 경북 포항, 출장길에 얻어걸린 불꽃 ============ -->
+        <article class="walk-article" id="walkArticle4" data-article="walk4" aria-labelledby="walk4-title" hidden>
+          <header class="walk-head">
+            <p class="walk-eyebrow">4호 다른 동네 나들이 · 경북 포항</p>
+            <h3 class="walk-title" id="walk4-title">포항 출장 갔다가 숙박비 3배 ㄷㄷㄷ… <br>하지만 인정이다, 이건</h3>
+            <p class="walk-sub">경북 포항 · 출장길에 얻어걸린 밤</p>
+            <p class="walk-meta"><span>나·루터</span><span>2026.12.17</span><span>사진 4장 + 11초 영상</span></p>
+            <div class="walk-share-row walk-share-row--top">
+              <button class="walk-share" type="button" data-act="share" data-post="walk4" aria-label="4호 글 주소를 복사해 공유하기"><span class="ws-ico" aria-hidden="true">🔗</span> 이 글 공유하기</button>
+            </div>
+          </header>
+
+          <p>지난달 11월 말, 지방 출장차 포항에 1박 2일로 내려갔던 날입니다.</p>
+          <p>평소 5만 원대던 방값이 글쎄 15만 원. 숙박비 3배 ㄷㄷㄷ.</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/pohang-fireworks-4/bridge-crowd.jpg" width="1080" height="1440" alt="다리와 바다 너머로 터지는 불꽃을 바라보는 난간 앞 사람들" loading="lazy" decoding="async">
+          </figure>
+
+          <p>속 쓰린 마음에 저녁 먹고 바람이나 쐬러 바다 쪽으로 산책을 나왔는데... 어라, 알고 보니 포항국제불빛축제 기간이었네요?</p>
+
+          <figure class="walk-fig walk-fig--video walk-video">
+            <video controls playsinline preload="metadata" poster="assets/posts/pohang-fireworks-4/fireworks-poster.jpg" width="720" height="1280" aria-label="포항 바다 난간에서 바라본 11초 불꽃놀이 현장 영상">
+              <source src="assets/posts/pohang-fireworks-4/fireworks-11s.mp4" type="video/mp4">
+              이 브라우저에서는 영상을 재생할 수 없습니다. <a href="assets/posts/pohang-fireworks-4/fireworks-11s.mp4">영상 내려받기</a>
+            </video>
+            <figcaption class="walk-video-cap"><span aria-hidden="true">🔊</span> 소리를 켜고 재생해 보세요 — 11초, 밤하늘 터지는 소리까지</figcaption>
+          </figure>
+
+          <p>밤하늘에서 터지는 거 보자마자 할 말 잃었습니다.</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/pohang-fireworks-4/heart-emerald.jpg" width="1080" height="1440" alt="하트 모양 불꽃과 에메랄드빛 불꽃이 밤하늘에 퍼진 장면" loading="lazy" decoding="async">
+          </figure>
+
+          <p>이게 웬 횡재입니까. 춥다고 투덜대던 것도 싹 들어갔네요.</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/pohang-fireworks-4/finale-gold.jpg" width="1080" height="1440" alt="금빛으로 쏟아지는 불꽃 피날레" loading="lazy" decoding="async">
+          </figure>
+
+          <p class="walk-exclaim">숙박비 3배 ㄷㄷㄷ… 하지만 인정이다, 이건.</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/pohang-fireworks-4/crowd-ending.jpg" width="1080" height="1440" alt="불꽃이 끝난 뒤 난간에 서서 여운을 즐기는 사람들의 뒷모습" loading="lazy" decoding="async">
+          </figure>
+
+          <p class="walk-ending">계산기 두드리며 갔다가 뜻밖의 선물 하나 받아 온 밤이었습니다. 가끔은 계획 없이 얻어걸린 밤마실도 괜찮더라고요.^^</p>
+
+          <div class="walk-share-row walk-share-row--bottom">
+            <button class="walk-share" type="button" data-act="share" data-post="walk4" aria-label="4호 글 주소를 복사해 공유하기"><span class="ws-ico" aria-hidden="true">🔗</span> 이 글 공유하기</button>
+          </div>
+
+          <nav class="walk-more" aria-label="다른 이야기 이어 보기">
+            <p class="walk-more-title">다른 이야기 이어 보기</p>
+            <div class="walk-more-list" data-own="walk4"></div>
+          </nav>
+
+          <footer class="walk-foot">
+            <p class="walk-sign">나·루터 · 4호 · 경북 포항 · 2026.12.17</p>
             <button class="walk-top" type="button" data-act="walk-top">↑ 글 처음으로</button>
           </footer>
         </article>
