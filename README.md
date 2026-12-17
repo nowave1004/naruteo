@@ -2,7 +2,7 @@
 
 내 길과 사람을 잇는 고요한 디지털 나루터 — 양산 라이더 커뮤니티 웹 1차 기초공사.
 
-- 라이브: https://nowave1004.github.io/naruteo/
+- 라이브: https://narouter.kr/ (GitHub Pages, `CNAME` = `narouter.kr` · 기본 주소 https://nowave1004.github.io/naruteo/ 는 리다이렉트)
 - 구성: 모바일 우선(Mobile-First) + PC 반응형 (max-width 960px, 홈 피드 모바일 2열 / PC 4열)
 
 ## 화면
@@ -40,6 +40,15 @@
 - **영상**: `<video controls playsinline preload="metadata" poster="...">` — `assets/posts/deokgye-walk-1/leaf-walk.mp4` (720×1280, H.264 crf 26, faststart, 원본 낙엽 소리 AAC). 영상 위 가로 드래그는 스와이프로 가로채지 않습니다(`app.js` `onPointerDown`).
 - **사진**: `assets/posts/deokgye-walk-1/` — 모바일 웹용 가로 900px·JPEG q85. 원본(`attachments/2026-12-17/`)은 그대로 두었고, 행인 얼굴·차량 번호판·상가 전화번호·메가커피 로고/컵 슬리브(브랜드·인물)·KOLPING 간판 등을 가우시안 블러 처리했습니다(`coffee-blur.jpg`, `overpass-blur.jpg` 등).
 - 검색(`runSearch`)에서도 `D.walk` 문구(`산책` · `육교` · `은행잎` 등)로 이 글을 찾아 누르면 상세 읽기 뷰가 열립니다.
+
+## 폰트·가독성 기준 (2026-12-17 추가)
+
+- **기본 서체 = Pretendard** (상업적 무료 · SIL OFL). `index.html` `<head>`에서 Pretendard Variable dynamic subset을 jsDelivr CDN으로 실제 로드합니다 — `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css` (필요한 글자 조각만 내려받는 unicode-range 분할 방식). `styles.css` `body`의 `font-family`는 `"Pretendard Variable", Pretendard, …`.
+- **게시글 본문(`.walk-article p`)**: 모바일 16px · 행간 1.82 · 자간 -0.015em · 문단 아래 1.2em / 600px 이상 17px · 행간 1.85. 카드 좌우 10px + 안쪽 좌우 18px(PC 최대 폭 680px·안쪽 36px).
+- **제목**: `.walk-title` 24px(PC 29px) · 행간 1.32 · 자간 -0.045em, 모바일에서는 `<br>`을 숨기고 `text-wrap:balance`로 두 줄 균형. 인용 `.walk-quote` 17px · 엔딩 `.walk-ending` 16.5px(행간 1.85, 엔딩 문장은 원문 그대로).
+- **사진·영상 리듬**: 그림 아래 24px(영상 26px), 짝사진 간격 8px, 영상 최대 폭 320px(PC 340px), 캡션 12px `text-wrap:balance`.
+- **1호 글 본문**: 한 문단 3~4줄을 넘기지 않도록 호흡을 끊어 17문단으로 정리(띄어쓰기·표현 다듬음, 사용자가 직접 쓴 엔딩 문장과 `origin:'nr_core'`·뒤로가기/로고 이동은 그대로).
+- 게시글 상세 모달 `.modal-body p` 14.2px·행간 1.8, 글쓰기 `.field textarea` 15px·행간 1.75도 같은 기준입니다.
 
 ## 숨은 표식 `origin: 'nr_core'` — 우리 글 구분 (2026-12-17 추가)
 
@@ -79,7 +88,7 @@ tools/build-raft-banner.py  board-banner.svg → index.html 인라인 배너(뗏
 
 ## 배포
 
-- 주소: https://nowave1004.github.io/naruteo/ (GitHub Pages, `built`)
+- 주소: https://narouter.kr/ (GitHub Pages · `CNAME` 파일 `narouter.kr` — 배포 시 `CNAME`을 절대 지우지 않습니다)
 - 이 저장소의 Pages 소스는 **`gh-pages` 브랜치 /** 입니다. Pickle의 GitHub 연결(App)은 저장소 생성·Pages 설정 변경 권한이 없어, `gh-pages` 브랜치를 만들어 Pages를 켰습니다. `main`과 내용이 같습니다.
 - 수정할 때는 `main`과 `gh-pages` 두 브랜치에 함께 push 합니다:
   `git push origin main && git push origin main:gh-pages`

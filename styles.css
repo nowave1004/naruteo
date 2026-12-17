@@ -27,7 +27,8 @@ body{
   margin:0;
   background:var(--stone);
   color:var(--navy);
-  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* 2026-12-17 가독성 개정: Pretendard Variable(무료 SIL OFL)을 index.html에서 실제 로드 */
+  font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size:15px;
   line-height:1.55;
   word-break:keep-all;
@@ -332,8 +333,8 @@ body.modal-open .site-header{z-index:65}
 .modal-title{margin:6px 0 4px;font-size:19px;line-height:1.35;letter-spacing:-.6px}
 .modal-meta{font-size:11.5px;color:var(--ink-3);display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .modal-body h3{margin:18px 0 6px;font-size:13.5px;letter-spacing:-.3px}
-.modal-body p{margin:0 0 11px;font-size:13.2px;line-height:1.72;color:var(--ink-2)}
-.modal-body ul{margin:0 0 12px;padding-left:16px;font-size:12.8px;line-height:1.7;color:var(--ink-2)}
+.modal-body p{margin:0 0 13px;font-size:14.2px;line-height:1.8;letter-spacing:-.01em;color:var(--ink-2);word-break:keep-all}
+.modal-body ul{margin:0 0 13px;padding-left:16px;font-size:13.6px;line-height:1.75;letter-spacing:-.01em;color:var(--ink-2);word-break:keep-all}
 .modal-body li{margin-bottom:4px}
 .modal-body img.detail-img{display:block;width:100%;max-height:230px;object-fit:cover;object-position:center 62%;border-radius:12px;margin:2px 0 14px}
 .modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
@@ -369,7 +370,7 @@ body.modal-open .site-header{z-index:65}
   width:100%;border:1px solid var(--line);border-radius:11px;background:var(--white);
   padding:11px 12px;font:inherit;font-size:13px;color:var(--navy);outline:none;
 }
-.field textarea{min-height:150px;resize:vertical;line-height:1.65}
+.field textarea{min-height:150px;resize:vertical;font-size:15px;line-height:1.75;letter-spacing:-.01em}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(31,42,68,.07)}
 .form-actions{display:flex;gap:8px;margin-top:16px}
 .form-actions .btn-coral{flex:1;justify-content:center;padding:12px;border-radius:12px;font-size:13px}
@@ -442,38 +443,44 @@ body.reader-open{overflow:hidden}
 }
 
 .walk-article{
-  margin:12px auto 0;padding:20px 16px 18px;
+  margin:10px 10px 0;padding:26px 18px 22px;
   background:var(--white);border:1px solid var(--line);border-radius:18px;
   box-shadow:0 1px 3px rgba(31,42,68,.04);scroll-margin-top:66px;
 }
-.reader .walk-article{max-width:720px}
-.walk-head{margin:0 0 16px}
-.walk-eyebrow{margin:0 0 8px !important;font-size:10.5px !important;font-weight:800;letter-spacing:1.6px;color:var(--coral) !important;line-height:1.4 !important}
-.walk-title{margin:0;font-size:22px;font-weight:800;line-height:1.34;letter-spacing:-.8px;color:var(--navy)}
-.walk-sub{margin:8px 0 0 !important;font-size:13px !important;font-weight:700;color:var(--navy-2) !important;line-height:1.5 !important}
+.reader .walk-article{max-width:680px}
+.walk-head{margin:0 0 22px}
+.walk-eyebrow{margin:0 0 9px !important;font-size:11px !important;font-weight:800;letter-spacing:1.6px;color:var(--coral) !important;line-height:1.4 !important}
+.walk-title{margin:0;font-size:24px;font-weight:800;line-height:1.32;letter-spacing:-.045em;color:var(--navy);text-wrap:balance}
+/* 모바일: 제목을 자연스럽게 두 줄 균형으로 (원래 모바일에서 '얼굴' 한 단어만 떨어지는 것 방지) — PC에서는 기존 <br> 줄바꿈 사용 */
+.walk-title br{display:none}
+.walk-sub{margin:10px 0 0 !important;font-size:14px !important;font-weight:700;color:var(--navy-2) !important;line-height:1.5 !important;letter-spacing:-.01em}
 .walk-meta{
-  display:flex;flex-wrap:wrap;gap:4px 10px;margin:10px 0 0 !important;padding:10px 0 12px;
-  border-bottom:1px solid var(--line);font-size:11px !important;color:var(--ink-3) !important;line-height:1.4 !important;
+  display:flex;flex-wrap:wrap;gap:4px 10px;margin:12px 0 0 !important;padding:11px 0 14px;
+  border-bottom:1px solid var(--line);font-size:12px !important;color:var(--ink-3) !important;line-height:1.4 !important;
 }
-.walk-article p{margin:0 0 15px;font-size:14.2px;line-height:1.92;color:var(--navy-2);letter-spacing:-.15px}
-.walk-fig{margin:0 0 15px}
+/* 본문 — 모바일 16px · 행간 1.82 · 자간 -0.015em (2026-12-17 Pretendard 가독성 기준) */
+.walk-article p{
+  margin:0 0 1.2em;font-size:16px;line-height:1.82;letter-spacing:-0.015em;
+  color:var(--navy-2);word-break:keep-all;text-wrap:pretty;
+}
+.walk-fig{margin:2px 0 24px}
 .walk-fig img{display:block;width:100%;height:auto;border-radius:14px;background:var(--stone)}
-.walk-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 15px}
+.walk-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0 24px}
 .walk-pair .walk-fig{margin:0}
 .walk-pair .walk-fig img{border-radius:11px}
 .walk-quote{
-  margin:0 0 15px;padding:12px 14px;border-left:3px solid var(--coral);border-radius:0 12px 12px 0;
-  background:var(--coral-soft);color:var(--navy);font-size:15.5px;font-weight:800;line-height:1.55;letter-spacing:-.3px;
+  margin:2px 0 22px;padding:14px 16px;border-left:3px solid var(--coral);border-radius:0 12px 12px 0;
+  background:var(--coral-soft);color:var(--navy);font-size:17px;font-weight:800;line-height:1.6;letter-spacing:-.02em;word-break:keep-all;text-wrap:balance;
 }
-.walk-video{margin:0 0 17px}
+.walk-video{margin:4px 0 26px}
 .walk-video video{
-  display:block;width:100%;max-width:330px;height:auto;margin:0 auto;
+  display:block;width:100%;max-width:320px;height:auto;margin:0 auto;
   border-radius:16px;background:var(--navy);box-shadow:var(--shadow);
 }
-.walk-video-cap{margin:9px 0 0 !important;text-align:center;font-size:11.5px !important;color:var(--ink-2) !important;line-height:1.5 !important}
+.walk-video-cap{margin:10px 0 0 !important;text-align:center;font-size:12px !important;color:var(--ink-2) !important;line-height:1.55 !important;letter-spacing:-.01em;text-wrap:balance}
 .walk-article .walk-ending{
-  margin:18px 0 16px;padding:16px 15px;border-radius:14px;background:var(--stone-2);
-  border:1px solid var(--line);font-size:14.6px;font-weight:700;line-height:1.8;color:var(--navy);letter-spacing:-.2px;
+  margin:26px 0 20px;padding:18px 16px;border-radius:14px;background:var(--stone-2);
+  border:1px solid var(--line);font-size:16.5px;font-weight:700;line-height:1.85;color:var(--navy);letter-spacing:-.015em;
 }
 .walk-next{
   display:flex;gap:12px;align-items:center;overflow:hidden;
@@ -498,10 +505,14 @@ body.reader-open{overflow:hidden}
   .walk-card-thumb{width:132px;height:120px}
   .walk-card-title{font-size:15px;-webkit-line-clamp:2}
   .walk-card-sub{font-size:11.5px}
-  .reader .walk-article{padding:30px 32px 26px}
-  .walk-title{font-size:28px}
-  .walk-article p{font-size:15px}
-  .walk-video video{max-width:360px}
+  .reader .walk-article{margin:12px auto 0;padding:34px 36px 30px}
+  .walk-head{margin-bottom:26px}
+  .walk-title{font-size:29px;line-height:1.3}
+  .walk-title br{display:inline}
+  .walk-article p{font-size:17px;line-height:1.85}
+  .walk-quote{font-size:18.5px;padding:16px 20px}
+  .walk-article .walk-ending{font-size:17.5px;padding:22px 22px}
+  .walk-video video{max-width:340px}
 }
 
 @media (min-width:960px){
