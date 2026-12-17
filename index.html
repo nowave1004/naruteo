@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <!-- 본문·UI 기본 서체: Pretendard Variable (상업적 무료 SIL OFL · dynamic subset이라 필요한 글자 조각만 내려받음) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261217-5">
+<link rel="stylesheet" href="styles.css?v=20261217-6">
 </head>
 <body>
 
@@ -144,7 +144,7 @@
 
       <div class="walk-list">
       <!-- 1호 · 요약 카드: 누르면 상세 읽기 뷰(#reader)가 열리고 history에 한 칸 쌓인다 -->
-      <button class="walk-card" id="walkCard" type="button" data-act="walk" data-post="walk1"
+      <a class="walk-card" id="walkCard" href="/walk/1/"
               aria-label="1호 동네 산책 전문 읽기 — 차로만 지나치던 덕계 육교, 올라가 본 적 있으신가요?">
         <img class="walk-card-thumb" src="assets/posts/deokgye-walk-1/overpass-blur.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async">
         <span class="walk-card-body">
@@ -153,10 +153,10 @@
           <span class="walk-card-sub">동네 한 바퀴 · 사진 13장 + 낙엽 소리 영상</span>
           <span class="walk-card-cta">전문 읽기 <span aria-hidden="true">→</span></span>
         </span>
-      </button>
+      </a>
 
       <!-- 2호 · 서창 길가 화단의 하얀 토끼 -->
-      <button class="walk-card" id="walkCard2" type="button" data-act="walk" data-post="walk2"
+      <a class="walk-card" id="walkCard2" href="/walk/2/"
               aria-label="2호 동네 산책 전문 읽기 — 까악~! 서창 길가 화단에서 움직이는 하얀 솜뭉치의 정체는?">
         <img class="walk-card-thumb" src="assets/posts/seochang-rabbit-2/thumb-mystery.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async">
         <span class="walk-card-body">
@@ -165,10 +165,10 @@
           <span class="walk-card-sub">화단 앞 3초 관찰기 · 사진 3장</span>
           <span class="walk-card-cta">전문 읽기 <span aria-hidden="true">→</span></span>
         </span>
-      </button>
+      </a>
 
       <!-- 3호 · 평일 오후 맥날 2층 창가 -->
-      <button class="walk-card" id="walkCard3" type="button" data-act="walk" data-post="walk3"
+      <a class="walk-card" id="walkCard3" href="/walk/3/"
               aria-label="3호 동네 쉼표 전문 읽기 — 덕계 평일 오후 2시, 2층 통창을 통째로 빌리는 법">
         <img class="walk-card-thumb" src="assets/posts/deokgye-mcd-3/window-seat.jpg" width="1080" height="1440" alt="" loading="lazy" decoding="async">
         <span class="walk-card-body">
@@ -177,10 +177,10 @@
           <span class="walk-card-sub">혼자만의 20분 · 사진 5장 + 10초 영상</span>
           <span class="walk-card-cta">전문 읽기 <span aria-hidden="true">→</span></span>
         </span>
-      </button>
+      </a>
 
       <!-- 4호 · 포항 출장길에 얻어걸린 불꽃놀이 -->
-      <button class="walk-card" id="walkCard4" type="button" data-act="walk" data-post="walk4"
+      <a class="walk-card" id="walkCard4" href="/walk/4/"
               aria-label="4호 다른 동네 나들이 전문 읽기 — 출장 숙박비 15만 원 ㄷㄷ… 그래도 인정한 포항의 밤">
         <img class="walk-card-thumb walk-card-thumb--low" src="assets/posts/pohang-fireworks-4/thumb-homigot.jpg" width="900" height="675" alt="" loading="lazy" decoding="async">
         <span class="walk-card-body">
@@ -189,10 +189,10 @@
           <span class="walk-card-sub">출장의 반전 · 사진 4장 + 11초 영상</span>
           <span class="walk-card-cta">전문 읽기 <span aria-hidden="true">→</span></span>
         </span>
-      </button>
+      </a>
 
       <!-- 5호 · 진하해수욕장 1박 2일 가출기(썸네일: 자동텐트) -->
-      <button class="walk-card" id="walkCard5" type="button" data-act="walk" data-post="walk5"
+      <a class="walk-card" id="walkCard5" href="/walk/5/"
               aria-label="5호 진하 나들이 전문 읽기 — 남편이 가출을 했어요.">
         <img class="walk-card-thumb" src="assets/posts/jinha-walk-5/thumb-auto-tent.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async">
         <span class="walk-card-body">
@@ -201,7 +201,7 @@
           <span class="walk-card-sub">캠핑장 → 출렁다리 → 대바위공원 · 사진 9장</span>
           <span class="walk-card-cta">전문 읽기 <span aria-hidden="true">→</span></span>
         </span>
-      </button>
+      </a>
       </div>
     </section>
 
@@ -751,7 +751,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="data.js?v=20261217-9"></script>
-<script src="app.js?v=20261217-9"></script>
+<script src="data.js?v=20261217-10"></script>
+<script src="app.js?v=20261217-10"></script>
 </body>
 </html>

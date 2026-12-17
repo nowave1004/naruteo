@@ -401,7 +401,7 @@
       closeModalUI();
     }
     if (v && v.kind === 'walk') {
-      showReader(v.id || 'walk1', true);
+      goWalk(v.id || 'walk1');
     } else {
       closeReaderUI();
     }
@@ -420,9 +420,15 @@
   var WALK_IDS = ['walk1', 'walk2', 'walk3', 'walk4', 'walk5'];
   var currentWalk = '';       /* 지금 리더에 열린 글 id — 해시·공유 링크용 */
 
-  /* 각 글의 고유 딥링크 — https://narouter.kr/#walk1 … #walk5
-     주소창 해시를 그대로 링크로 쓰므로, 붙여넣으면 그 글이 바로 열린다. */
-  function walkUrl(id) { return 'https://narouter.kr/#' + id; }
+  /* 각 글의 고유 주소 — https://narouter.kr/walk/1/ … /walk/5/
+     2026-12-17: 크롤러·카톡 미리보기가 읽는 독립 정적 페이지로 옮겼다.
+     (예전 #walk1~#walk5 해시 링크는 아래 init·hashchange 에서 이 주소로 넘긴다.) */
+  function walkPath(id) {
+    var m = /^walk([1-5])$/.exec(id || '');
+    return '/walk/' + (m ? m[1] : '1') + '/';
+  }
+  function walkUrl(id) { return 'https://narouter.kr' + walkPath(id); }
+  function goWalk(id) { location.href = walkPath(id); }
 
   function hashWalk() {
     var m = /^#(walk[1-5])$/.exec(location.hash || '');
@@ -1061,7 +1067,7 @@
     }
 
     if (act === 'card') { showModal({ kind: 'card', id: el.dataset.id }); return; }
-    if (act === 'walk') { showReader(el.dataset.post); return; }
+    if (act === 'walk') { goWalk(el.dataset.post); return; }
     if (act === 'reader-back') {
       var hs = history.state;
       if (hs && hs.naruteo && hs.v) history.back();   /* 폰 뒤로가기와 같은 한 칸 */
@@ -1094,7 +1100,7 @@
       else if (kind === 'post') showModal({ kind: 'post', id: sid });
       else if (kind === 'food') showModal({ kind: 'food', id: sid });
       else if (kind === 'guide') switchTab('guide', { step: sid });
-      else if (kind === 'walk') showReader(sid);
+      else if (kind === 'walk') goWalk(sid);
       return;
     }
   }
@@ -1155,10 +1161,8 @@
   window.addEventListener('hashchange', function () {
     if (restoring) return;
     var id = hashWalk();
-    if (!id || id === currentWalk) return;
-    var st = history.state;
-    if (st && st.naruteo && st.v && st.v.id === id) { applyHistory(st); return; }
-    showReader(id);
+    if (!id) return;
+    goWalk(id);   /* 예전 #walkN 링크 → /walk/N/ 정적 페이지 */
   });
 
   var inputEl = null;
@@ -1206,9 +1210,8 @@
     /* 공유 링크(narouter.kr/#walk1~#walk5)로 들어오면 그 글을 바로 연다 */
     var deep = hashWalk();
     if (deep) {
-      showReader(deep, true);
-      history.replaceState({ naruteo: true, t: 'home', m: null, v: { kind: 'walk', id: deep }, y: 0 }, '');
-      setHash(deep);
+      /* 예전 #walkN 공유 링크 → 글 고유 주소(/walk/N/)로 그대로 넘긴다 */
+      location.replace(walkPath(deep));
     }
   }
 

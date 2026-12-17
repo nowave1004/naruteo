@@ -429,6 +429,8 @@ body.modal-open .site-header{z-index:65}
   border-radius:999px;padding:6px 12px;
 }
 .walk-card:active .walk-card-cta{transform:translateY(1px)}
+/* 카드가 링크(a)로 바뀌어도 같은 모양 — 밑줄·링크색 없이 (각 글 정적 페이지 /walk/{n}/ 로 이동) */
+a.walk-card{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
 
 /* ===== 상세 읽기 뷰 (1호 동네 산책 전문) =====
    대문 위에 전체 화면으로 덮는 별도 뷰. 여는 순간 history.pushState,
