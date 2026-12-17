@@ -78,6 +78,15 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
 .header-right{display:flex;align-items:center;gap:8px}
 .region-tag{font-size:11.5px;font-weight:700;color:var(--ink-2);background:var(--stone);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
 .icon-btn{background:none;border:0;font-size:17px;line-height:1;padding:6px}
+/* 헤더 우즉 상단 '바로가기' 아이콘 — 홈 화면 추가 글리프(화면+플러스) */
+.icon-btn--shortcut{
+  width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:10px;
+  background:var(--white);display:grid;place-items:center;
+  box-shadow:0 1px 2px rgba(31,42,68,.05);
+}
+.icon-btn--shortcut svg{width:19px;height:19px;fill:none;stroke:var(--navy);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn--shortcut svg .sc-plus{stroke:var(--coral);stroke-width:1.9}
+.icon-btn--shortcut:active{transform:translateY(1px);background:var(--stone-2)}
 
 /* ===== 검색 ===== */
 .search-box{position:relative;margin:14px 0 0;z-index:20}
@@ -102,17 +111,19 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
 .sr-meta{display:block;font-size:11px;color:var(--ink-3);margin-top:3px}
 .sr-empty{padding:16px 13px;font-size:12.5px;color:var(--ink-2)}
 
-/* ===== 퀵메뉴 ===== */
-.quick-menus{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin:14px 0 4px}
+/* ===== 퀵메뉴 — 대문 포스터(히어로) 안쪽 =====
+   모바일: 대문 문구 아래 한 줄 (문구와 절대 겹치지 않게 흐름 배치)
+   PC(960px+): 포스터 우즉 상단 빈 하늘 자리에 한 줄 */
+.quick-menus{position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin:14px 10px 4px}
 .quick-menus button,.quick-menus a{
-  display:flex;flex-direction:column;align-items:center;gap:6px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
   background:none;border:0;text-decoration:none;color:var(--navy);
-  font-size:10.5px;font-weight:600;padding:4px 0;letter-spacing:-.2px;
+  font-size:10px;font-weight:600;padding:2px 0;letter-spacing:-.2px;
 }
 .qm-icon{
-  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
-  background:var(--white);border:1px solid var(--line);font-size:20px;
-  box-shadow:0 2px 6px rgba(31,42,68,.05);
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  background:var(--white);border:1px solid var(--line);font-size:19px;
+  box-shadow:0 2px 6px rgba(31,42,68,.06);
 }
 .quick-menus button:active .qm-icon,.quick-menus a:active .qm-icon{transform:translateY(1px);background:var(--stone-2)}
 
@@ -120,7 +131,7 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
 .hero{
   position:relative;background:var(--stone-2);
   border:1px solid var(--line);border-radius:18px;overflow:hidden;
-  margin:16px 0 22px;box-shadow:var(--shadow);
+  margin:12px 0 22px;box-shadow:var(--shadow);
 }
 .hero-copy{padding:20px 18px 0}
 .brand-dot{color:var(--coral)}
@@ -484,6 +495,13 @@ body.reader-open{overflow:hidden}
   margin:2px 0 1.2em;font-size:17.5px;line-height:1.7;font-weight:800;
   color:var(--navy);letter-spacing:-.025em;
 }
+/* 3호 — '오늘의 작은 하이라이트, 단짠 찍먹!' 소제목 */
+.walk-article .walk-h3{
+  margin:6px 0 14px;padding:0 0 8px;border-bottom:2px solid var(--coral);
+  font-size:17.5px;font-weight:800;line-height:1.5;letter-spacing:-.03em;color:var(--navy);
+  word-break:keep-all;text-wrap:balance;
+}
+/* 3호 엔딩 박스 */
 .walk-article .walk-ending{
   margin:26px 0 20px;padding:18px 16px;border-radius:14px;background:var(--stone-2);
   border:1px solid var(--line);font-size:16.5px;font-weight:700;line-height:1.85;color:var(--navy);letter-spacing:-.015em;
@@ -499,21 +517,6 @@ body.reader-open{overflow:hidden}
 .walk-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .walk-sign{margin:0 !important;font-size:10.5px !important;color:var(--ink-3) !important;line-height:1.5 !important}
 .walk-top{flex:none;background:var(--stone);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:700;color:var(--navy)}
-
-/* ===== 바로가기 버튼 (대문 포스터·뗘목 배너 우상단) ===== */
-.shortcut-btn{
-  position:absolute;z-index:4;display:inline-flex;align-items:center;gap:4px;
-  background:rgba(255,255,255,.82);border:1px solid rgba(31,42,68,.16);
-  border-radius:999px;padding:6px 11px 6px 9px;
-  font-size:11px;font-weight:800;letter-spacing:-.2px;color:var(--navy);
-  box-shadow:0 2px 8px rgba(31,42,68,.10);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  pointer-events:auto;
-}
-.shortcut-btn .sc-ico{color:var(--coral);font-size:13px;font-weight:900;line-height:1}
-.shortcut-btn:active{transform:translateY(1px);background:rgba(255,255,255,.95)}
-.shortcut-btn--hero{top:12px;right:12px}
-.shortcut-btn--banner{top:8px;right:8px;padding:5px 10px 5px 8px;font-size:10.5px}
 
 /* ===== 바로가기 안내 모달 ===== */
 .sc-lead{margin:10px 0 14px !important;font-size:13.6px !important;line-height:1.72 !important;color:var(--ink-2) !important}
@@ -535,8 +538,14 @@ body.reader-open{overflow:hidden}
   .banner-slot{height:132px}
   .raft-banner-inner{right:auto;left:50%;transform:translateX(-50%);width:100%}
   .hero-art{height:180px;background-size:cover;background-position:center 72%}
+  /* 태블릿: 문구 아래 오른쪽으로 모아 놓아 대문 글과 균형을 맞춘다 */
+  .quick-menus{max-width:400px;margin:14px 12px 8px auto}
   .walk-card-thumb{width:132px;height:120px}
   .walk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  /* 3호처럼 홀수로 남는 마지막 카드는 한 줄을 다 쓴다 (오른쪽에 빈 칸이 남지 않게) */
+  .walk-card:nth-child(3){grid-column:1/-1;position:relative;padding-right:150px}
+  .walk-card:nth-child(3) .walk-card-thumb{width:196px;height:120px}
+  .walk-card:nth-child(3) .walk-card-cta{position:absolute;right:18px;bottom:18px;margin:0}
   .walk-card-title{font-size:15px;-webkit-line-clamp:2}
   .walk-card-sub{font-size:11.5px}
   .reader .walk-article{margin:12px auto 0;padding:34px 36px 30px}
@@ -556,9 +565,12 @@ body.reader-open{overflow:hidden}
   .brand-icon{width:36px;height:36px}
   .brand-text strong{font-size:20px}
   .search-field input{font-size:14.5px;font-size:14.5px}
-  .quick-menus{max-width:620px;margin:16px auto 6px}
-  .qm-icon{width:50px;height:50px;font-size:22px;border-radius:15px}
-  .quick-menus button,.quick-menus a{font-size:11.5px}
+  .quick-menus{
+    position:absolute;top:18px;right:22px;left:auto;width:auto;max-width:none;margin:0;
+    display:flex;gap:8px;
+  }
+  .qm-icon{width:46px;height:46px;font-size:20px;border-radius:14px}
+  .quick-menus button,.quick-menus a{font-size:10.5px;padding:0 2px}
 
   .hero{display:block}
   .hero-copy{position:absolute;left:0;top:0;width:52%;padding:34px 0 0 34px}

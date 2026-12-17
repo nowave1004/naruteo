@@ -30,6 +30,15 @@
     </a>
     <div class="header-right">
       <span class="region-tag">📍 양산</span>
+      <!-- 바탕화면 바로가기 — 앱 설치 경고창 없이 바로가기만 만드는 안내 (모든 화면 공통) -->
+      <button class="icon-btn icon-btn--shortcut" type="button" data-act="shortcut"
+              aria-label="바로가기" title="바탕화면 바로가기 만드는 방법 보기">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3.4" y="4.8" width="12.6" height="15.4" rx="2.6"/>
+          <path d="M6.6 9.1h6.2"/><path d="M6.6 12.4h6.2"/><path d="M6.6 15.7h3.6"/>
+          <path class="sc-plus" d="M19.2 2.6v5.2"/><path class="sc-plus" d="M16.6 5.2h5.2"/>
+        </svg>
+      </button>
       <button class="icon-btn" type="button" data-act="tab" data-tab="board" aria-label="동네이야기로 이동">💬</button>
     </div>
   </div>
@@ -90,10 +99,6 @@
         </g>
     </svg>
     </div>
-    <!-- 뗏목 배너 우측 상단 · 바탕화면 바로가기 안내 -->
-    <button class="shortcut-btn shortcut-btn--banner" type="button" data-act="shortcut" aria-label="바탕화면 바로가기 만드는 방법 보기" hidden>
-      <span class="sc-ico" aria-hidden="true">+</span><span>바로가기</span>
-    </button>
   </div>
 
  <div class="views" id="views">
@@ -114,25 +119,19 @@
       <div class="search-results" id="searchResults" role="listbox" aria-label="검색 결과" hidden></div>
     </div>
 
-    <nav class="quick-menus" aria-label="빠른 메뉴">
-      <button type="button" data-act="tab" data-tab="guide"><span class="qm-icon">🧭</span><span>준비순서</span></button>
-      <button type="button" data-act="tab" data-tab="food"><span class="qm-icon">🍲</span><span>배달맛집</span></button>
-      <button type="button" data-act="tab" data-tab="board" data-filter="장비"><span class="qm-icon">🧤</span><span>장비추천</span></button>
-      <button type="button" data-act="tab" data-tab="board" data-filter="알뜰신잡"><span class="qm-icon">💡</span><span>알뜰신잡</span></button>
-      <a href="https://nowave1004.github.io/rider-debut-quest/"><span class="qm-icon">🎮</span><span>시뮬레이터</span></a>
-    </nav>
-
-    <section class="hero" aria-label="나·루터 브랜드 배너">
-      <!-- 대문 포스터 우측 상단 · 바탕화면 바로가기 안내 (앱 설치 경고창 없이 바로가기만) -->
-      <button class="shortcut-btn shortcut-btn--hero" type="button" data-act="shortcut"
-              aria-label="바탕화면 바로가기 만드는 방법 보기">
-        <span class="sc-ico" aria-hidden="true">+</span><span>바로가기</span>
-      </button>
+    <section class="hero" aria-label="나·루터 대문 포스터">
       <div class="hero-copy">
         <div class="hero-lockup"><span class="hero-wordmark">나<span class="brand-dot">·</span>루터</span><span class="hero-latin">NA+ROUTER</span></div>
         <p class="hero-title">내 길과 사람을 잇는<br>고요한 공간</p>
         <p class="hero-sub">나와 길, 그리고 안내자가 만나, 동네의 작은 이야기와 사람을 잇는 쉼표까지, 함께 건너갑니다.</p>
       </div>
+      <nav class="quick-menus" aria-label="빠른 메뉴">
+        <button type="button" data-act="tab" data-tab="guide"><span class="qm-icon">🧭</span><span>준비순서</span></button>
+        <button type="button" data-act="tab" data-tab="food"><span class="qm-icon">🍲</span><span>배달맛집</span></button>
+        <button type="button" data-act="tab" data-tab="board" data-filter="장비"><span class="qm-icon">🧤</span><span>장비추천</span></button>
+        <button type="button" data-act="tab" data-tab="board" data-filter="알뜰신잡"><span class="qm-icon">💡</span><span>알뜰신잡</span></button>
+        <a href="https://nowave1004.github.io/rider-debut-quest/"><span class="qm-icon">🎮</span><span>시뮬레이터</span></a>
+      </nav>
       <div class="hero-art" role="img" aria-label="삿갓 쓴 사공이 전통 나룻배를 젓는 잔잔한 강과 아스라한 산 능선, 오른쪽에 슬림한 부두"></div>
     </section>
 
@@ -140,7 +139,7 @@
     <section class="walk" id="walk" aria-labelledby="walk-heading">
       <div class="section-head">
         <h2 id="walk-heading">동네 산책</h2>
-        <span class="section-note">1호 덕계 · 2호 서창</span>
+        <span class="section-note">1호 덕계 · 2호 서창 · 3호 맥날 2층</span>
       </div>
 
       <div class="walk-list">
@@ -164,6 +163,18 @@
           <span class="walk-card-tag">2호 동네 산책 · 양산 서창</span>
           <span class="walk-card-title">까악~! 서창 길가 화단에서 움직이는 하얀 솜뭉치의 정체는?</span>
           <span class="walk-card-sub">서창 길가 화단 · 사진 3장</span>
+          <span class="walk-card-cta">전문 읽기 <span aria-hidden="true">→</span></span>
+        </span>
+      </button>
+
+      <!-- 3호 · 평일 오후 맥날 2층 창가 -->
+      <button class="walk-card" id="walkCard3" type="button" data-act="walk" data-post="walk3"
+              aria-label="3호 동네 쉼표 전문 읽기 — 혹시 평일 오후 2시, 2층 창가를 통째로 빌려보신 적 있으신가요?">
+        <img class="walk-card-thumb" src="assets/posts/deokgye-mcd-3/window-seat.jpg" width="1080" height="1440" alt="" loading="lazy" decoding="async">
+        <span class="walk-card-body">
+          <span class="walk-card-tag">3호 동네 쉼표 · 양산 덕계</span>
+          <span class="walk-card-title">혹시 평일 오후 2시, 2층 창가를 통째로 빌려보신 적 있으신가요?</span>
+          <span class="walk-card-sub">맥날 2층 창가 · 사진 5장 + 10초 영상</span>
           <span class="walk-card-cta">전문 읽기 <span aria-hidden="true">→</span></span>
         </span>
       </button>
@@ -425,6 +436,64 @@
 
           <footer class="walk-foot">
             <p class="walk-sign">나·루터 · 2호 동네 산책 — 양산 서창 · 2026.12.17</p>
+            <button class="walk-top" type="button" data-act="walk-top">↑ 글 처음으로</button>
+          </footer>
+        </article>
+
+        <!-- ============ 3호 동네 쉼표 — 평일 오후, 맥날 2층 창가 ============ -->
+        <article class="walk-article" id="walkArticle3" data-article="walk3" aria-labelledby="walk3-title" hidden>
+          <header class="walk-head">
+            <p class="walk-eyebrow">3호 동네 쉼표 · 양산 덕계</p>
+            <h3 class="walk-title" id="walk3-title">혹시 평일 오후 2시, <br>2층 창가를 통째로 빌려보신 적 있으신가요?</h3>
+            <p class="walk-sub">양산 덕계 · 평일 오후 두 시의 2층</p>
+            <p class="walk-meta"><span>나·루터</span><span>2026.12.17</span><span>사진 5장 + 10초 영상</span></p>
+          </header>
+
+          <p>점심시간이 막 지난 오후 두 시.</p>
+          <p>사람들로 북적이던 1층을 지나 계단을 올라가 보니, 넓은 2층이 거짓말처럼 통째로 비어 있더라고요.</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/deokgye-mcd-3/floor-empty.jpg" width="1080" height="1440" alt="사람 하나 없이 텅 빈 넓은 2층 매장" loading="lazy" decoding="async">
+          </figure>
+
+          <p>통창으로 쏟아지는 오후 햇살 아래, 햄버거 하나 시켜놓고 혼자 앉아 보니 웬만한 뷰 맛집 부럽지 않았습니다.</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/deokgye-mcd-3/window-seat.jpg" width="1080" height="1440" alt="창가 자리 테이블에 놓인 버거와 감자튀김, 딸기쉐이크 트레이" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="walk-fig walk-fig--video walk-video">
+            <video controls playsinline preload="metadata" poster="assets/posts/deokgye-mcd-3/window-poster.jpg" width="720" height="1280" aria-label="창밖으로 차들이 천천히 흘러가는 10초 영상">
+              <source src="assets/posts/deokgye-mcd-3/window-flow.mp4" type="video/mp4">
+              이 브라우저에서는 영상을 재생할 수 없습니다. <a href="assets/posts/deokgye-mcd-3/window-flow.mp4">영상 내려받기</a>
+            </video>
+            <figcaption class="walk-video-cap">10초 창밖 멍 타임</figcaption>
+          </figure>
+
+          <p>가만히 창밖을 내려다보며 차들이 천천히 흘러가는 걸 구경하는 시간.</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/deokgye-mcd-3/burger-close.jpg" width="1080" height="1440" alt="포장지째 손에 든 버거 클로즈업" loading="lazy" decoding="async">
+          </figure>
+
+          <p>별거 아닌 한 끼인데, 조용한 햇살이 얹어지니 괜히 더 맛있게 느껴지는 거 같지 않으신가요?</p>
+
+          <h4 class="walk-h3">오늘의 작은 하이라이트, 단짠 찍먹!</h4>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/deokgye-mcd-3/dip-fries.jpg" width="1080" height="1440" alt="감자튀김을 딸기쉐이크에 콕 찍어 먹는 장면" loading="lazy" decoding="async">
+          </figure>
+
+          <p>감자튀김을 딸기쉐이크에 콕 찍어 먹는 이 조합... 아직 안 드셔보셨다면 한 번쯤 괜찮더라고요 ㅎㅎ</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/deokgye-mcd-3/window-calm.jpg" width="1080" height="1440" alt="버거를 든 채 창밖 도로를 바라보는 자리" loading="lazy" decoding="async">
+          </figure>
+
+          <p class="walk-ending">거창한 카페가 아니어도, 바쁜 하루 사이 잠깐 숨 돌릴 20분이면 충분한 오후였습니다. 오늘 잠깐, 조용한 2층 창가 자리 어때세요?^^</p>
+
+          <footer class="walk-foot">
+            <p class="walk-sign">나·루터 · 3호 동네 쉼표 — 양산 덕계 · 2026.12.17</p>
             <button class="walk-top" type="button" data-act="walk-top">↑ 글 처음으로</button>
           </footer>
         </article>

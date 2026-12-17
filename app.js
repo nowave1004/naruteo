@@ -219,12 +219,9 @@
     /* 홈(c === 0)에서는 완전히 안 보이게 — 홈 화면을 덮지 않는다 */
     var visible = c > 0;
     raftBanner.style.opacity = visible ? '1' : '0';
+    /* 배너는 보일 때만 눌리게 (바로가기 버튼은 헤더로 옮겨 배너에는 없다) */
     raftBanner.style.pointerEvents = visible ? '' : 'none';
     raftBanner.setAttribute('aria-hidden', visible ? 'false' : 'true');
-
-    /* 배너 우측 상단 '바로가기' 버튼은 배너가 보일 때만 눌리게 */
-    var scBtn = $('.shortcut-btn--banner', raftBanner);
-    if (scBtn) scBtn.hidden = !visible;
 
     if (mode === 'instant') {
       void raftBanner.offsetWidth;
@@ -417,14 +414,15 @@
 
   /* ================= 상세 읽기 뷰 (#reader) ================= */
 
-  /* 두 편의 동네 산책을 한 리더(#reader) 안에서 갈아 끼운다 — walk1(덕계) / walk2(서창) */
-  var WALK_TAG = { walk1: '1호 동네 산책', walk2: '2호 동네 산책' };
+  /* 편의 동네 산책·쉼표를 한 리더(#reader) 안에서 갈아 끼운다 — walk1(덕계) / walk2(서창) / walk3(맥날 2층) */
+  var WALK_TAG = { walk1: '1호 동네 산책', walk2: '2호 동네 산책', walk3: '3호 동네 쉼표' };
+  var WALK_IDS = ['walk1', 'walk2', 'walk3'];
 
   function showReader(postId, silent) {
     if (!reader) return false;
     /* 예전 호출(showReader(true))도 1호로 열리게 */
     if (typeof postId === 'boolean') { silent = postId; postId = 'walk1'; }
-    var id = postId === 'walk2' ? 'walk2' : 'walk1';
+    var id = WALK_IDS.indexOf(postId) !== -1 ? postId : 'walk1';
     if (modalOpen()) closeModalUI();
     $$('.walk-article', reader).forEach(function (a) {
       a.hidden = a.dataset.article !== id;
@@ -482,6 +480,9 @@
     }
     if (D.walk2 && hit(D.walk2.title + ' ' + D.walk2.sub + ' ' + D.walk2.text)) {
       hits.push({ kind: 'walk', id: 'walk2', title: D.walk2.title, meta: '2호 동네 산책 · 양산 서창' });
+    }
+    if (D.walk3 && hit(D.walk3.title + ' ' + D.walk3.sub + ' ' + D.walk3.text)) {
+      hits.push({ kind: 'walk', id: 'walk3', title: D.walk3.title, meta: '3호 동네 쉼표 · 양산 덕계' });
     }
     D.cards.forEach(function (c) {
       if (hit(c.title + ' ' + c.excerpt + ' ' + c.tag)) {
@@ -759,6 +760,7 @@
         '<li><span class="sc-os">안드로이드 · 크롬</span><span class="sc-flow">우측 위 <b>⋮</b> → <b>홈 화면에 추가</b> → <b>바로가기 만들기</b></span></li>' +
         '<li><span class="sc-os">삼성 인터넷</span><span class="sc-flow">우측 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b></span></li>' +
         '<li><span class="sc-os">아이폰 · Safari</span><span class="sc-flow">아래 <b>공유(□↑)</b> → <b>홈 화면에 추가</b></span></li>' +
+        '<li><span class="sc-os">PC · 크롬 / 엣지</span><span class="sc-flow">우측 위 <b>⋮</b> → <b>전송, 저장 및 공유</b> → <b>바로가기 만들기</b><br>단축키는 <b>Ctrl+D</b></span></li>' +
       '</ul>' +
       '<div class="sc-copy">' +
         '<button class="btn-coral" type="button" data-act="copy-url">주소 복사 (' + url + ')</button>' +
