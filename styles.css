@@ -145,7 +145,7 @@ main.wrap{padding-bottom:calc(var(--tabbar-h) + 34px + env(safe-area-inset-botto
 .hero-sub{margin:9px 0 14px;font-size:12px;color:var(--ink-2);line-height:1.6}
 .hero-art{
   height:150px;
-  background:url("assets/hero.svg") no-repeat;
+  background:url("assets/hero.svg?v=20261217-5") no-repeat;
   background-size:200% auto;
   background-position:82% 100%;
 }
@@ -564,7 +564,7 @@ body.reader-open{overflow:hidden}
 /* ===== 모바일 대문(히어로) 컴팩트 — 첫 화면에서 동네 산책 카드가 더 위로 =====
    390px 실측: 제목 '내 길과 사람을 잇는 고요한 공간'을 한 줄로 (기존 <br>는 모바일에서 숨김) */
 @media (max-width:599px){
-  .hero{margin:10px 0 16px;background-color:var(--stone-2);background-image:url("assets/hero.svg");background-repeat:no-repeat;background-size:155% auto;background-position:76% 100%}
+  .hero{margin:10px 0 16px;background-color:var(--stone-2);background-image:url("assets/hero.svg?v=20261217-5");background-repeat:no-repeat;background-size:155% auto;background-position:76% 100%}
   .hero-copy{padding:15px 16px 0}
   .hero-lockup{margin:0 0 7px}
   .hero-title{font-size:clamp(18px, 5.2vw, 26px);line-height:1.28;letter-spacing:-.9px;text-wrap:balance}
