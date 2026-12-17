@@ -441,11 +441,11 @@
     { id: 'walk1', no: '1호 동네 산책', title: '혹시 아시나요, 매일 차로만 지나치던 동네의 다른 얼굴',
       thumb: 'assets/posts/deokgye-walk-1/overpass-blur.jpg' },
     { id: 'walk2', no: '2호 동네 산책', title: '까악~! 서창 길가 화단에서 움직이는 하얀 솜뭉치의 정체는?',
-      thumb: 'assets/posts/seochang-rabbit-2/rabbit-far.jpg' },
+      thumb: 'assets/posts/seochang-rabbit-2/thumb-mystery.jpg' },
     { id: 'walk3', no: '3호 동네 쉼표', title: '혹시 평일 오후 2시, 2층 창가를 통째로 빌려보신 적 있으신가요?',
       thumb: 'assets/posts/deokgye-mcd-3/window-seat.jpg' },
     { id: 'walk4', no: '4호 다른 동네 나들이', title: '포항 출장 갔다가 숙박비 3배 ㄷㄷㄷ… 하지만 인정이다, 이건',
-      thumb: 'assets/posts/pohang-fireworks-4/bridge-crowd.jpg', low: true }
+      thumb: 'assets/posts/pohang-fireworks-4/thumb-homigot.jpg', low: true }
   ];
 
   function renderWalkMore() {
