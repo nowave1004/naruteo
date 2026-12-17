@@ -222,6 +222,10 @@
     raftBanner.style.pointerEvents = visible ? '' : 'none';
     raftBanner.setAttribute('aria-hidden', visible ? 'false' : 'true');
 
+    /* 배너 우측 상단 '바로가기' 버튼은 배너가 보일 때만 눌리게 */
+    var scBtn = $('.shortcut-btn--banner', raftBanner);
+    if (scBtn) scBtn.hidden = !visible;
+
     if (mode === 'instant') {
       void raftBanner.offsetWidth;
       raftBanner.style.transition = '';
@@ -400,7 +404,7 @@
       closeModalUI();
     }
     if (v && v.kind === 'walk') {
-      showReader(true);
+      showReader(v.id || 'walk1', true);
     } else {
       closeReaderUI();
     }
@@ -413,9 +417,20 @@
 
   /* ================= 상세 읽기 뷰 (#reader) ================= */
 
-  function showReader(silent) {
+  /* 두 편의 동네 산책을 한 리더(#reader) 안에서 갈아 끼운다 — walk1(덕계) / walk2(서창) */
+  var WALK_TAG = { walk1: '1호 동네 산책', walk2: '2호 동네 산책' };
+
+  function showReader(postId, silent) {
     if (!reader) return false;
+    /* 예전 호출(showReader(true))도 1호로 열리게 */
+    if (typeof postId === 'boolean') { silent = postId; postId = 'walk1'; }
+    var id = postId === 'walk2' ? 'walk2' : 'walk1';
     if (modalOpen()) closeModalUI();
+    $$('.walk-article', reader).forEach(function (a) {
+      a.hidden = a.dataset.article !== id;
+    });
+    var tag = $('#readerTag', reader);
+    if (tag && WALK_TAG[id]) tag.textContent = WALK_TAG[id];
     reader.hidden = false;
     document.body.classList.add('reader-open');
     try { $('#app').inert = true; } catch (e) { /* 구형 브라우저 */ }
@@ -423,7 +438,7 @@
     if (readerScroll) readerScroll.scrollTop = 0;
     if (!silent && !restoring) {
       /* 열릴 때 반드시 히스토리를 한 칸 쌓는다 — 뒤로가기로 직전 단계 복귀 */
-      pushHistory({ t: state.tab, v: { kind: 'walk' }, y: Math.round(window.scrollY) });
+      pushHistory({ t: state.tab, v: { kind: 'walk', id: id }, y: Math.round(window.scrollY) });
     }
     var back = $('.reader-back', reader);
     if (back && !silent) { try { back.focus({ preventScroll: true }); } catch (e) {} }
@@ -463,7 +478,10 @@
     var hit = function (text) { return String(text).toLowerCase().indexOf(q) !== -1; };
 
     if (D.walk && hit(D.walk.title + ' ' + D.walk.sub + ' ' + D.walk.text)) {
-      hits.push({ kind: 'walk', id: '1', title: D.walk.title, meta: '1호 동네 산책 · 양산 덕계' });
+      hits.push({ kind: 'walk', id: 'walk1', title: D.walk.title, meta: '1호 동네 산책 · 양산 덕계' });
+    }
+    if (D.walk2 && hit(D.walk2.title + ' ' + D.walk2.sub + ' ' + D.walk2.text)) {
+      hits.push({ kind: 'walk', id: 'walk2', title: D.walk2.title, meta: '2호 동네 산책 · 양산 서창' });
     }
     D.cards.forEach(function (c) {
       if (hit(c.title + ' ' + c.excerpt + ' ' + c.tag)) {
@@ -568,6 +586,7 @@
       return f ? foodHtml(f) : null;
     }
     if (spec.kind === 'write') return writeHtml(spec.cat);
+    if (spec.kind === 'shortcut') return shortcutHtml();
     return null;
   }
 
@@ -727,6 +746,52 @@
         '<button class="btn-primary" type="button" data-act="write" data-cat="맛집">이 집 정보 알려주기</button>' +
         '<button class="btn-ghost" type="button" data-act="close-modal">닫기</button>' +
       '</div>';
+  }
+
+  /* ---------- 바탕화면 바로가기 안내 (앱 설치 경고창 없이) ---------- */
+  function shortcutHtml() {
+    var url = 'https://narouter.kr/';
+    return '' +
+      '<p class="modal-tag">바탕화면 바로가기</p>' +
+      '<h2 class="modal-title" id="modalTitle">앱 설치 없이, 바로가기만</h2>' +
+      '<p class="sc-lead">앱 설치 경고창 없이 <strong>바탕화면 바로가기</strong>만 만들 수 있어요. 홈 화면에 아이콘 하나가 생기고, 누르면 나·루터가 바로 열립니다.</p>' +
+      '<ul class="sc-steps">' +
+        '<li><span class="sc-os">안드로이드 · 크롬</span><span class="sc-flow">우측 위 <b>⋮</b> → <b>홈 화면에 추가</b> → <b>바로가기 만들기</b></span></li>' +
+        '<li><span class="sc-os">삼성 인터넷</span><span class="sc-flow">우측 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b></span></li>' +
+        '<li><span class="sc-os">아이폰 · Safari</span><span class="sc-flow">아래 <b>공유(□↑)</b> → <b>홈 화면에 추가</b></span></li>' +
+      '</ul>' +
+      '<div class="sc-copy">' +
+        '<button class="btn-coral" type="button" data-act="copy-url">주소 복사 (' + url + ')</button>' +
+        '<button class="btn-ghost" type="button" data-act="close-modal">닫기</button>' +
+      '</div>' +
+      '<p class="form-note">설치형 앱이 아니라서 “앱 검사 권장” 같은 경고창은 뜨지 않습니다. 브라우저가 바로가기만 만들어 줍니다.</p>';
+  }
+
+  function copyShortcutUrl() {
+    var url = 'https://narouter.kr/';
+    var ok = function () { toast('주소를 복사했어요 — narouter.kr'); };
+    var fail = function () { toast('주소창의 주소를 길게 눌러 복사해 주세요'); };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(ok, function () { if (legacyCopy(url)) ok(); else fail(); });
+      return;
+    }
+    if (legacyCopy(url)) ok(); else fail();
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var done = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return done;
+    } catch (e) { return false; }
   }
 
   /* ---------- 토스트 ---------- */
@@ -904,7 +969,7 @@
     }
 
     if (act === 'card') { showModal({ kind: 'card', id: el.dataset.id }); return; }
-    if (act === 'walk') { showReader(); return; }
+    if (act === 'walk') { showReader(el.dataset.post); return; }
     if (act === 'reader-back') {
       var hs = history.state;
       if (hs && hs.naruteo && hs.v) history.back();   /* 폰 뒤로가기와 같은 한 칸 */
@@ -917,6 +982,8 @@
     if (act === 'food') { showModal({ kind: 'food', id: el.dataset.id }); return; }
     if (act === 'write') { showModal({ kind: 'write', cat: el.dataset.cat }); return; }
     if (act === 'close-modal') { requestCloseModal(); return; }
+    if (act === 'shortcut') { showModal({ kind: 'shortcut' }); return; }
+    if (act === 'copy-url') { copyShortcutUrl(); return; }
 
     if (act === 'like') {
       var id = el.dataset.id;
@@ -934,7 +1001,7 @@
       else if (kind === 'post') showModal({ kind: 'post', id: sid });
       else if (kind === 'food') showModal({ kind: 'food', id: sid });
       else if (kind === 'guide') switchTab('guide', { step: sid });
-      else if (kind === 'walk') showReader();
+      else if (kind === 'walk') showReader(sid);
       return;
     }
   }

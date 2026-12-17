@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>나·루터 — 내 길과 사람을 잇는 디지털 나루터</title>
+<title>나·루터 — 내 길과 사람을 잇는 고요한 공간</title>
 <meta name="description" content="나·루터(NA+ROUTER) — 양산 라이더들의 배달 준비 순서, 동네 맛집, 겨울 장비, 알뜰신잡을 한 곳에. 배달 입문 시뮬레이터와 함께.">
 <meta name="theme-color" content="#1F2A44">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta property="og:title" content="나·루터 — 내 길과 사람을 잇는 디지털 나루터">
-<meta property="og:description" content="배달 준비부터 맛집·장비·하루의 기록까지 함께 건너갑니다.">
+<meta property="og:title" content="나·루터 — 내 길과 사람을 잇는 고요한 공간">
+<meta property="og:description" content="나와 길, 그리고 안내자가 만나, 동네의 작은 이야기와 사람을 잇는 쉼표까지, 함께 건너갑니다.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <!-- 본문·UI 기본 서체: Pretendard Variable (상업적 무료 SIL OFL · dynamic subset이라 필요한 글자 조각만 내려받음) -->
@@ -90,6 +90,10 @@
         </g>
     </svg>
     </div>
+    <!-- 뗏목 배너 우측 상단 · 바탕화면 바로가기 안내 -->
+    <button class="shortcut-btn shortcut-btn--banner" type="button" data-act="shortcut" aria-label="바탕화면 바로가기 만드는 방법 보기" hidden>
+      <span class="sc-ico" aria-hidden="true">+</span><span>바로가기</span>
+    </button>
   </div>
 
  <div class="views" id="views">
@@ -119,23 +123,29 @@
     </nav>
 
     <section class="hero" aria-label="나·루터 브랜드 배너">
+      <!-- 대문 포스터 우측 상단 · 바탕화면 바로가기 안내 (앱 설치 경고창 없이 바로가기만) -->
+      <button class="shortcut-btn shortcut-btn--hero" type="button" data-act="shortcut"
+              aria-label="바탕화면 바로가기 만드는 방법 보기">
+        <span class="sc-ico" aria-hidden="true">+</span><span>바로가기</span>
+      </button>
       <div class="hero-copy">
         <div class="hero-lockup"><span class="hero-wordmark">나<span class="brand-dot">·</span>루터</span><span class="hero-latin">NA+ROUTER</span></div>
-        <p class="hero-title">내 길과 사람을 잇는<br>고요한 디지털 나루터</p>
-        <p class="hero-sub">나(Na)와 길·안내자(Router)가 만나, 배달 준비부터 맛집·장비·하루의 기록까지 함께 건너갑니다.</p>
+        <p class="hero-title">내 길과 사람을 잇는<br>고요한 공간</p>
+        <p class="hero-sub">나와 길, 그리고 안내자가 만나, 동네의 작은 이야기와 사람을 잇는 쉼표까지, 함께 건너갑니다.</p>
       </div>
       <div class="hero-art" role="img" aria-label="삿갓 쓴 사공이 전통 나룻배를 젓는 잔잔한 강과 아스라한 산 능선, 오른쪽에 슬림한 부두"></div>
     </section>
 
-    <!-- ============ 1호 동네 산책 (양산 덕계) — 대문 요약 카드 ============ -->
+    <!-- ============ 동네 산책 1호·2호 — 대문 요약 카드 ============ -->
     <section class="walk" id="walk" aria-labelledby="walk-heading">
       <div class="section-head">
-        <h2 id="walk-heading">1호 동네 산책</h2>
-        <span class="section-note">양산 덕계 · 사진 13장 · 영상 1개</span>
+        <h2 id="walk-heading">동네 산책</h2>
+        <span class="section-note">1호 덕계 · 2호 서창</span>
       </div>
 
-      <!-- 요약 카드: 누르면 상세 읽기 뷰(#reader)가 열리고 history에 한 칸 쌓인다 -->
-      <button class="walk-card" id="walkCard" type="button" data-act="walk"
+      <div class="walk-list">
+      <!-- 1호 · 요약 카드: 누르면 상세 읽기 뷰(#reader)가 열리고 history에 한 칸 쌓인다 -->
+      <button class="walk-card" id="walkCard" type="button" data-act="walk" data-post="walk1"
               aria-label="1호 동네 산책 전문 읽기 — 혹시 아시나요, 매일 차로만 지나치던 동네의 다른 얼굴">
         <img class="walk-card-thumb" src="assets/posts/deokgye-walk-1/overpass-blur.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async">
         <span class="walk-card-body">
@@ -145,6 +155,19 @@
           <span class="walk-card-cta">전문 읽기 <span aria-hidden="true">→</span></span>
         </span>
       </button>
+
+      <!-- 2호 · 서창 길가 화단의 하얀 토끼 -->
+      <button class="walk-card" id="walkCard2" type="button" data-act="walk" data-post="walk2"
+              aria-label="2호 동네 산책 전문 읽기 — 까악~! 서창 길가 화단에서 움직이는 하얀 솜뭉치의 정체는?">
+        <img class="walk-card-thumb" src="assets/posts/seochang-rabbit-2/rabbit-close.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async">
+        <span class="walk-card-body">
+          <span class="walk-card-tag">2호 동네 산책 · 양산 서창</span>
+          <span class="walk-card-title">까악~! 서창 길가 화단에서 움직이는 하얀 솜뭉치의 정체는?</span>
+          <span class="walk-card-sub">서창 길가 화단 · 사진 3장</span>
+          <span class="walk-card-cta">전문 읽기 <span aria-hidden="true">→</span></span>
+        </span>
+      </button>
+      </div>
     </section>
 
     <section class="feed-section" aria-labelledby="feed-title">
@@ -258,17 +281,17 @@
 <!-- ============ 상세 읽기 뷰 — 1호 동네 산책 전문 ============
      여는 순간 history.pushState, 폰 뒤로가기(popstate)·← 버튼은 직전 단계로.
      상단 '나·루터' 로고를 누르면 어디에 있든 홈 대문 맨 위로. -->
-<section class="reader" id="reader" aria-label="1호 동네 산책 전문" hidden>
+<section class="reader" id="reader" aria-label="동네 산책 전문" hidden>
   <div class="reader-bar">
     <button class="reader-back" type="button" data-act="reader-back" aria-label="직전 화면으로 돌아가기">←</button>
     <button class="reader-brand" type="button" data-act="home-top" aria-label="나·루터 홈 대문으로">
       <img src="assets/icon.svg" alt="" width="26" height="26">
       <span class="reader-brand-text">나<span class="brand-dot">·</span>루터</span>
     </button>
-    <span class="reader-tag">1호 동네 산책</span>
+    <span class="reader-tag" id="readerTag">1호 동네 산책</span>
   </div>
   <div class="reader-scroll" id="readerScroll">
-        <article class="walk-article" id="walkArticle" aria-labelledby="walk-title">
+        <article class="walk-article" id="walkArticle" data-article="walk1" aria-labelledby="walk-title">
           <header class="walk-head">
             <p class="walk-eyebrow">1호 동네 산책</p>
             <h3 class="walk-title" id="walk-title">혹시 아시나요, <br>매일 차로만 지나치던 동네의 다른 얼굴</h3>
@@ -361,6 +384,47 @@
 
           <footer class="walk-foot">
             <p class="walk-sign">나·루터 · 1호 동네 산책 — 양산 덕계 · 2026.12.17</p>
+            <button class="walk-top" type="button" data-act="walk-top">↑ 글 처음으로</button>
+          </footer>
+        </article>
+
+        <!-- ============ 2호 동네 산책 — 서창 길가 화단의 하얀 토끼 ============ -->
+        <article class="walk-article" id="walkArticle2" data-article="walk2" aria-labelledby="walk2-title" hidden>
+          <header class="walk-head">
+            <p class="walk-eyebrow">2호 동네 산책</p>
+            <h3 class="walk-title" id="walk2-title">까악~! 서창 길가 화단에서<br>움직이는 하얀 솜뭉치의 정체는?</h3>
+            <p class="walk-sub">양산 서창 · 화단 앞에서 만난 솜뭉치</p>
+            <p class="walk-meta"><span>나·루터</span><span>2026.12.17</span><span>사진 3장</span></p>
+          </header>
+
+          <p>분명 늘 다니던 동네 길인데, 어느 날은 별안간 발걸음이 딱 멈춰 설 때가 있잖아요.</p>
+          <p>며칠 전 서창을 지나다가 길가 나무 밑 화단 앞에서 저도 모르게 “어머!” 하고 소리를 낼 뻔했답니다.</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/seochang-rabbit-2/rabbit-far.jpg" width="900" height="1200" alt="길가 화단 낙엽 사이에 앉아 있는 하얀 토끼를 멀리서 본 모습" loading="lazy" decoding="async">
+          </figure>
+
+          <p>푸석한 낙엽들 사이에 웬 새하얀 솜뭉치 하나가 꼼지락꼼지락 움직이고 있는 거예요.</p>
+          <p>“잠깐, 강아지인가? 고양이인가?” 하고 슬금슬금 다가가 보니...</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/seochang-rabbit-2/rabbit-mid.jpg" width="900" height="1200" alt="화단 옆에서 풀을 뜯고 있는 하얀 토끼" loading="lazy" decoding="async">
+          </figure>
+
+          <p class="walk-exclaim"><strong>세상에, 하얀 토끼였어요!</strong></p>
+          <p>알고 보니 바로 앞 가게에서 키우던 아이였더라고요. 평소엔 집 안에만 있어서 있는지도 몰랐는데, 그날은 햇살이 좋아서인지 바깥으로 마실을 나와 화단 풀을 야금야금 뜯고 있었답니다.</p>
+
+          <figure class="walk-fig walk-fig--single">
+            <img src="assets/posts/seochang-rabbit-2/rabbit-close.jpg" width="1086" height="1448" alt="빨간 단풍잎 옆에 붙어 앉아 있는 하얀 토끼 클로즈업" loading="lazy" decoding="async">
+          </figure>
+
+          <p>빨간 단풍잎 옆에 콕 붙어 앉아 오물거리는 입이며 동그란 눈망울이, 꼭 동화책에서 방금 튀어나온 것 같지 않나요?</p>
+          <p>바쁘게 지나다니는 사람들 사이에서 혼자만 세상 느긋한 오후를 보내는 모습에, 저도 잠깐 멈춰 서서 한참을 웃었네요.</p>
+
+          <p class="walk-ending">오늘 서창을 지나실 일이 있다면, 화단 밑을 슬쩍 들여다보세요. 어쩌면 우리 동네 작은 마스코트가 오늘도 햇볕을 쬐고 있을지도 모르니까요.^^</p>
+
+          <footer class="walk-foot">
+            <p class="walk-sign">나·루터 · 2호 동네 산책 — 양산 서창 · 2026.12.17</p>
             <button class="walk-top" type="button" data-act="walk-top">↑ 글 처음으로</button>
           </footer>
         </article>

@@ -1,6 +1,6 @@
 # 나·루터 (NA+ROUTER)
 
-내 길과 사람을 잇는 고요한 디지털 나루터 — 양산 라이더 커뮤니티 웹 1차 기초공사.
+내 길과 사람을 잇는 고요한 공간 — 양산 라이더 커뮤니티 웹 1차 기초공사.
 
 - 라이브: https://narouter.kr/ (GitHub Pages, `CNAME` = `narouter.kr` · 기본 주소 https://nowave1004.github.io/naruteo/ 는 리다이렉트)
 - 구성: 모바일 우선(Mobile-First) + PC 반응형 (max-width 960px, 홈 피드 모바일 2열 / PC 4열)
