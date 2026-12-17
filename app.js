@@ -415,17 +415,17 @@
   /* ================= 상세 읽기 뷰 (#reader) ================= */
 
   /* 편의 동네 산책·쉼표를 한 리더(#reader) 안에서 갈아 끼운다
-     — walk1(덕계) / walk2(서창) / walk3(맥날 2층) / walk4(포항 불꽃) */
-  var WALK_TAG = { walk1: '1호 동네 산책', walk2: '2호 동네 산책', walk3: '3호 동네 쉼표', walk4: '4호 다른 동네 나들이' };
-  var WALK_IDS = ['walk1', 'walk2', 'walk3', 'walk4'];
+     — walk1(덕계) / walk2(서창) / walk3(맥날 2층) / walk4(포항 불꽃) / walk5(진하 가출기) */
+  var WALK_TAG = { walk1: '1호 동네 산책', walk2: '2호 동네 산책', walk3: '3호 동네 쉼표', walk4: '4호 다른 동네 나들이', walk5: '5호 진하 나들이' };
+  var WALK_IDS = ['walk1', 'walk2', 'walk3', 'walk4', 'walk5'];
   var currentWalk = '';       /* 지금 리더에 열린 글 id — 해시·공유 링크용 */
 
-  /* 각 글의 고유 딥링크 — https://narouter.kr/#walk1 … #walk4
+  /* 각 글의 고유 딥링크 — https://narouter.kr/#walk1 … #walk5
      주소창 해시를 그대로 링크로 쓰므로, 붙여넣으면 그 글이 바로 열린다. */
   function walkUrl(id) { return 'https://narouter.kr/#' + id; }
 
   function hashWalk() {
-    var m = /^#(walk[1-4])$/.exec(location.hash || '');
+    var m = /^#(walk[1-5])$/.exec(location.hash || '');
     return m ? m[1] : '';
   }
 
@@ -445,7 +445,9 @@
     { id: 'walk3', no: '3호 동네 쉼표', title: '덕계 평일 오후 2시, 2층 통창을 통째로 빌리는 법',
       thumb: 'assets/posts/deokgye-mcd-3/window-seat.jpg' },
     { id: 'walk4', no: '4호 다른 동네 나들이', title: '출장 숙박비 15만 원 ㄷㄷ… 그래도 인정한 포항의 밤',
-      thumb: 'assets/posts/pohang-fireworks-4/thumb-homigot.jpg', low: true }
+      thumb: 'assets/posts/pohang-fireworks-4/thumb-homigot.jpg', low: true },
+    { id: 'walk5', no: '5호 진하 나들이', title: '남편이 가출을 했어요.',
+      thumb: 'assets/posts/jinha-walk-5/thumb-auto-tent.jpg' }
   ];
 
   function renderWalkMore() {
@@ -541,6 +543,9 @@
     }
     if (D.walk4 && hit(D.walk4.title + ' ' + D.walk4.sub + ' ' + D.walk4.text)) {
       hits.push({ kind: 'walk', id: 'walk4', title: D.walk4.title, meta: '4호 다른 동네 나들이 · 경북 포항' });
+    }
+    if (D.walk5 && hit(D.walk5.title + ' ' + D.walk5.sub + ' ' + D.walk5.text)) {
+      hits.push({ kind: 'walk', id: 'walk5', title: D.walk5.title, meta: '5호 진하 나들이 · 울산 울주 진하' });
     }
     D.cards.forEach(function (c) {
       if (hit(c.title + ' ' + c.excerpt + ' ' + c.tag)) {
@@ -1198,7 +1203,7 @@
     syncBanner(true);
     setRaft(0, 'instant');
 
-    /* 공유 링크(narouter.kr/#walk1~#walk4)로 들어오면 그 글을 바로 연다 */
+    /* 공유 링크(narouter.kr/#walk1~#walk5)로 들어오면 그 글을 바로 연다 */
     var deep = hashWalk();
     if (deep) {
       showReader(deep, true);
