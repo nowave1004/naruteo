@@ -900,7 +900,7 @@
     track.style.transition = 'none';
     track.classList.add('is-dragging');
     syncHeight(h);
-    try { track.setPointerCapture(e.pointerId); } catch (err) { /* 미지원 */ }
+    /* 포인터 캡처는 쓰지 않는다 — 삼성 인터넷 등 모바일 브라우저에서 pointercancel을 유발 */
   }
 
   function onPointerDown(e) {
@@ -955,15 +955,16 @@
     var idx = tabIdx(state.tab);
     var w = track.clientWidth || 1;
     var dist = Math.abs(d.dx);
-    var flick = Math.abs(d.v) > 0.5 && dist > 16;
+    var flick = Math.abs(d.v) > 0.28 && dist > 20;
     var dir = d.dx < 0 ? 1 : -1;
     var target = idx + dir;
     var canGo = target >= 0 && target < TABS.length;
-    var commit = canGo && (dist > Math.min(96, w * 0.26) || flick);
+    var commit = canGo && (dist > Math.min(72, w * 0.16) || flick);
+    /* pointercancel이어도 drag.active 상태에서 충분히 밀렸거나 속도 방향이 잡혔으면
+       위 판정대로 넘기고, 아예 취소된 경우엔 아래 else에서 부드럽게 스냅 복귀한다 */
 
     track.classList.remove('is-dragging');
     track.style.transition = '';
-    try { track.releasePointerCapture(d.pid); } catch (err) { /* 미지원 */ }
 
     if (dist > 6) {
       suppressClick = true;
@@ -988,6 +989,10 @@
     if (!stage || !track) return;
 
     stage.addEventListener('pointerdown', onPointerDown);
+    /* 가로 스와이프가 잠긴 뒤에는 브라우저가 스크롤·뒤로가기로 제스처를 뺏지 못하게 보호 (세로 스크롤일 땐 drag.active === false) */
+    stage.addEventListener('touchmove', function (e) {
+      if (drag && drag.active && e.cancelable) e.preventDefault();
+    }, { passive: false });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerup', onPointerEnd);
     window.addEventListener('pointercancel', onPointerEnd);
