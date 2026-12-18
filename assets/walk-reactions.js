@@ -1,5 +1,6 @@
 /* ===== 나·루터 독자 반응 버튼 (테스트 버전 · 5호 글 전용) =====
    · 2026-12-18 · 커스텀 입체 SVG 4종 + 누르면 화면 앞으로 쑤욱 튀어나오는 3D 팝업
+   · 2026-12-18-2 · 본문 위 `🔗 이 글 공유하기` 옆에 실시간 반응 요약 배지(1개 이상일 때만)
    · 이 파일은 `#walkArticle5`(data-article="walk5") 안에서만 동작한다.
      1~4호 글과 대문 등 다른 화면에는 요소를 만들지도 않고 스타일도 붙이지 않는다.
    · 집계 저장: 지금은 localStorage(이 브라우저 1인 1회 토글)만.
@@ -167,6 +168,54 @@
     { id: 'next', label: '다음 편 기대', icon: ICON_NEXT }
   ];
 
+  /* ---------- 상단 요약 배지용 미니 아이콘 (24 격자 · 직접 그린 단색 실루엣) ----------
+     큰 버튼의 입체 아이콘을 15px로 줄이면 뭉개져서, 같은 뜻을 지닌 납작한 미니 세트를 따로 그린다.
+     그라데이션·defs id 가 없어 아래 버튼 아이콘과 id 가 부딪히지 않는다. */
+  var MS = '<svg class="nr-msvg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">';
+  var CORAL = '#D94E41';
+  var NAVY = '#1F2A44';
+
+  /* 따봉 — 손목 + 손바닥 + 치켜 올린 엄지 */
+  var MINI_THUMBS = MS +
+    '<rect x="2.9" y="10.6" width="3.7" height="9.3" rx="1.3" fill="' + CORAL + '" opacity=".42"/>' +
+    '<rect x="8.1" y="9.9" width="10.2" height="10" rx="2.7" fill="' + CORAL + '"/>' +
+    '<rect x="8.9" y="3.2" width="4.7" height="9" rx="2.35" transform="rotate(-10 11.2 7.7)" fill="' + CORAL + '"/>' +
+    '<g stroke="#fff" stroke-opacity=".5" stroke-width="1.05" stroke-linecap="round">' +
+      '<path d="M12.4 11.4v7"/><path d="M15.6 11.4v7"/>' +
+    '</g>' +
+  '</svg>';
+
+  /* 빵 터졌어요 — 웃음이 터진 별 모양 + 접힌 눈·벌어진 입 */
+  var MINI_LAUGH = MS +
+    '<path d="M12 1.8l2.3 4.66 4.92-1.67-1.67 4.92L22.2 12l-4.65 2.3 1.67 4.91-4.92-1.67L12 22.2l-2.3-4.66-4.91 1.67 1.67-4.91L1.8 12l4.66-2.3L4.79 4.79l4.91 1.67z" fill="' + CORAL + '"/>' +
+    '<g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round">' +
+      '<path d="M8.7 10.1q1.5-1.8 3 0"/><path d="M12.3 10.1q1.5-1.8 3 0"/>' +
+    '</g>' +
+    '<path d="M8.9 13.1h6.2c0 2.7-1.4 3.9-3.1 3.9s-3.1-1.2-3.1-3.9z" fill="#fff"/>' +
+  '</svg>';
+
+  /* 가볼래요 — 나룻배(돛 둘 + 돛대 + 물결 위 배) */
+  var MINI_VISIT = MS +
+    '<path d="M12.9 3.1l5.4 8.3h-5.4z" fill="' + NAVY + '"/>' +
+    '<path d="M11.5 5.6v5.8H7.6z" fill="' + CORAL + '"/>' +
+    '<rect x="11.5" y="2.9" width="1.4" height="10.6" rx=".7" fill="' + NAVY + '"/>' +
+    '<path d="M3.3 14.6h17.4l-2.2 4.4c-.4.9-1.3 1.5-2.3 1.5H7.8c-1 0-1.9-.6-2.3-1.5z" fill="' + CORAL + '"/>' +
+    '<path d="M5.4 16.5h13.2" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>' +
+  '</svg>';
+
+  /* 다음 편 기대 — 팝콘 통 + 튀어 오른 알갱이 */
+  var MINI_NEXT = MS +
+    '<path d="M7.4 9.6h9.2l-1.4 9.5c-.15 1-1 1.7-2 1.7h-2.4c-1 0-1.85-.7-2-1.7z" fill="' + CORAL + '"/>' +
+    '<g fill="#fff" opacity=".6">' +
+      '<rect x="9.6" y="10.6" width="1.5" height="9"/><rect x="13.1" y="10.6" width="1.5" height="9"/>' +
+    '</g>' +
+    '<g fill="#FBE2D3" stroke="' + CORAL + '" stroke-width=".9">' +
+      '<circle cx="9.3" cy="6.8" r="2.5"/><circle cx="12.3" cy="5.3" r="2.7"/><circle cx="15.3" cy="6.9" r="2.4"/>' +
+    '</g>' +
+  '</svg>';
+
+  var MINI = { thumbs: MINI_THUMBS, laugh: MINI_LAUGH, visit: MINI_VISIT, next: MINI_NEXT };
+
   /* ---------- 저장 (localStorage) ---------- */
   function readState() {
     try {
@@ -290,6 +339,74 @@
     writeState(state);
   }
 
+  /* ---------- 상단 요약 배지 (본문 위 · 공유 버튼 같은 줄) ---------- */
+  var sumBtn = null;
+  var sumTimer = null;
+
+  function summaryNames() {
+    var parts = [];
+    for (var i = 0; i < ITEMS.length; i++) {
+      var n = countOf(ITEMS[i].id);
+      if (n) parts.push(ITEMS[i].label + ' ' + n + '개');
+    }
+    return parts.join(', ');
+  }
+
+  /* 0개면 통째로 숨긴다 — 빈 자리가 삭막해 보이지 않게. 1개 이상만 미니 아이콘 + 숫자 알약으로 나란히. */
+  function renderSummary(bumpId) {
+    if (!sumBtn) return;
+    var html = '';
+    for (var i = 0; i < ITEMS.length; i++) {
+      var it = ITEMS[i], n = countOf(it.id);
+      if (!n) continue;
+      html += '<span class="nr-react-sum-chip" data-chip="' + it.id + '">' +
+        '<span class="nr-react-sum-ico" aria-hidden="true">' + MINI[it.id] + '</span>' +
+        '<span class="nr-react-sum-num">' + n + '</span></span>';
+    }
+    sumBtn.innerHTML = html;
+    sumBtn.hidden = !html;
+    if (html) sumBtn.setAttribute('aria-label', '이 글 반응 요약 — ' + summaryNames() + '. 누르면 반응 버튼으로 이동');
+    if (bumpId && html) {
+      var chip = sumBtn.querySelector('[data-chip="' + bumpId + '"]');
+      if (chip) {
+        chip.classList.add('is-bump');
+        clearTimeout(sumTimer);
+        sumTimer = setTimeout(function () { chip.classList.remove('is-bump'); }, 380);
+      }
+    }
+  }
+
+  /* 배지를 탭하면 하단 반응 버튼 영역으로 부드럽게 이동 */
+  function jumpToBlock(art) {
+    var host = art.querySelector('.nr-react');
+    if (!host) return;
+    var sc = document.getElementById('readerScroll');
+    if (sc && sc.contains(host)) {
+      var top = host.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 16;
+      sc.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+      return;
+    }
+    try { host.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); }
+    catch (e) { host.scrollIntoView(); }
+  }
+
+  function makeSummary(art) {
+    var row = art.querySelector('.walk-head .walk-share-row--top') || art.querySelector('.walk-share-row--top');
+    if (!row || row.querySelector('.nr-react-summary')) return;
+    row.classList.add('nr-react-sum-row');
+    sumBtn = document.createElement('button');
+    sumBtn.type = 'button';
+    sumBtn.className = 'nr-react-summary';
+    sumBtn.hidden = true;
+    row.appendChild(sumBtn);
+    sumBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      jumpToBlock(art);
+    });
+    renderSummary();
+  }
+
   function insert(art) {
     if (!art || art.querySelector('.nr-react')) return;
     var host = document.createElement('section');
@@ -300,6 +417,8 @@
     var anchor = art.querySelector('.walk-share-row--bottom');
     if (anchor && anchor.parentNode === art) art.insertBefore(host, anchor);
     else art.appendChild(host);
+
+    makeSummary(art);
 
     host.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('.nr-react-btn') : null;
@@ -322,6 +441,8 @@
         num.textContent = String(n);
         num.classList.toggle('is-zero', !n);
       }
+      /* 상단 요약 배지를 새로고침 없이 즉시 맞춘다 */
+      renderSummary(id);
       /* 안 눌렀을 때만 짧은 진동(지원 기기) */
       if (on && !wasOn && navigator.vibrate) { try { navigator.vibrate(12); } catch (err) {} }
     });

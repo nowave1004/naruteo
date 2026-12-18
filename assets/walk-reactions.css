@@ -1,7 +1,45 @@
 /* ===== 나·루터 독자 반응 버튼 (테스트 버전 · 5호 글 전용) =====
    2026-12-18 · 커스텀 입체 SVG 4종 + 누르면 화면 앞으로 쑤욱 튀어나오는 3D 팝업
-   - 이 파일의 모든 규칙은 `.nr-react-*` / `.nr-pop-*` 이름으로만 한정한다.
+   2026-12-18-2 · 본문 위 공유 버튼 옆 실시간 반응 요약 배지
+   - 이 파일의 모든 규칙은 `.nr-react-*` / `.nr-pop-*` 이름으로만 한정한다
+     (공유 줄에 붙는 `.nr-react-sum-row` 는 이 파일이 JS로 직접 붙이는 클래스다).
    - 1~4호·대문 등 다른 화면에는 이 클래스가 없으므로 어떤 영향도 주지 않는다. */
+
+/* ---------- 상단 요약 배지 ---------- */
+/* 공유 버튼과 같은 줄 — 폭이 모자라면 줄을 바꿔 감싼다(360px 이하 대비) */
+.walk-share-row.nr-react-sum-row{flex-wrap:wrap;row-gap:7px}
+.nr-react-summary{
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;
+  flex:0 1 auto;min-width:0;margin:0;padding:0;
+  border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  animation:nr-sum-in .26s cubic-bezier(.22,1,.36,1) both;
+}
+.nr-react-summary[hidden]{display:none}
+.nr-react-summary:focus-visible{outline:2px solid var(--coral,#D94E41);outline-offset:3px;border-radius:999px}
+.nr-react-sum-chip{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 7px 2px 4px;border-radius:999px;
+  background:var(--coral-soft,#FCF1EE);
+  border:1px solid rgba(217,78,65,.26);
+  box-shadow:0 1px 0 #fff inset;
+}
+.nr-react-sum-chip.is-bump{animation:nr-sum-bump .34s cubic-bezier(.34,1.42,.64,1)}
+.nr-react-sum-ico{display:block;width:15px;height:15px;line-height:0}
+.nr-react-sum-ico .nr-msvg{display:block;width:100%;height:100%;overflow:visible}
+.nr-react-sum-num{
+  font-size:10.5px;font-weight:800;line-height:1.5;letter-spacing:-.2px;
+  color:var(--coral,#D94E41);font-variant-numeric:tabular-nums;
+}
+@keyframes nr-sum-in{
+  0%{opacity:0;transform:translateY(-3px) scale(.94)}
+  100%{opacity:1;transform:none}
+}
+@keyframes nr-sum-bump{
+  0%{transform:scale(.84)}
+  55%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
 
 /* ---------- 반응 블록 ---------- */
 .nr-react{
@@ -158,6 +196,9 @@
   .nr-react-row{gap:5px}
   .nr-react-ico{width:30px;height:30px}
   .nr-react-label{font-size:10px}
+  .nr-react-summary{gap:4px}
+  .nr-react-sum-chip{padding:2px 6px 2px 3px}
+  .nr-react-sum-ico{width:14px;height:14px}
 }
 @media (min-width:600px){
   .nr-react{padding:18px 18px 15px}
@@ -168,5 +209,6 @@
 /* ---------- 움직임 줄이기 선호 ---------- */
 @media (prefers-reduced-motion:reduce){
   .nr-react-btn,.nr-react-btn.is-land .nr-react-ico{animation:none !important;transition:none}
+  .nr-react-summary,.nr-react-sum-chip.is-bump{animation:none !important}
   .nr-pop,.nr-pop-ring,.nr-spark{animation-duration:.12s !important}
 }
