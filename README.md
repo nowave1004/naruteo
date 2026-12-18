@@ -93,12 +93,14 @@ tools/preview-local*.py  로컬 file:// 미리보기(390/768/1280) · 헤더 아
 
 ## 독자 반응 버튼 (2026-12-18 테스트 버전 · 5호 글 전용)
 
-- 파일: `assets/walk-reactions.css` · `assets/walk-reactions.js` (index.html · walk/5/index.html 에서 `?v=20261218-1` 로 불러옴)
+- 파일: `assets/walk-reactions.css` · `assets/walk-reactions.js` (index.html · walk/5/index.html 에서 `?v=20261218-2` 로 불러옴)
 - **5호(`#walkArticle5`, `data-article="walk5"`) 안에서만** 만들어진다. 대문에서는 5호를 펼칠 때까지 DOM도 만들지 않고(MutationObserver), 1~4호에는 아예 붙지 않는다.
 - 버튼 4종: **따봉!(thumbs) · 빵 터졌어요(laugh) · 가볼래요(visit) · 다음 편 기대(next)** — OS 이모지가 아니라 직접 그린 입체 SVG.
+- **상단 요약 배지(`.nr-react-summary`)** — 본문 위 `🔗 이 글 공유하기` 바로 옆, 1개 이상 눌린 반응만 미니 SVG 아이콘 + 숫자 알약으로 나란히. 0개면 통째로 숨기고, 하단 버튼을 누르거나 취소하면 새로고침 없이 즉시 숫자가 바뀌며 그 칩이 살짝 튄다. 미니 아이콘은 15px에서 뭉개지지 않도록 그라데이션 없는 단색 실루엣으로 따로 그렸다(defs id 충돌 없음). 칩은 누를 수 없고 배지 전체가 하나의 버튼이며(탭하면 하단 반응 영역으로 부드럽게 이동, 공유 버튼 클릭과 겹치지 않게 stopPropagation), 스크린리더에는 "이 글 반응 요약 — 따봉! 1개, … 누르면 반응 버튼으로 이동" 으로 읽힌다.
 - 누르면 그 아이콘이 `perspective` + `translate3d`/`scale`/`rotate3d` 키프레임으로 화면 앞으로 튀어나왔다가(총 0.66초) 글로우 링·파티클과 함께 제자리에 착 안착한다. `prefers-reduced-motion` 이면 애니메이션 없이 상태만 바뀐다.
 - **집계 저장은 아직 기기 안(localStorage)뿐** — 서버 집계는 Supabase 테이블이 필요하다. 붙일 때는 `walk-reactions.js` 의 `BASE`(서버 집계값) · `readState/writeState` 만 바꾸면 화면 코드는 그대로 쓴다. 화면에도 "테스트 버전 · 지금은 이 기기에만 기록돼요"라고 적어 두었다.
 - 검증: `python3 tools/verify-react-walk5.py local` (또는 `live`) — 390px 모바일에서 버튼 4개·3D 팝업·카운트·토글·1~4호 미노출·#walk5 딥링크를 확인하고 `downloads/naruteo-react-*/` 에 스크린샷을 남긴다.
+- 상단 요약 배지 검증: `python3 tools/verify-summary-walk5.py local` (또는 `live`) — 390px·360px에서 0개 숨김 · 즉시 반영 · 새로고침 유지 · 배지 탭 이동 · 1~4호 미노출 · 가로 넘침 0 을 확인하고 `downloads/naruteo-summary-*/` 에 상단 스크린샷을 남긴다.
 
 ## 배포
 
