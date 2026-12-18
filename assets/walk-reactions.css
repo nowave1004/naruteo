@@ -1,0 +1,172 @@
+/* ===== 나·루터 독자 반응 버튼 (테스트 버전 · 5호 글 전용) =====
+   2026-12-18 · 커스텀 입체 SVG 4종 + 누르면 화면 앞으로 쑤욱 튀어나오는 3D 팝업
+   - 이 파일의 모든 규칙은 `.nr-react-*` / `.nr-pop-*` 이름으로만 한정한다.
+   - 1~4호·대문 등 다른 화면에는 이 클래스가 없으므로 어떤 영향도 주지 않는다. */
+
+/* ---------- 반응 블록 ---------- */
+.nr-react{
+  margin:26px 0 4px;padding:16px 13px 13px;
+  background:linear-gradient(180deg,#FFFDF8 0%,#FBF7F0 100%);
+  border:1px solid var(--line,#EAE7DD);border-radius:16px;
+  box-shadow:0 1px 0 #fff inset,0 6px 18px rgba(31,42,68,.05);
+  -webkit-tap-highlight-color:transparent;
+}
+/* .walk-article p 규칙(16px·1.2em)을 이기도록 p 를 포함해 지정한다 */
+.nr-react p.nr-react-title{
+  margin:0 0 11px !important;text-align:center;
+  font-size:12.5px !important;font-weight:800;letter-spacing:-.2px;line-height:1.4 !important;
+  color:var(--navy,#1F2A44) !important;
+}
+.nr-react p.nr-react-title .nr-react-title-sub{
+  display:block;margin-top:3px;
+  font-size:11px !important;font-weight:600;color:var(--ink-3,#8B93A3) !important;letter-spacing:0;
+}
+.nr-react-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+
+.nr-react-btn{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:9px 3px 8px;border:1px solid var(--line,#EAE7DD);border-radius:13px;
+  background:var(--white,#fff);
+  box-shadow:0 1px 0 #fff inset,0 4px 10px rgba(31,42,68,.06);
+  transition:transform .16s cubic-bezier(.22,1,.36,1),background .16s,border-color .16s,box-shadow .16s;
+  touch-action:manipulation;
+}
+.nr-react-btn:active{transform:translateY(1.5px) scale(.985);box-shadow:0 1px 3px rgba(31,42,68,.10)}
+.nr-react-btn:focus-visible{outline:2px solid var(--coral,#D94E41);outline-offset:2px}
+.nr-react-btn.is-on{
+  background:var(--coral-soft,#FCF1EE);
+  border-color:rgba(217,78,65,.55);
+  box-shadow:0 1px 0 #fff inset,0 5px 14px rgba(217,78,65,.16);
+}
+.nr-react-ico{display:block;width:34px;height:34px;line-height:0;will-change:transform}
+.nr-react-ico .nr-svg{display:block;width:100%;height:100%;overflow:visible}
+.nr-react-label{
+  font-size:10.5px;font-weight:700;letter-spacing:-.3px;line-height:1.15;
+  color:var(--ink-2,#5A6478);text-align:center;white-space:nowrap;
+}
+.nr-react-btn.is-on .nr-react-label{color:var(--coral,#D94E41)}
+.nr-react-count{
+  min-width:18px;padding:0 5px;border-radius:999px;
+  background:var(--stone,#F7F6F2);border:1px solid var(--line,#EAE7DD);
+  font-size:10px;font-weight:800;line-height:15px;color:var(--ink-3,#8B93A3);
+  text-align:center;transition:background .16s,color .16s,border-color .16s;
+}
+.nr-react-count.is-zero{visibility:hidden}
+.nr-react-btn.is-on .nr-react-count{
+  background:var(--coral,#D94E41);border-color:var(--coral,#D94E41);color:#fff;
+}
+.nr-react p.nr-react-note{
+  margin:11px 0 0 !important;text-align:center;
+  font-size:10px !important;line-height:1.5 !important;letter-spacing:-.1px;
+  color:var(--ink-3,#8B93A3) !important;
+}
+
+/* 착 안착 — 튀어나온 아이콘이 제자리에 닿을 때 버튼이 살짝 눌렸다 풀린다 */
+.nr-react-btn.is-land .nr-react-ico{animation:nr-react-land .44s cubic-bezier(.34,1.42,.64,1)}
+@keyframes nr-react-land{
+  0%{transform:scale(1.24)}
+  42%{transform:scale(.93)}
+  72%{transform:scale(1.04)}
+  100%{transform:scale(1)}
+}
+
+/* ---------- 3D 팝업 레이어 ---------- */
+.nr-pop-layer{
+  position:fixed;inset:0;z-index:90;pointer-events:none;
+  perspective:760px;perspective-origin:50% 45%;
+  contain:layout style;
+}
+.nr-pop{
+  position:absolute;width:var(--nr-size,54px);height:var(--nr-size,54px);
+  transform:translate(-50%,-50%);
+  transform-style:preserve-3d;will-change:transform,opacity;
+  animation:nr-pop-out .66s cubic-bezier(.2,.85,.25,1) both;
+}
+.nr-pop svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes nr-pop-out{
+  0%{
+    transform:translate(-50%,-50%) translate3d(0,0,-150px) scale(.22) rotate3d(1,.75,.15,-46deg);
+    opacity:0;
+  }
+  14%{
+    transform:translate(-50%,-50%) translate3d(0,-4px,70px) scale(1.42) rotate3d(.35,.25,0,-9deg);
+    opacity:1;
+  }
+  32%{
+    transform:translate(-50%,-50%) translate3d(0,-13px,190px) scale(2.18) rotate3d(0,0,0,0deg);
+    opacity:1;
+  }
+  50%{
+    transform:translate(-50%,-50%) translate3d(0,-11px,150px) scale(1.86) rotate3d(0,0,0,.5deg);
+    opacity:1;
+  }
+  76%{
+    transform:translate(-50%,-50%) translate3d(0,1px,14px) scale(1.04) rotate3d(0,0,0,0deg);
+    opacity:1;
+  }
+  88%{
+    transform:translate(-50%,-50%) translate3d(0,0,0) scale(1) rotate3d(0,0,0,0deg);
+    opacity:.92;
+  }
+  100%{
+    transform:translate(-50%,-50%) translate3d(0,0,0) scale(.88) rotate3d(0,0,0,0deg);
+    opacity:0;
+  }
+}
+.nr-pop--small{animation-duration:.42s}
+@keyframes nr-pop-in-small{
+  0%{transform:translate(-50%,-50%) scale(1.16);opacity:.9}
+  100%{transform:translate(-50%,-50%) scale(.72);opacity:0}
+}
+.nr-pop--small{animation-name:nr-pop-in-small;animation-timing-function:ease-out}
+
+/* 반짝이 글로우 링 */
+.nr-pop-ring{
+  position:absolute;width:var(--nr-ring,46px);height:var(--nr-ring,46px);border-radius:50%;
+  transform:translate(-50%,-50%);will-change:transform,opacity;
+  border:2px solid rgba(217,78,65,.55);
+  animation:nr-pop-ring .6s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes nr-pop-ring{
+  0%{transform:translate(-50%,-50%) scale(.2);opacity:0}
+  26%{opacity:.9}
+  100%{transform:translate(-50%,-50%) scale(2.15);opacity:0}
+}
+
+/* 반짝이 파티클 */
+.nr-spark{
+  position:absolute;width:1px;height:1px;top:0;left:0;
+  transform:translate(-50%,-50%);will-change:transform,opacity;
+  animation:nr-spark .62s ease-out both;
+}
+.nr-spark i{
+  display:block;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;
+  background:var(--coral,#D94E41);
+  box-shadow:0 0 6px rgba(217,78,65,.55);
+}
+.nr-spark:nth-child(3n) i{background:#E8B04B;box-shadow:0 0 6px rgba(232,176,75,.6)}
+.nr-spark:nth-child(3n+2) i{background:var(--navy,#1F2A44);box-shadow:0 0 5px rgba(31,42,68,.35);width:4px;height:4px;margin:-2px 0 0 -2px}
+@keyframes nr-spark{
+  0%{transform:translate(-50%,-50%) rotate(var(--nr-a,0deg)) translateY(-10px) scale(.35);opacity:0}
+  28%{opacity:1}
+  100%{transform:translate(-50%,-50%) rotate(var(--nr-a,0deg)) translateY(calc(-1 * var(--nr-d,42px))) scale(.12);opacity:0}
+}
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width:359px){
+  .nr-react{padding:14px 10px 12px}
+  .nr-react-row{gap:5px}
+  .nr-react-ico{width:30px;height:30px}
+  .nr-react-label{font-size:10px}
+}
+@media (min-width:600px){
+  .nr-react{padding:18px 18px 15px}
+  .nr-react-ico{width:38px;height:38px}
+  .nr-react-label{font-size:11.5px}
+}
+
+/* ---------- 움직임 줄이기 선호 ---------- */
+@media (prefers-reduced-motion:reduce){
+  .nr-react-btn,.nr-react-btn.is-land .nr-react-ico{animation:none !important;transition:none}
+  .nr-pop,.nr-pop-ring,.nr-spark{animation-duration:.12s !important}
+}

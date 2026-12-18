@@ -87,8 +87,18 @@ tools/preview-local*.py  로컬 file:// 미리보기(390/768/1280) · 헤더 아
 | `naruteo.comments.v1` | `{ postId: [{author, text, time}] }` |
 | `naruteo.likes.v1` | `{ postId: true }` |
 | `naruteo.nick.v1` | 마지막에 쓴 닉네임 |
+| `naruteo.react.v1` | 5호 글 반응 버튼 선택값 `{ v:1, mine:{ 'walk5:thumbs':1, … } }` (테스트 · 기기 안에만 저장) |
 
 `app.js` 의 `store` 객체와 `allPosts() / commentsOf() / likeCount()` 만 바꾸면 화면 코드는 그대로 서버 게시판으로 옮길 수 있습니다.
+
+## 독자 반응 버튼 (2026-12-18 테스트 버전 · 5호 글 전용)
+
+- 파일: `assets/walk-reactions.css` · `assets/walk-reactions.js` (index.html · walk/5/index.html 에서 `?v=20261218-1` 로 불러옴)
+- **5호(`#walkArticle5`, `data-article="walk5"`) 안에서만** 만들어진다. 대문에서는 5호를 펼칠 때까지 DOM도 만들지 않고(MutationObserver), 1~4호에는 아예 붙지 않는다.
+- 버튼 4종: **따봉!(thumbs) · 빵 터졌어요(laugh) · 가볼래요(visit) · 다음 편 기대(next)** — OS 이모지가 아니라 직접 그린 입체 SVG.
+- 누르면 그 아이콘이 `perspective` + `translate3d`/`scale`/`rotate3d` 키프레임으로 화면 앞으로 튀어나왔다가(총 0.66초) 글로우 링·파티클과 함께 제자리에 착 안착한다. `prefers-reduced-motion` 이면 애니메이션 없이 상태만 바뀐다.
+- **집계 저장은 아직 기기 안(localStorage)뿐** — 서버 집계는 Supabase 테이블이 필요하다. 붙일 때는 `walk-reactions.js` 의 `BASE`(서버 집계값) · `readState/writeState` 만 바꾸면 화면 코드는 그대로 쓴다. 화면에도 "테스트 버전 · 지금은 이 기기에만 기록돼요"라고 적어 두었다.
+- 검증: `python3 tools/verify-react-walk5.py local` (또는 `live`) — 390px 모바일에서 버튼 4개·3D 팝업·카운트·토글·1~4호 미노출·#walk5 딥링크를 확인하고 `downloads/naruteo-react-*/` 에 스크린샷을 남긴다.
 
 ## 배포
 
