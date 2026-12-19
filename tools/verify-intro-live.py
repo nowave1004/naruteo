@@ -105,10 +105,11 @@ LEAVING_JS = """() => {
   }
   const r = ov.getBoundingClientRect();
   const org = cs.transformOrigin.split(' ').map(parseFloat);
+  const ent = performance.getEntriesByType('resource').find(e => e.name.indexOf('intro.js') > -1);
   return {cls: ov.className, transform: m, scale, opacity: parseFloat(cs.opacity),
           originX: org[0], originY: org[1], vw: window.innerWidth, vh: window.innerHeight,
           w: Math.round(r.width), h: Math.round(r.height), leavingAt: window.__leavingAt,
-          doneAt: window.__doneAt};
+          doneAt: window.__doneAt, jsEnd: ent ? ent.responseEnd : null};
 }"""
 
 AFTER_JS = """() => {
@@ -154,9 +155,11 @@ def wait_exit(page, label):
     page.wait_for_function("() => document.getElementById('introOverlay').classList.contains('is-leaving')",
                            timeout=4000)
     lv = page.evaluate(LEAVING_JS)
-    check(f'{label} {DURATION}ms 즈음 퇴장(쑤욱 열림) 시작',
-          lv.get('leavingAt') is not None and DURATION - 150 <= lv['leavingAt'] <= DURATION + 600,
-          {'leavingAt': lv.get('leavingAt')})
+    # intro.js 실행 완료 시각(performance resource responseEnd)부터 is-leaving까지가 실제 재생 시간
+    play_ms = (lv['leavingAt'] - lv['jsEnd']) if (lv.get('leavingAt') is not None and lv.get('jsEnd') is not None) else None
+    check(f'{label} 재생 {DURATION}ms 뒤 퇴장(쑤욱 열림) 시작',
+          play_ms is not None and DURATION - 80 <= play_ms <= DURATION + 300,
+          {'play_ms': play_ms, 'leavingAt': lv.get('leavingAt'), 'jsEnd': lv.get('jsEnd')})
     page.wait_for_timeout(260)
     mid = page.evaluate(LEAVING_JS)
     sc = mid.get('scale')
