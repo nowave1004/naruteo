@@ -102,6 +102,16 @@ tools/preview-local*.py  로컬 file:// 미리보기(390/768/1280) · 헤더 아
 - 검증: `python3 tools/verify-react-walk5.py local` (또는 `live`) — 390px 모바일에서 버튼 4개·3D 팝업·카운트·토글·1~4호 미노출·#walk5 딥링크를 확인하고 `downloads/naruteo-react-*/` 에 스크린샷을 남긴다.
 - 상단 요약 배지 검증: `python3 tools/verify-summary-walk5.py local` (또는 `live`) — 390px·360px에서 0개 숨김 · 즉시 반영 · 새로고침 유지 · 배지 탭 이동 · 1~4호 미노출 · 가로 넘침 0 을 확인하고 `downloads/naruteo-summary-*/` 에 상단 스크린샷을 남긴다.
 
+## 홈 첫 방문 배사공 해돋이 인트로 (2026-12-19 추가)
+
+- **홈(`/`) 첫 방문 1회만** 2.8초 재생되는 초경량 SVG 인트로 — 영상 파일 없이 대문(`hero.svg`)의 하늘·산 3겹·강·부두·배사공을 코드로 움직이고 `나루TR` 로고(`assets/narutr-watermark-navy.png`)가 산 능선 뒤에서 해처럼 솟아오른다. 완료 시 `0.45s` 페이드아웃, 서사 문구는 없다(추후 논의).
+- 파일: `assets/intro.css` · `assets/intro.js` (`?v=20261219-1`) — `index.html`(홈)에만 있고 `/walk/1~5/` 정적 페이지에는 없다. 오버레이 마크업은 `tools/build-intro.py`가 `index.html`의 `INTRO:HEAD`·`INTRO:OVERLAY` 표식 사이에 멱등하게 주입한다.
+- **첫 방문 1회**: `localStorage` 키 `narouter_intro_seen_v1 = '1'` (저장 불가 환경은 `try/catch`로 조용히 통과). URL에 `?intro=1`이 있으면 저장값과 무관하게 강제 재생.
+- **재방문 깜빡임 0ms**: `<head>`의 초소형 인라인 스크립트가 `?intro=1`이 아니고 이미 본 적이 있거나 `prefers-reduced-motion: reduce`이면 첫 페인트 전에 `html.skip-intro`를 붙여 오버레이를 `display:none`으로 유지한다.
+- **반응형 잘림 0%**: 세로는 `600×1000` 구도, 가로(aspect ≥ 1)는 `hero.svg` 원본 `1200×430` 구도로 전환하고 `intro.js`가 화면 비율에 맞춰 `viewBox`를 늘린다(390×844 · 360×640 · 768×1024 세로 / 1440×900 · 844×390 · 1920×1080 가로 검증).
+- **종료**: `건너뛰기` 버튼(44px+ · 우측 하단 safe-area 안쪽) · `ESC` · 오버레이 클릭 시 즉시 종료. 재생 중 `html.intro-lock`으로 스크롤을 잠그고 종료 시 해제.
+- 검증: `python3 tools/verify-intro-local.py`(로컬 8899 서버) · `python3 tools/verify-intro-live.py`(라이브, `downloads/narouter-intro-live-2026-12-19.png` 저장)
+
 ## 배포
 
 - 주소: https://narouter.kr/ (GitHub Pages · `CNAME` 파일 `narouter.kr` — 배포 시 `CNAME`을 절대 지우지 않습니다)

@@ -1,0 +1,70 @@
+/* ===== 나·루터 홈 첫 방문 배사공 해돋이 인트로 (2.8초) — 2026-12-19 =====
+   · 홈(index.html) 전용. /walk/1~5/ 정적 페이지에는 로드하지 않는다.
+   · 재방문·모션 줄이기(prefers-reduced-motion)는 <head> 인라인 스크립트가
+     첫 페인트 전에 html.skip-intro를 붙여 오버레이 자체를 display:none으로 유지(FOUC 0).
+   · 재생 중에는 html.intro-lock으로 스크롤을 잠그고, 종료·건너뛰기 때 해제한다. */
+
+html.skip-intro .intro-overlay{display:none !important}
+html.intro-lock,html.intro-lock body{overflow:hidden}
+
+.intro-overlay{
+  position:fixed;inset:0;z-index:200;
+  width:100%;height:100vh;height:100dvh;
+  background:#FDFAF2;
+  overflow:hidden;
+  opacity:1;
+  transition:opacity .45s ease;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:none;
+  user-select:none;-webkit-user-select:none;
+}
+.intro-overlay.is-leaving{opacity:0;pointer-events:none}
+.intro-overlay.is-done{display:none !important}
+
+.intro-scene{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  display:block;
+}
+.intro-scene svg{width:100%;height:100%;display:block}
+
+.intro-skip{
+  position:absolute;
+  right:calc(16px + env(safe-area-inset-right));
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  z-index:2;
+  min-width:44px;min-height:44px;padding:0 18px;
+  border-radius:999px;
+  border:1px solid rgba(31,42,68,.18);
+  background:rgba(255,255,255,.78);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#1F2A44;
+  font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:opacity .3s ease;
+  cursor:pointer;
+}
+.intro-skip:focus-visible{outline:2px solid #D94E41;outline-offset:2px}
+.intro-overlay.is-leaving .intro-skip{opacity:0;pointer-events:none}
+
+/* 잔잔한 물결·노젓기 — 대문(hero.svg)의 움직임을 가볍게 옮김 */
+@keyframes introRippleDrift{
+  0%{transform:translateX(0px);opacity:.16}
+  50%{transform:translateX(-18px);opacity:.30}
+  100%{transform:translateX(0px);opacity:.16}
+}
+.intro-rip1{animation:introRippleDrift 4.6s ease-in-out infinite}
+.intro-rip2{animation:introRippleDrift 5.8s ease-in-out infinite reverse}
+.intro-rip3{animation:introRippleDrift 3.9s ease-in-out infinite}
+
+@keyframes introOarRow{
+  0%,100%{transform:rotate(0deg)}
+  50%{transform:rotate(10deg)}
+}
+.intro-oar{transform-origin:638px 332px;animation:introOarRow 1.7s ease-in-out infinite}
+
+@media (prefers-reduced-motion: reduce){
+  .intro-rip1,.intro-rip2,.intro-rip3,.intro-oar{animation:none}
+  .intro-overlay{transition:none}
+}
