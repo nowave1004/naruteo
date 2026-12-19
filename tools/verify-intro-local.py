@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""나·루터 홈 첫 방문 배사공 해돋이 인트로(2.8초) 로컬 검증 — 2026-12-19
+"""나·루터 홈 첫 방문 배사공 해돋이 인트로(2.3초 · 쑤욱 열림 줌아웃 퇴장 · 스킵) 로컬 검증 — 2026-12-19
 로컬 정적 서버(http://127.0.0.1:8899) 대상으로 4개 해상도·재방문·스킵·/walk/1/을 확인한다.
 """
 import os
@@ -58,8 +58,8 @@ with sync_playwright() as p:
     }""")
     print('  mid state:', mid)
     check('390×844 중간 해돋이 로고 표시 중', float(mid['logoOpacity'] or 0) > 0, mid)
-    page.wait_for_timeout(1750)  # 2.8s + 페이드 0.45s 지난 뒤
-    page.wait_for_timeout(400)
+    page.wait_for_timeout(1000)  # 2.3s + 줌아웃 0.38s 지난 뒤
+    page.wait_for_timeout(500)
     after = page.evaluate("""() => {
         const ov = document.getElementById('introOverlay');
         return {display: getComputedStyle(ov).display, lock: document.documentElement.classList.contains('intro-lock'),
@@ -135,7 +135,9 @@ with sync_playwright() as p:
         if mode == 'skip':
             btn = page.query_selector('#introSkip')
             box = btn.bounding_box()
-            check('건너뛰기 버튼 44px 이상', box['width'] >= 44 and box['height'] >= 44, box)
+            label = btn.inner_text().strip()
+            check('스킵 버튼 문구 = 스킵', label == '스킵', label)
+            check('스킵 버튼 44px 이상', box['width'] >= 44 and box['height'] >= 44, box)
             page.click('#introSkip')
         elif mode == 'esc':
             page.keyboard.press('Escape')

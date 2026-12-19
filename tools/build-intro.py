@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""나·루터 홈 첫 방문 배사공 해돋이 인트로(2.8초) 마크업 주입 — 2026-12-19
+"""나·루터 홈 첫 방문 배사공 해돋이 인트로(2.3초 · 쑤욱 열림 줌아웃 퇴장) 마크업 주입 — 2026-12-19
 
 · apps/naruteo-intro-preview/index.html 의 세로(600×1000) 구도와
   assets/hero.svg 원본(1200×430)의 가로 구도를 합쳐 인라인 SVG 오버레이를 만든다.
@@ -19,7 +19,7 @@ PREVIEW = WS / 'apps' / 'naruteo-intro-preview' / 'index.html'
 HERO = ROOT / 'assets' / 'hero.svg'
 INDEX = ROOT / 'index.html'
 
-V = '20261219-1'
+V = '20261219-2'
 
 
 def extract_between(text, start_marker, end_marker, include_end=False):
@@ -84,7 +84,7 @@ def main():
     w_boat_inner = w_boat_inner.replace(oar_old, oar_new)
 
     # ── head 블록 ───────────────────────────────────────────
-    head_block = f'''<!-- INTRO:HEAD — 홈 첫 방문 배사공 해돋이 인트로(2.8초). 재방문·모션 줄이기 설정이면 첫 페인트 전에 건너뜀(FOUC 0) -->
+    head_block = f'''<!-- INTRO:HEAD — 홈 첫 방문 배사공 해돋이 인트로(2.3초 · 쑤욱 열림 줌아웃 퇴장). 재방문·모션 줄이기 설정이면 첫 페인트 전에 건너뜀(FOUC 0) -->
 <script>
 (function(){{try{{var d=document.documentElement,f=location.search.indexOf('intro=1')>-1,s=false;try{{s=localStorage.getItem('narouter_intro_seen_v1')==='1'}}catch(e){{}}var r=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);if(!f&&(s||r)){{d.classList.add('skip-intro')}}else{{d.classList.add('intro-lock')}}}}catch(e){{document.documentElement.classList.add('skip-intro')}}}})();
 </script>
@@ -93,7 +93,7 @@ def main():
 '''
 
     # ── 오버레이 블록 ───────────────────────────────────────
-    overlay = f'''<!-- INTRO:OVERLAY:START — 홈(/) 첫 방문 전용 배사공 해돋이 인트로 (2.8초) · 2026-12-19 · /walk/1~5/에는 없음 -->
+    overlay = f'''<!-- INTRO:OVERLAY:START — 홈(/) 첫 방문 전용 배사공 해돋이 인트로 (2.3초 · 쑤욱 열림 줌아웃 퇴장) · 2026-12-19 · /walk/1~5/에는 없음 -->
 <div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-label="나·루터 해돋이 인트로">
   <svg class="intro-scene" id="introScene" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <defs>
@@ -153,7 +153,7 @@ def main():
       </g>
     </g>
   </svg>
-  <button class="intro-skip" id="introSkip" type="button" aria-label="인트로 건너뛰고 홈으로">건너뛰기</button>
+  <button class="intro-skip" id="introSkip" type="button" aria-label="인트로 스킵하고 홈으로">스킵</button>
 </div>
 <script src="assets/intro.js?v={V}"></script>
 <!-- INTRO:OVERLAY:END -->

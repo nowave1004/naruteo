@@ -30,11 +30,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="styles.css?v=20261217-6">
 <link rel="stylesheet" href="assets/walk-reactions.css?v=20261218-2">
-<!-- INTRO:HEAD — 홈 첫 방문 배사공 해돋이 인트로(2.8초). 재방문·모션 줄이기 설정이면 첫 페인트 전에 건너뜀(FOUC 0) -->
+<!-- INTRO:HEAD — 홈 첫 방문 배사공 해돋이 인트로(2.3초 · 쑤욱 열림 줌아웃 퇴장). 재방문·모션 줄이기 설정이면 첫 페인트 전에 건너뜀(FOUC 0) -->
 <script>
 (function(){try{var d=document.documentElement,f=location.search.indexOf('intro=1')>-1,s=false;try{s=localStorage.getItem('narouter_intro_seen_v1')==='1'}catch(e){}var r=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);if(!f&&(s||r)){d.classList.add('skip-intro')}else{d.classList.add('intro-lock')}}catch(e){document.documentElement.classList.add('skip-intro')}})();
 </script>
-<link rel="stylesheet" href="assets/intro.css?v=20261219-1">
+<link rel="stylesheet" href="assets/intro.css?v=20261219-2">
 
 <script type="application/ld+json">
 {
@@ -55,7 +55,7 @@
 </head>
 <body>
 
-<!-- INTRO:OVERLAY:START — 홈(/) 첫 방문 전용 배사공 해돋이 인트로 (2.8초) · 2026-12-19 · /walk/1~5/에는 없음 -->
+<!-- INTRO:OVERLAY:START — 홈(/) 첫 방문 전용 배사공 해돋이 인트로 (2.3초 · 쑤욱 열림 줌아웃 퇴장) · 2026-12-19 · /walk/1~5/에는 없음 -->
 <div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-label="나·루터 해돋이 인트로">
   <svg class="intro-scene" id="introScene" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <defs>
@@ -169,9 +169,9 @@
       </g>
     </g>
   </svg>
-  <button class="intro-skip" id="introSkip" type="button" aria-label="인트로 건너뛰고 홈으로">건너뛰기</button>
+  <button class="intro-skip" id="introSkip" type="button" aria-label="인트로 스킵하고 홈으로">스킵</button>
 </div>
-<script src="assets/intro.js?v=20261219-1"></script>
+<script src="assets/intro.js?v=20261219-2"></script>
 <!-- INTRO:OVERLAY:END -->
 
 <header class="site-header">

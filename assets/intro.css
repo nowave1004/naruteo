@@ -1,8 +1,11 @@
-/* ===== 나·루터 홈 첫 방문 배사공 해돋이 인트로 (2.8초) — 2026-12-19 =====
+/* ===== 나·루터 홈 첫 방문 배사공 해돋이 인트로 (2.3초 · 쑤욱 열림 줌아웃 퇴장) — 2026-12-19 =====
    · 홈(index.html) 전용. /walk/1~5/ 정적 페이지에는 로드하지 않는다.
    · 재방문·모션 줄이기(prefers-reduced-motion)는 <head> 인라인 스크립트가
      첫 페인트 전에 html.skip-intro를 붙여 오버레이 자체를 display:none으로 유지(FOUC 0).
-   · 재생 중에는 html.intro-lock으로 스크롤을 잠그고, 종료·건너뛰기 때 해제한다. */
+   · 재생 중에는 html.intro-lock으로 스크롤을 잠그고, 종료·스킵 때 해제한다.
+   · 2.3초 재생이 끝나면 오버레이가 scale(1) → scale(.84)로 쑤욱 줄어들며(줌아웃)
+     opacity 0으로 사라져 뒤의 홈이 열린다. transform은 오버레이에만 적용하고
+     종료(is-done) 시 transform:none으로 깔끔히 지워 홈의 sticky 헤더·fixed 하단 탭바에 남지 않는다. */
 
 html.skip-intro .intro-overlay{display:none !important}
 html.intro-lock,html.intro-lock body{overflow:hidden}
@@ -13,14 +16,19 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
   background:#FDFAF2;
   overflow:hidden;
   opacity:1;
-  transition:opacity .45s ease;
+  transform:scale(1);
+  transform-origin:center 52%;
+  transition:opacity .34s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.55,.055,.675,.19);
+  will-change:opacity,transform;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
   touch-action:none;
   user-select:none;-webkit-user-select:none;
 }
-.intro-overlay.is-leaving{opacity:0;pointer-events:none}
-.intro-overlay.is-done{display:none !important}
+/* 쑤욱 열림(줌아웃): 오버레이가 가운데(52%)로 쑤욱 줄어들며 사라짐 */
+.intro-overlay.is-leaving{opacity:0;transform:scale(.84);pointer-events:none}
+/* 종료 후: display:none + transform/opacity 완전 제거(잔여 transform 0) */
+.intro-overlay.is-done{display:none !important;transform:none !important;opacity:0;transition:none !important;will-change:auto}
 
 .intro-scene{
   position:absolute;inset:0;

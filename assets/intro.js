@@ -1,10 +1,13 @@
-/* ===== 나·루터 홈 첫 방문 배사공 해돋이 인트로 (2.8초) — 2026-12-19 =====
+/* ===== 나·루터 홈 첫 방문 배사공 해돋이 인트로 (2.3초 · 쑤욱 열림 줌아웃 퇴장) — 2026-12-19 =====
    · 홈(index.html)에서만 로드. /walk/1~5/ 정적 페이지에는 들어가지 않는다.
    · 첫 방문 1회만 재생(localStorage 키 narouter_intro_seen_v1 = '1').
    · URL에 ?intro=1이 있으면 저장값과 무관하게 강제 재생.
    · 재방문·모션 줄이기 설정은 <head> 인라인 스크립트가 html.skip-intro를 먼저 붙여
      오버레이가 한 프레임도 보이지 않는다(FOUC 0).
-   · 2800ms 재생 → 완료 시 0.45s 페이드아웃. 건너뛰기 버튼·ESC·오버레이 클릭은 즉시 종료.
+   · 2300ms 재생 → 완료 시 오버레이가 scale(1)→scale(.84)로 쑤욱 줄어들며(줌아웃)
+     opacity 0(0.34s)·transform(0.38s)으로 사라진다. 스킵 버튼·ESC·오버레이 클릭은 즉시 종료.
+   · 종료 후 오버레이는 display:none(is-done)과 함께 transform/opacity를 완전히 지워
+     홈의 sticky 헤더·fixed 하단 탭바에 잔여 transform이 남지 않는다.
    · 세로(600×1000 기준) / 가로(hero.svg 1200×430 기준) 구도를 화면 비율에 맞춰
      viewBox를 늘려 잘림 0%로 그린다. */
 (function () {
@@ -22,11 +25,11 @@
   if (!svg || !portrait || !wide) return;
 
   var KEY = 'narouter_intro_seen_v1';
-  var DURATION = 2800;
-  var FADE_MS = 450;
-  var BOAT_END = 0.62;
-  var LOGO_START = 0.22;
-  var LOGO_END = 0.72;
+  var DURATION = 2300;
+  var EXIT_MS = 380;       /* transform 0.38s(가장 긴 퇴장 전환) 뒤 display:none */
+  var BOAT_END = 0.72;
+  var LOGO_START = 0.16;
+  var LOGO_END = 0.80;
 
   var finished = false;
   var rafId = 0;
@@ -103,7 +106,7 @@
         var lp = Math.min(1, (p - LOGO_START) / (LOGO_END - LOGO_START));
         var le = easeOutCubic(lp);
         var ly = c.logoFrom + (c.logoTo - c.logoFrom) * le;
-        c.logo.setAttribute('opacity', Math.min(1, lp * 1.45).toFixed(3));
+        c.logo.setAttribute('opacity', Math.min(1, lp * 1.6).toFixed(3));
         c.logo.setAttribute('transform', 'translate(' + c.logoX + ', ' + ly.toFixed(2) + ')');
       }
     }
@@ -120,11 +123,15 @@
   }
 
   function hideOverlay() {
+    /* 잔여 transform·opacity를 완전히 제거해 홈의 sticky 헤더·fixed 탭바에 영향이 남지 않게 한다 */
+    overlay.classList.remove('is-leaving');
     overlay.classList.add('is-done');
+    overlay.style.removeProperty('transform');
+    overlay.style.removeProperty('opacity');
     docEl.classList.remove('intro-lock');
   }
 
-  /* 건너뛰기 · ESC · 오버레이 클릭: 즉시 종료 */
+  /* 스킵 버튼 · ESC · 오버레이 클릭: 즉시 종료 */
   function skipNow() {
     if (finished) return;
     finished = true;
@@ -134,7 +141,7 @@
     hideOverlay();
   }
 
-  /* 2.8초 재생 완료: 0.45초 부드러운 페이드아웃 뒤 숨김 */
+  /* 2.3초 재생 완료: 쑤욱 열림(줌아웃) — scale 1→.84 · opacity 1→0 뒤 숨김 */
   function complete() {
     if (finished) return;
     finished = true;
@@ -142,7 +149,7 @@
     saveSeen();
     cleanup();
     overlay.classList.add('is-leaving');
-    setTimeout(hideOverlay, FADE_MS + 10);
+    setTimeout(hideOverlay, EXIT_MS + 20);
   }
 
   function onKey(e) {
