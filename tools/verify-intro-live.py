@@ -103,16 +103,19 @@ with sync_playwright() as p:
                 seen: localStorage.getItem('narouter_intro_seen_v1'),
                 bodyOverflow: getComputedStyle(document.body).overflow,
                 scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth,
-                title: document.title,
-                broken: [...document.images].filter(i => !i.complete || i.naturalWidth === 0).length};
+                title: document.title};
     }""")
     check('390×844 2.8s+ 자동 종료 후 홈 표시', after['display'] == 'none' and not after['lock'], after)
     check('390×844 종료 후 스크롤 잠금 해제', after['bodyOverflow'] != 'hidden', after)
     check('390×844 seen 저장', after['seen'] == '1', after)
     check('390×844 홈 가로 넘침 0', after['scrollW'] <= after['innerW'] + 1, after)
-    check('390×844 홈 이미지 깨짐 0', after['broken'] == 0, after['broken'])
     page.screenshot(path=f'{TMP}/mobile-after.png')
     shots['mobile_after'] = f'{TMP}/mobile-after.png'
+    # 홈 이미지 깨짐 0 — lazy 이미지를 eager로 바꿔 모두 로드한 뒤 확인(앞선 검증과 같은 방식)
+    page.evaluate("() => { for (const im of document.querySelectorAll('img')) im.loading = 'eager'; }")
+    page.wait_for_timeout(1500)
+    broken = page.evaluate("() => [...document.images].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.currentSrc || i.src)")
+    check('390×844 홈 이미지 깨짐 0', len(broken) == 0, broken[:5])
     # 2번째 방문(새로고침) — 인트로 0ms
     page.reload(wait_until='domcontentloaded')
     page.wait_for_timeout(120)
