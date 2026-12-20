@@ -1,0 +1,141 @@
+/* ===== 나·루터 임시 오픈 준비 PIN 잠금 게이트 — 2026-12-20 =====
+   · index.html · walk/1~5/index.html <head>의 GATE:HEAD 블록에서만 로드한다.
+   · 오픈 베타 때 GATE:HEAD 블록 · 이 파일 · gate.js 를 지우면 한 번에 해제(복원점 safe-20261220-gate).
+   · 색: 미드나이트 네이비 #0E1525 · 아이보리 #F7F5F0 · Pickle Yellow #FFE042 포인트.
+   · 잠금 중에는 <head> 인라인 스타일이 html.gate-locked body{display:none}으로 본문을
+     첫 페인트 전에 숨기고(0ms FOUC), 게이트는 documentElement에 붙는다. */
+
+html.gate-locked{background:#0E1525 !important;overflow:hidden !important}
+html.gate-locked body{display:none !important}
+
+.nr-gate{
+  position:fixed;inset:0;z-index:2147483000;
+  width:100%;height:100vh;height:100dvh;
+  background:#0E1525;color:#F7F5F0;
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(28px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+  box-sizing:border-box;overflow:hidden;text-align:center;
+  opacity:1;transform:scale(1);transform-origin:center 52%;
+  transition:opacity .34s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.55,.055,.675,.19);
+  -webkit-tap-highlight-color:transparent;
+}
+.nr-gate *,.nr-gate *::before,.nr-gate *::after{box-sizing:border-box}
+.nr-gate.is-leaving{opacity:0;transform:scale(1.035);pointer-events:none}
+
+/* 배경: 위쪽 노란 해돋이 기운 + 아래쪽 잔잔한 물결 기운 */
+.nr-gate-bg{position:absolute;inset:0;pointer-events:none}
+.nr-gate-bg::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(120% 62% at 50% -12%,rgba(255,224,66,.16) 0%,rgba(255,224,66,.05) 36%,rgba(14,21,37,0) 66%),
+    radial-gradient(96% 48% at 50% 112%,rgba(247,245,240,.07) 0%,rgba(14,21,37,0) 64%);
+}
+.nr-gate-bg::after{
+  content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+  background:linear-gradient(90deg,transparent 0%,rgba(247,245,240,.10) 24%,rgba(255,224,66,.26) 50%,rgba(247,245,240,.10) 76%,transparent 100%);
+  opacity:.5;
+}
+
+.nr-gate-inner{
+  position:relative;z-index:1;
+  width:100%;max-width:352px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+
+/* 브랜드 락업 */
+.nr-gate-brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:30px}
+.nr-gate-mark{
+  width:38px;height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(247,245,240,.06);border:1px solid rgba(247,245,240,.14);
+  box-shadow:inset 0 1px 0 rgba(247,245,240,.08);
+}
+.nr-gate-mark svg{display:block;width:23px;height:23px}
+.nr-gate-brandtext{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#F7F5F0;line-height:1}
+.nr-gate-dot{color:#FFE042}
+
+/* 카드 */
+.nr-gate-card{
+  width:100%;display:flex;flex-direction:column;align-items:center;
+  animation:nrGateIn .5s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes nrGateIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.nr-gate-pill{
+  display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px;border-radius:999px;
+  background:rgba(255,224,66,.09);border:1px solid rgba(255,224,66,.26);
+  color:#FFE042;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+}
+.nr-gate-pill i{width:6px;height:6px;border-radius:50%;background:#FFE042;box-shadow:0 0 0 3px rgba(255,224,66,.18)}
+
+.nr-gate-title{
+  margin:18px 0 0;font-size:26px;line-height:1.32;font-weight:800;letter-spacing:-.035em;
+  color:#F7F5F0;word-break:keep-all;
+}
+.nr-gate-sub{
+  margin:10px 0 26px;font-size:14.5px;line-height:1.5;font-weight:500;letter-spacing:-.01em;
+  color:rgba(247,245,240,.62);
+}
+
+.nr-gate-form{width:100%;display:flex;flex-direction:column}
+.nr-gate-field{position:relative;width:100%}
+.nr-gate-input{
+  display:block;width:100%;height:58px;padding:0 66px;border-radius:16px;
+  border:1.5px solid rgba(247,245,240,.18);background:rgba(247,245,240,.055);
+  color:#F7F5F0;font:inherit;font-size:20px;font-weight:700;letter-spacing:.18em;text-align:center;
+  outline:none;caret-color:#FFE042;
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+  -webkit-appearance:none;appearance:none;
+}
+.nr-gate-input::placeholder{color:rgba(247,245,240,.32);font-size:14.5px;font-weight:500;letter-spacing:0}
+.nr-gate-input:focus{border-color:#FFE042;background:rgba(247,245,240,.075);box-shadow:0 0 0 4px rgba(255,224,66,.14)}
+
+.nr-gate-eye{
+  position:absolute;top:50%;right:7px;transform:translateY(-50%);
+  min-width:44px;height:44px;padding:0 11px;border:0;border-radius:11px;background:transparent;
+  color:rgba(247,245,240,.6);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:0;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.nr-gate-eye:focus-visible{outline:2px solid #FFE042;outline-offset:1px;color:#F7F5F0}
+
+.nr-gate-msg{
+  min-height:19px;margin:10px 2px 12px;font-size:13px;line-height:1.45;font-weight:600;
+  color:#FF9C8C;opacity:0;transition:opacity .18s ease;word-break:keep-all;
+}
+.nr-gate-msg.is-on{opacity:1}
+
+.nr-gate-btn{
+  display:flex;align-items:center;justify-content:center;width:100%;height:54px;
+  border:0;border-radius:16px;background:#FFE042;color:#0E1525;
+  font:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
+  box-shadow:0 10px 26px rgba(255,224,66,.16);
+  transition:transform .12s ease,filter .18s ease,opacity .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.nr-gate-btn:hover{filter:brightness(1.04)}
+.nr-gate-btn:active{transform:scale(.985)}
+.nr-gate-btn:focus-visible{outline:2px solid #F7F5F0;outline-offset:3px}
+.nr-gate-btn[disabled]{opacity:.6;cursor:default}
+
+.nr-gate-foot{margin:30px 0 0;font-size:11.5px;font-weight:600;letter-spacing:.14em;color:rgba(247,245,240,.3)}
+
+/* 틀린 입장 번호: 가볍게 흔들림 */
+.nr-gate-field.is-shake{animation:nrGateShake .42s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes nrGateShake{
+  10%,90%{transform:translateX(-2px)}
+  20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-7px)}
+  40%,60%{transform:translateX(7px)}
+}
+
+@media (max-width:359px){
+  .nr-gate-title{font-size:23px}
+  .nr-gate-inner{max-width:320px}
+}
+@media (prefers-reduced-motion:reduce){
+  .nr-gate{transition:none}
+  .nr-gate-card{animation:none}
+  .nr-gate-field.is-shake{animation:none}
+  .nr-gate.is-leaving{transform:none}
+}

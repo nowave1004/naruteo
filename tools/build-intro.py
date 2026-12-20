@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""나·루터 홈 첫 방문 배사공 해돋이 인트로(2.3초 · 쑤욱 열림 줌아웃 퇴장) 마크업 주입 — 2026-12-19
+"""나·루터 홈 배사공 해돋이 인트로(2.3초 · 쑤욱 열림 줌아웃 퇴장) 마크업 주입 — 2026-12-20
+
+· 홈은 매 방문 재생(2026-12-20 이정석 님 지시) — 재방문 건너뛰기(localStorage) 제거.
+· 잠금 중에는 page <head>의 GATE:HEAD(별도 블록, 이 스크립트가 건드리지 않음)가 skip-intro로 막는다.
 
 · apps/naruteo-intro-preview/index.html 의 세로(600×1000) 구도와
   assets/hero.svg 원본(1200×430)의 가로 구도를 합쳐 인라인 SVG 오버레이를 만든다.
@@ -19,7 +22,7 @@ PREVIEW = WS / 'apps' / 'naruteo-intro-preview' / 'index.html'
 HERO = ROOT / 'assets' / 'hero.svg'
 INDEX = ROOT / 'index.html'
 
-V = '20261219-2'
+V = '20261220-1'
 
 
 def extract_between(text, start_marker, end_marker, include_end=False):
@@ -84,9 +87,9 @@ def main():
     w_boat_inner = w_boat_inner.replace(oar_old, oar_new)
 
     # ── head 블록 ───────────────────────────────────────────
-    head_block = f'''<!-- INTRO:HEAD — 홈 첫 방문 배사공 해돋이 인트로(2.3초 · 쑤욱 열림 줌아웃 퇴장). 재방문·모션 줄이기 설정이면 첫 페인트 전에 건너뜀(FOUC 0) -->
+    head_block = f'''<!-- INTRO:HEAD — 홈 첫 방문 배사공 해돋이 인트로(2.3초 · 쑤욱 열림 줌아웃 퇴장). 2026-12-20부터 홈은 매 방문 재생 · 모션 줄이기 설정이면 첫 페인트 전에 건너뜀(FOUC 0) · 잠금 중에는 뒤의 GATE:HEAD가 skip-intro로 막는다 -->
 <script>
-(function(){{try{{var d=document.documentElement,f=location.search.indexOf('intro=1')>-1,s=false;try{{s=localStorage.getItem('narouter_intro_seen_v1')==='1'}}catch(e){{}}var r=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);if(!f&&(s||r)){{d.classList.add('skip-intro')}}else{{d.classList.add('intro-lock')}}}}catch(e){{document.documentElement.classList.add('skip-intro')}}}})();
+(function(){{try{{var d=document.documentElement,r=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);if(r){{d.classList.add('skip-intro')}}else{{d.classList.add('intro-lock')}}}}catch(e){{document.documentElement.classList.add('skip-intro')}}}})();
 </script>
 <link rel="stylesheet" href="assets/intro.css?v={V}">
 

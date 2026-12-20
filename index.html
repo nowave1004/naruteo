@@ -30,11 +30,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="styles.css?v=20261217-6">
 <link rel="stylesheet" href="assets/walk-reactions.css?v=20261218-2">
-<!-- INTRO:HEAD — 홈 첫 방문 배사공 해돋이 인트로(2.3초 · 쑤욱 열림 줌아웃 퇴장). 재방문·모션 줄이기 설정이면 첫 페인트 전에 건너뜀(FOUC 0) -->
+<!-- INTRO:HEAD — 홈 첫 방문 배사공 해돋이 인트로(2.3초 · 쑤욱 열림 줌아웃 퇴장). 2026-12-20부터 홈은 매 방문 재생 · 모션 줄이기 설정이면 첫 페인트 전에 건너뜀(FOUC 0) · 잠금 중에는 뒤의 GATE:HEAD가 skip-intro로 막는다 -->
 <script>
-(function(){try{var d=document.documentElement,f=location.search.indexOf('intro=1')>-1,s=false;try{s=localStorage.getItem('narouter_intro_seen_v1')==='1'}catch(e){}var r=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);if(!f&&(s||r)){d.classList.add('skip-intro')}else{d.classList.add('intro-lock')}}catch(e){document.documentElement.classList.add('skip-intro')}})();
+(function(){try{var d=document.documentElement,r=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);if(r){d.classList.add('skip-intro')}else{d.classList.add('intro-lock')}}catch(e){document.documentElement.classList.add('skip-intro')}})();
 </script>
-<link rel="stylesheet" href="assets/intro.css?v=20261219-2">
+<link rel="stylesheet" href="assets/intro.css?v=20261220-1">
 
 <script type="application/ld+json">
 {
@@ -52,6 +52,14 @@
   }
 }
 </script>
+<!-- GATE:HEAD — 2026-12-20 임시 오픈 준비 PIN 잠금 게이트. 오픈 베타 때 이 블록과 /assets/gate.css·/assets/gate.js 를 지우면 원상복귀(복원점 safe-20261220-gate) -->
+<style>html.gate-locked{overflow:hidden!important;background:#0E1525}html.gate-locked body{display:none!important}</style>
+<script>
+(function(){try{var d=document.documentElement,t=null;try{t=localStorage.getItem('narouter:gate')}catch(e){}if(t!=='ac4fea6e3a1dce99ffc9c2e091d5c27f72586770eea8efa8e37faca233039f3e'){d.classList.add('gate-locked');d.classList.add('skip-intro');d.classList.remove('intro-lock')}}catch(e){d.classList.add('gate-locked')}})();
+</script>
+<link rel="stylesheet" href="/assets/gate.css?v=20261220-1">
+<script src="/assets/gate.js?v=20261220-1"></script>
+<!-- /GATE:HEAD -->
 </head>
 <body>
 
@@ -171,7 +179,7 @@
   </svg>
   <button class="intro-skip" id="introSkip" type="button" aria-label="인트로 스킵하고 홈으로">스킵</button>
 </div>
-<script src="assets/intro.js?v=20261219-2"></script>
+<script src="assets/intro.js?v=20261220-1"></script>
 <!-- INTRO:OVERLAY:END -->
 
 <header class="site-header">

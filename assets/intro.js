@@ -1,9 +1,10 @@
-/* ===== 나·루터 홈 첫 방문 배사공 해돋이 인트로 (2.3초 · 쑤욱 열림 줌아웃 퇴장) — 2026-12-19 =====
+/* ===== 나·루터 홈 배사공 해돋이 인트로 (2.3초 · 쑤욱 열림 줌아웃 퇴장) — 2026-12-20 =====
    · 홈(index.html)에서만 로드. /walk/1~5/ 정적 페이지에는 들어가지 않는다.
-   · 첫 방문 1회만 재생(localStorage 키 narouter_intro_seen_v1 = '1').
-   · URL에 ?intro=1이 있으면 저장값과 무관하게 강제 재생.
-   · 재방문·모션 줄이기 설정은 <head> 인라인 스크립트가 html.skip-intro를 먼저 붙여
-     오버레이가 한 프레임도 보이지 않는다(FOUC 0).
+   · 2026-12-20 이정석 님 지시로 "홈은 매 방문 재생" — 한 번 본 기억(localStorage)으로
+     건너뛰지 않는다. 모션 줄이기(prefers-reduced-motion) 설정일 때만 건너뛴다.
+   · 잠금 게이트가 켜져 있는 동안에는 <head>의 GATE:HEAD가 html.skip-intro를 붙여
+     이 스크립트는 즉시 반환하고(게이트 뒤에서 낭비 재생 안 함), 게이트를 풀면
+     gate.js가 skip-intro를 떼고 이 파일을 다시 실행해 해돋이를 바로 보여 준다.
    · 2300ms 재생 → 완료 시 오버레이가 scale(1)→scale(.84)로 쑤욱 줄어들며(줌아웃)
      opacity 0(0.34s)·transform(0.38s)으로 사라진다. 스킵 버튼·ESC·오버레이 클릭은 즉시 종료.
    · 종료 후 오버레이는 display:none(is-done)과 함께 transform/opacity를 완전히 지워
@@ -24,7 +25,6 @@
   var skipBtn = document.getElementById('introSkip');
   if (!svg || !portrait || !wide) return;
 
-  var KEY = 'narouter_intro_seen_v1';
   var DURATION = 2300;
   var EXIT_MS = 380;       /* transform 0.38s(가장 긴 퇴장 전환) 뒤 display:none */
   var BOAT_END = 0.72;
@@ -112,10 +112,6 @@
     }
   }
 
-  function saveSeen() {
-    try { localStorage.setItem(KEY, '1'); } catch (e) { /* 시크릿창·차단 환경은 무시 */ }
-  }
-
   function cleanup() {
     document.removeEventListener('keydown', onKey);
     window.removeEventListener('resize', onResize);
@@ -136,7 +132,6 @@
     if (finished) return;
     finished = true;
     if (rafId) cancelAnimationFrame(rafId);
-    saveSeen();
     cleanup();
     hideOverlay();
   }
@@ -146,7 +141,6 @@
     if (finished) return;
     finished = true;
     if (rafId) cancelAnimationFrame(rafId);
-    saveSeen();
     cleanup();
     overlay.classList.add('is-leaving');
     setTimeout(hideOverlay, EXIT_MS + 20);

@@ -102,15 +102,26 @@ tools/preview-local*.py  로컬 file:// 미리보기(390/768/1280) · 헤더 아
 - 검증: `python3 tools/verify-react-walk5.py local` (또는 `live`) — 390px 모바일에서 버튼 4개·3D 팝업·카운트·토글·1~4호 미노출·#walk5 딥링크를 확인하고 `downloads/naruteo-react-*/` 에 스크린샷을 남긴다.
 - 상단 요약 배지 검증: `python3 tools/verify-summary-walk5.py local` (또는 `live`) — 390px·360px에서 0개 숨김 · 즉시 반영 · 새로고침 유지 · 배지 탭 이동 · 1~4호 미노출 · 가로 넘침 0 을 확인하고 `downloads/naruteo-summary-*/` 에 상단 스크린샷을 남긴다.
 
-## 홈 첫 방문 배사공 해돋이 인트로 (2026-12-19 추가)
+## 홈 배사공 해돋이 인트로 (2026-12-19 추가 · 2026-12-20 매 방문 재생)
 
-- **홈(`/`) 첫 방문 1회만** 2.3초 재생되는 초경량 SVG 인트로 — 영상 파일 없이 대문(`hero.svg`)의 하늘·산 3겹·강·부두·배사공을 코드로 움직이고 `나루TR` 로고(`assets/narutr-watermark-navy.png`)가 산 능선 뒤에서 해처럼 솟아오른다. 완료 시 오버레이가 `scale(1)`→`scale(0.84)`로 쑤욱 줄어드는 `쑤욱 열림(줌아웃)` 퇴장(`opacity` 0.34s · `transform` 0.38s, `transform-origin: center 52%`) 뒤 `display:none`으로 정리된다. transform은 오버레이에만 적용하고 종료 시 완전히 지워 sticky 헤더·fixed 하단 탭바에 남지 않는다. 서사 문구는 없다(추후 논의).
-- 파일: `assets/intro.css` · `assets/intro.js` (`?v=20261219-2`) — `index.html`(홈)에만 있고 `/walk/1~5/` 정적 페이지에는 없다. 오버레이 마크업은 `tools/build-intro.py`가 `index.html`의 `INTRO:HEAD`·`INTRO:OVERLAY` 표식 사이에 멱등하게 주입한다.
-- **첫 방문 1회**: `localStorage` 키 `narouter_intro_seen_v1 = '1'` (저장 불가 환경은 `try/catch`로 조용히 통과). URL에 `?intro=1`이 있으면 저장값과 무관하게 강제 재생.
-- **재방문 깜빡임 0ms**: `<head>`의 초소형 인라인 스크립트가 `?intro=1`이 아니고 이미 본 적이 있거나 `prefers-reduced-motion: reduce`이면 첫 페인트 전에 `html.skip-intro`를 붙여 오버레이를 `display:none`으로 유지한다.
+- **홈(`/`) 매 방문 재생** 2.3초 SVG 인트로(2026-12-20 이정석 님 지시 — 예전에는 첫 방문 1회만) — 영상 파일 없이 대문(`hero.svg`)의 하늘·산 3겹·강·부두·배사공을 코드로 움직이고 `나루TR` 로고(`assets/narutr-watermark-navy.png`)가 산 능선 뒤에서 해처럼 솟아오른다. 완료 시 오버레이가 `scale(1)`→`scale(0.84)`로 쑤욱 줄어드는 `쑤욱 열림(줌아웃)` 퇴장(`opacity` 0.34s · `transform` 0.38s, `transform-origin: center 52%`) 뒤 `display:none`으로 정리된다. transform은 오버레이에만 적용하고 종료 시 완전히 지워 sticky 헤더·fixed 하단 탭바에 남지 않는다. 서사 문구는 없다(추후 논의).
+- 파일: `assets/intro.css` · `assets/intro.js` (`?v=20261220-1`) — `index.html`(홈)에만 있고 `/walk/1~5/` 정적 페이지에는 없다. 오버레이 마크업은 `tools/build-intro.py`가 `index.html`의 `INTRO:HEAD`·`INTRO:OVERLAY` 표식 사이에 멱등하게 주입한다.
+- **매 방문 재생**: 예전 `localStorage` 키 `narouter_intro_seen_v1`(1회만 보기)은 2026-12-20 제거 — 다시 방문해도 홈이면 매번 재생된다.
+- **모션 줄이기**: `prefers-reduced-motion: reduce`이면 `<head>`의 초소형 인라인 스크립트가 첫 페인트 전에 `html.skip-intro`를 붙여 오버레이를 `display:none`으로 유지한다.
+- **잠금 게이트와의 순서**: 잠금 중에는 `GATE:HEAD`가 `html.skip-intro`를 붙여 인트로를 막는다(게이트 뒤에서 낭비 재생 없음). 게이트를 풀면 `gate.js`가 `skip-intro`를 떼고 `intro.js`를 다시 실행해 해돋이를 바로 보여 준다. 이미 통과한 방문(토큰 저장)이면 페이지가 바로 이 인트로부터 시작한다.
 - **반응형 잘림 0%**: 세로는 `600×1000` 구도, 가로(aspect ≥ 1)는 `hero.svg` 원본 `1200×430` 구도로 전환하고 `intro.js`가 화면 비율에 맞춰 `viewBox`를 늘린다(390×844 · 360×640 · 768×1024 세로 / 1440×900 · 844×390 · 1920×1080 가로 검증).
 - **종료**: `스킵` 버튼(44px+ · 우측 하단 safe-area 안쪽) · `ESC` · 오버레이 클릭 시 즉시 종료. 자연 종료(2300ms)는 쑤욱 열림(줌아웃) 전환 뒤 닫힌다. 재생 중 `html.intro-lock`으로 스크롤을 잠그고 종료 시 해제.
 - 검증: `python3 tools/verify-intro-local.py`(로컬 8899 서버) · `python3 tools/verify-intro-live.py`(라이브, `downloads/narouter-intro-live-2026-12-19.png` 저장)
+
+## 🔒 임시 오픈 준비 PIN 잠금 게이트 (2026-12-20 추가)
+
+- 오픈 베타 전까지 **`https://narouter.kr/` 대문·게시글(`/` · `/walk/1~5/`) 전체**를 PIN 게이트 뒤로 숨긴다. `one-cut` 등 다른 프로젝트는 건드리지 않는다.
+- 파일: `assets/gate.css` · `assets/gate.js` (`?v=20261220-1`) — 외부 의존성 0. 색은 미드나이트 네이비 `#0E1525` · 아이보리 `#F7F5F0` · Pickle Yellow `#FFE042` 포인트.
+- 각 페이지 `<head>`의 `GATE:HEAD` 블록이 ① 인라인 스타일·스크립트로 첫 페인트 전에 `html.gate-locked`(+ `skip-intro`)를 붙여 본문을 숨기고(0ms FOUC) ② `/assets/gate.css` · `/assets/gate.js`를 불러온다.
+- **비밀번호(평문 PIN)는 어디에도 저장하지 않는다** — 미리 계산한 SHA-256 해시(16진 64자)만 `gate.js`·`GATE:HEAD`에 있고, 입력값은 `crypto.subtle.digest('SHA-256')`으로 해시해 대조한다. `crypto.subtle`이 없는 브라우저는 안내 문구를 보여 준다(크래시 없음).
+- **동작**: 잠금 → `비공개 테스트 중입니다` / `입장 번호를 입력해 주세요` · 숫자 키패드(`inputmode=numeric`) · Enter 제출 · 보기/숨기기 · `입장하기`(Pickle Yellow) · 틀리면 흔들림 + `입장 번호가 맞지 않습니다` · 맞으면 `localStorage 'narouter:gate' = 해시` 저장 후 부드럽게 사라지며 페이지 공개(홈이면 해돋이 인트로 바로 재생).
+- **해제(오픈 베타 때)**: 각 페이지의 `<!-- GATE:HEAD -->…<!-- /GATE:HEAD -->` 블록과 `assets/gate.css` · `assets/gate.js`를 지우면 원상복귀. 직전 복원점은 태그 **`safe-20261220-gate`** (`9879c1a`).
+- 검증: `python3 tools/verify-gate-live.py` (라이브 390×844, `downloads/narouter-gate-locked.png` 저장)
 
 ## 배포
 

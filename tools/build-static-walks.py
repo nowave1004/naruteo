@@ -17,6 +17,16 @@ import re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SITE = 'https://narouter.kr'
 STYLE_VER = 'styles.css?v=20261217-6'
+# 2026-12-20 임시 오픈 준비 PIN 잠금 게이트 — 오픈 베타 때 이 블록·gate.css·gate.js 삭제로 해제
+GATE_HEAD = '''<!-- GATE:HEAD — 2026-12-20 임시 오픈 준비 PIN 잠금 게이트. 오픈 베타 때 이 블록과 /assets/gate.css·/assets/gate.js 를 지우면 원상복귀(복원점 safe-20261220-gate) -->
+<style>html.gate-locked{overflow:hidden!important;background:#0E1525}html.gate-locked body{display:none!important}</style>
+<script>
+(function(){try{var d=document.documentElement,t=null;try{t=localStorage.getItem('narouter:gate')}catch(e){}if(t!=='ac4fea6e3a1dce99ffc9c2e091d5c27f72586770eea8efa8e37faca233039f3e'){d.classList.add('gate-locked');d.classList.add('skip-intro');d.classList.remove('intro-lock')}}catch(e){d.classList.add('gate-locked')}})();
+</script>
+<link rel="stylesheet" href="/assets/gate.css?v=20261220-1">
+<script src="/assets/gate.js?v=20261220-1"></script>
+<!-- /GATE:HEAD -->
+'''
 
 src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
@@ -178,7 +188,7 @@ def build(pid):
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
 </script>
-</head>
+{GATE_HEAD}</head>
 <body class="reader-open">
 
 <section class="reader" id="reader" aria-label="{esc(eyebrow)} 전문">
