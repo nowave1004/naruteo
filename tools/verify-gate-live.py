@@ -26,7 +26,7 @@ os.makedirs(TMP, exist_ok=True)
 UA = ('Mozilla/5.0 (Linux; Android 13; SM-S911N) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36')
 VW, VH = 390, 844
-HASH = 'ac4fea6e3a1dce99ffc9c2e091d5c27f72586770eea8efa8e37faca233039f3e'
+HASH = '485915bc4c216075d2a3c77ee94bae240e06a8379d010b039e62bbb5c394c96c'
 
 results = []
 
@@ -128,7 +128,7 @@ with sync_playwright() as p:
     page.screenshot(path=os.path.join(OUT, 'narouter-gate-locked.png'))
     page.screenshot(path=os.path.join(TMP, 'home-locked.png'))
     # 평문 PIN 없음 — 참조한 gate.js·HTML엔 SHA-256 해시만
-    js_src = page.evaluate("() => fetch('/assets/gate.js?v=20261220-1').then(r => r.text())")
+    js_src = page.evaluate("() => fetch('/assets/gate.js?v=20261220-2').then(r => r.text())")
     check('gate.js: SHA-256 해시 상수 1개만 대조(평문 PIN 미저장)', js_src.count(HASH) == 1 and len(js_src) > 500, len(js_src))
     html_src = page.evaluate("() => fetch('/').then(r => r.text())")
     check('홈 HTML: GATE:HEAD 해시 1개 · gate.css/js 연결', html_src.count(HASH) == 1 and 'GATE:HEAD' in html_src and '/assets/gate.js' in html_src)

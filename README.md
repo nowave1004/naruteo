@@ -116,9 +116,10 @@ tools/preview-local*.py  로컬 file:// 미리보기(390/768/1280) · 헤더 아
 ## 🔒 임시 오픈 준비 PIN 잠금 게이트 (2026-12-20 추가)
 
 - 오픈 베타 전까지 **`https://narouter.kr/` 대문·게시글(`/` · `/walk/1~5/`) 전체**를 PIN 게이트 뒤로 숨긴다. `one-cut` 등 다른 프로젝트는 건드리지 않는다.
-- 파일: `assets/gate.css` · `assets/gate.js` (`?v=20261220-1`) — 외부 의존성 0. 색은 미드나이트 네이비 `#0E1525` · 아이보리 `#F7F5F0` · Pickle Yellow `#FFE042` 포인트.
+- 파일: `assets/gate.css` (`?v=20261220-1`) · `assets/gate.js` (`?v=20261220-2`) — 외부 의존성 0. 색은 미드나이트 네이비 `#0E1525` · 아이보리 `#F7F5F0` · Pickle Yellow `#FFE042` 포인트.
 - 각 페이지 `<head>`의 `GATE:HEAD` 블록이 ① 인라인 스타일·스크립트로 첫 페인트 전에 `html.gate-locked`(+ `skip-intro`)를 붙여 본문을 숨기고(0ms FOUC) ② `/assets/gate.css` · `/assets/gate.js`를 불러온다.
 - **비밀번호(평문 PIN)는 어디에도 저장하지 않는다** — 미리 계산한 SHA-256 해시(16진 64자)만 `gate.js`·`GATE:HEAD`에 있고, 입력값은 `crypto.subtle.digest('SHA-256')`으로 해시해 대조한다. `crypto.subtle`이 없는 브라우저는 안내 문구를 보여 준다(크래시 없음).
+- **해시 교체(2026-12-20)**: PIN 변경 시 `assets/gate.js`의 `GATE_HASH`, `index.html`·`walk/1~5/index.html`의 `GATE:HEAD`, `tools/build-static-walks.py`·`tools/verify-gate-live.py`의 해시를 함께 바꾸고 `gate.js?v=`를 올린다. 이미 통과한 기기의 `localStorage 'narouter:gate'`에는 옛 해시가 남으므로 새 해시와 달라 다시 잠긴다.
 - **동작**: 잠금 → `비공개 테스트 중입니다` / `입장 번호를 입력해 주세요` · 숫자 키패드(`inputmode=numeric`) · Enter 제출 · 보기/숨기기 · `입장하기`(Pickle Yellow) · 틀리면 흔들림 + `입장 번호가 맞지 않습니다` · 맞으면 `localStorage 'narouter:gate' = 해시` 저장 후 부드럽게 사라지며 페이지 공개(홈이면 해돋이 인트로 바로 재생).
 - **해제(오픈 베타 때)**: 각 페이지의 `<!-- GATE:HEAD -->…<!-- /GATE:HEAD -->` 블록과 `assets/gate.css` · `assets/gate.js`를 지우면 원상복귀. 직전 복원점은 태그 **`safe-20261220-gate`** (`9879c1a`).
 - 검증: `python3 tools/verify-gate-live.py` (라이브 390×844, `downloads/narouter-gate-locked.png` 저장)

@@ -14,7 +14,7 @@
   if (!docEl.classList.contains('gate-locked')) return;   /* 이미 통과한 방문 — 간섭 없음 */
 
   var STORE_KEY = 'narouter:gate';
-  var GATE_HASH = 'ac4fea6e3a1dce99ffc9c2e091d5c27f72586770eea8efa8e37faca233039f3e';
+  var GATE_HASH = '485915bc4c216075d2a3c77ee94bae240e06a8379d010b039e62bbb5c394c96c';
   var EXIT_MS = 360;
 
   var gate = document.createElement('div');
