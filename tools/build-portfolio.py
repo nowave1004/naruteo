@@ -21,7 +21,7 @@ import re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SITE = 'https://narouter.kr'
 STYLE_VER = 'styles.css?v=20261217-6'
-PF_CSS_VER = 'portfolio.css?v=20261222-1'
+PF_CSS_VER = 'portfolio.css?v=20261222-2'
 ORDER = ['1', '2', '3', '4', '5']
 
 SHARE_SCRIPT = '''<script>

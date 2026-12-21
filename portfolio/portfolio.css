@@ -375,6 +375,24 @@ a.reader-back{color:var(--navy)}
   margin:8px 0 0 !important;font-size:11.5px !important;line-height:1.55 !important;
   color:var(--ink-2) !important;
 }
+/* 상단 콜아웃 헤더 — 제목(코랄 라벨) + 마감 배지(1곳만) + 강조 부제 (2026-12-22 4단계) */
+.pf-callout .pf-yukha-title{
+  margin:0 0 4px !important;font-size:11px !important;font-weight:800 !important;
+  letter-spacing:1px;line-height:1.45 !important;color:var(--coral) !important;
+  word-break:keep-all;
+}
+.pf-callout .pf-yukha-lead{
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;
+  margin:0 0 8px !important;font-size:17px !important;font-weight:800 !important;
+  line-height:1.45 !important;letter-spacing:-.025em;color:var(--navy) !important;
+  word-break:keep-all;
+}
+.pf-deadline{
+  display:inline-flex;align-items:center;flex:none;
+  font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1.3;
+  color:var(--coral);background:var(--coral-soft);
+  border:1px solid #F0C6BF;border-radius:999px;padding:2px 9px;white-space:nowrap;
+}
 /* 접이식 가게 목록 — <details> */
 .pf-acc{
   margin:0 0 8px;border:1px solid var(--line);border-radius:13px;
@@ -418,6 +436,7 @@ a.reader-back{color:var(--navy)}
   .pf-look .pf-fact dt{flex-basis:70px}
   .pf-yukha-row dt{flex-basis:52px;font-size:12.5px}
   .pf-yukha-row dd{font-size:15px}
+  .pf-callout .pf-yukha-lead{font-size:18px !important}
   .pf-acc-sum{padding:13px 18px;font-size:15px}
   .pf-acc .pf-shops{padding:12px}
 }
