@@ -1,7 +1,7 @@
 # 나·루터 (NA+ROUTER) — AI 인수인계 문서
 
 > 이 문서는 똘똘이(Pickle)를 쓸 수 없는 비상 상황에서도 다른 코딩 AI(Claude Code · Codex · Cursor 등)가 **이 파일 1장만 읽고** 구조·규칙·배포·금지구역·미결 바통을 오해 없이 이어받도록 만든 인수인계서입니다.
-> **1~7장만 읽으면 바로 작업할 수 있고**, 8장 이후는 이전 README의 상세 기록을 빠짐없이 보존한 부록입니다. (최초 작성 2026-12-21 · 마지막 확인일 2026-12-21)
+> **1~7장만 읽으면 바로 작업할 수 있고**, 8장 이후는 이전 README의 상세 기록을 빠짐없이 보존한 부록입니다. (최초 작성 2026-12-21 · 마지막 확인일 2026-12-22)
 
 ## 1. 한눈에 보기 (Overview)
 
@@ -9,16 +9,16 @@
 |---|---|
 | 프로젝트명 | **나·루터 (NA+ROUTER)** — "내 길과 사람을 잇는 고요한 공간" |
 | 정체성 | 양산 라이더·동네 주민을 위한 **동네 아카이브·편집형 로컬 미디어**. 자유게시판·민원·중고거래 같은 범용 커뮤니티 기능은 경쟁 대상에서 배제(4장 참조) |
-| 라이브 URL | https://narouter.kr/ (2026-12-21 HTTP 200 확인 · 현재 **임시 PIN 잠금 게이트 ON**) · 옛 주소 `https://nowave1004.github.io/naruteo/` 는 리다이렉트 |
+| 라이브 URL | https://narouter.kr/ (2026-12-22 HTTP 200 확인 · 현재 **임시 PIN 잠금 게이트 ON**) · 옛 주소 `https://nowave1004.github.io/naruteo/` 는 리다이렉트 |
 | 저장소 | https://github.com/nowave1004/naruteo · 로컬 작업 폴더 `work/naruteo/` |
 | 호스팅·배포 | GitHub Pages — 배포 소스는 **`gh-pages` 브랜치 루트**, `CNAME` = `narouter.kr`, HTTPS 적용 |
 | 브랜치 | `main`(작업 원본) / `gh-pages`(배포, 항상 `main`과 같은 내용으로 유지). `origin/main`·`origin/gh-pages`를 항상 같은 커밋으로 함께 푸시 |
-| 현재 상태 | **오픈 베타 전 임시 오픈 준비 PIN 잠금 게이트 ON** — `/` 와 `/walk/1~5/` 6쪽 전체 잠금. 1~5호 발행 완료(1페이지 콘텐츠 중심, 4탭은 코드에만 유지). 6호는 게시 보류 |
+| 현재 상태 | **오픈 베타 전 임시 오픈 준비 PIN 잠금 게이트 ON** — `/` 와 `/walk/1~5/` 6쪽 전체 잠금. 1~5호 발행 완료(1페이지 콘텐츠 중심, 4탭은 코드에만 유지). 공개 포트폴리오 `/portfolio/`는 **1~8호**(6호 공공시설 간이쉼터 · 7호 희망양산 아동급식카드 · 8호 겨울방학 틈새돌봄 7곳) |
 | 기술 스택 | 정적 HTML/CSS/JS(빌드 도구·프레임워크·서버 없음), Pretendard 웹폰트(jsDelivr CDN), 저장은 `localStorage`(게시판 서버 DB 아직 없음) |
-| 마지막 커밋 | `3eda00e` (2026-12-21, 포트폴리오 2단계 — 6호·7호 신설 + index 7편·360px UI 다듬기) · 그 뒤 이 README 개정 커밋 |
-| 복원점 태그 | **`safe-20261221-portfolio2`** (`b848fd5`, 포트폴리오 2단계 직전) · `safe-20261221-readme` (`1d45b5f`, README 개편 직전) · `safe-20261220-gate2`(`2da153d`) · `safe-20261220-gate`(`9879c1a`, 게이트 적용 전) · `safe-20261219-2`(`493871f`) · `safe-20261219-1`(`d01c796`) · `safe-20261219-base`·`safe-20261218-base`(`74792c0`) |
+| 마지막 커밋 | `7955dc4` (2026-12-22, 포트폴리오 3단계 — 6·7·8호 지킴이 개편 + index 8편 · `portfolio.css?v=20261222-1`) · 그 뒤 이 README 갱신 커밋 |
+| 복원점 태그 | **`safe-20261222-portfolio3`** (`93e1e66`, 포트폴리오 3단계 직전) · `safe-20261221-portfolio2` (`b848fd5`) · `safe-20261221-readme` (`1d45b5f`) · `safe-20261220-gate2`(`2da153d`) · `safe-20261220-gate`(`9879c1a`) · `safe-20261219-2`(`493871f`) · `safe-20261219-1`(`d01c796`) · `safe-20261219-base`·`safe-20261218-base`(`74792c0`) |
 | 브랜드 표기 | 한글 **`나·루터`**(가운데 점만 테라 코랄 `#D94E41`) · 영문 `NA+ROUTER` · 검색 고유 코드 **`나루TR`**(대문자 TR, 모든 영상·글·메타에 고정 노출) · 법인명 예정 `메가히트` |
-| 마지막 확인일 | **2026-12-21** |
+| 마지막 확인일 | **2026-12-22** |
 
 - 이 저장소와 별개로 「동네 한 컷(one-cut)」은 `work/dongnae-hankut/` → 원격 `nowave1004/one-cut` 저장소입니다. **이 저장소 작업과 섞지 마세요.**
 - 기준 문서(저장소 밖 작업공간): `documents/나루터-CI-브랜드-가이드.md`(CI·규칙 기준서), `documents/업무일지-나루터.md`, `documents/수정-메모장.md`, `documents/아이디어-뱅크.md`, `documents/오픈-역산일정.md`.
@@ -58,6 +58,9 @@
 | `assets/posts/deokgye-mcd-3/` | 3호 사진 5장(1080×1440) + `window-flow.mp4`(10초 · 720×1280 · 소리 없음) + `window-poster.jpg` |
 | `assets/posts/pohang-fireworks-4/` | 4호 사진 4장(1080×1440) + `fireworks-11s.mp4`(11초 · 720×1280 · 현장 원음 AAC 96k) + `fireworks-poster.jpg` + `thumb-homigot.jpg` |
 | `assets/posts/jinha-walk-5/` | 5호 사진 9장 + 대문 썸네일 `thumb-auto-tent.jpg` |
+| `assets/posts/shelter-pyeongsan-6/` | 6호(공공시설 간이쉼터) 현장 사진 6장 — 내부 사진은 문밖 유리 너머 촬영분 |
+| `assets/posts/mealcare-7/` | 7호(희망양산 아동급식카드) 표지 `cover-mealcard.svg`·`.png`(900×1200, 웜 스톤·딥 민트) · `notice-hankki.jpg`는 더 이상 `/portfolio/` 어디에서도 참조하지 않음 |
+| `assets/posts/gapcare-8/` | 8호(웅상권 겨울방학 틈새돌봄 7곳) 표지 `cover-gapcare.svg`·`.png`(900×1200) |
 
 ### 2.3 `walk/` — 글별 정적 페이지
 
@@ -77,6 +80,7 @@
 | 미리보기 | `preview-local.py` · `preview-local2.py` · `preview-local3.py` · `shots-issue3.py` | 로컬 미리보기·스크린샷 (Playwright) |
 | 검증 | `verify-gate-live.py` | 잠금 게이트 + 매 방문 인트로 라이브 검증(390×844) |
 | 검증 | `verify-portfolio2-local.py` | 공개 포트폴리오 2단계 로컬 검증(`/portfolio/`·`6/`·`7/`, 360·390·1280, 75항목 — 필터 6종· 칩 균형·히어로 높이 포함) |
+| 검증 | `verify-portfolio3.py` | 공개 포트폴리오 3단계 검증(`local`/`live` 인자, `/portfolio/`·`6/`·`7/`·`8/`, 360·390·1280, 164항목 — 금지어 0·`/` 링크 0·`<details>` 열기/닫기·카드 8장 포함) |
 | 검증 | `verify-intro-local.py` · `verify-intro-live.py` | 해돋이 인트로 로컬/라이브 검증 |
 | 검증 | `verify-react-walk5.py` · `verify-summary-walk5.py` | 5호 반응 버튼·상단 요약 배지 |
 | 검증 | `verify-walk5-local.py` · `verify-walk5-live.py` · `verify-summary-walk5.py` | 5호 글·정적 페이지 |
@@ -214,7 +218,7 @@ python3 tools/verify-static-walks-live.py  # /walk/1~5/ 정적 페이지
 | 1 | ✅ 완료(이 커밋) | AI 인수인계 `README.md` 개편 — 복원점 `safe-20261221-readme`(`1d45b5f`) | — |
 | 2 | ⏳ 컨펌 완료 · `ㄱㄱㄱㄱ` 대기 | **6호(`나·루터 6호 미리보기` v3) 정식 발행** — `/walk/6/` + 잠금 게이트 유지. 원본 글·안전 사진 3종·`뱃사공` 톤 최종본·미니앱 미리보기는 준비됨(제목 후킹 보강 필요로 보류 중) | 승인 시 `walk/6/index.html` 생성·`WALK_*`·`data.js`·`sitemap.xml`·`build-static-walks.py`(GATE:HEAD) 반영 후 라이브 검증 |
 | 3 | ⏳ 컨펌 완료 · `ㄱㄱㄱㄱ` 대기 | **5호+6호 공통 긍정 반응 바 원형틀 통합** (`좋아요 · 공감해요 · 후속 기사 원해요!` / **부정 메타 배제** / 오픈 시 Supabase 연동) | 기존 5호 전용 `walk-reactions.*`와 충돌 없는지 확인 후 구현 |
-| 4 | ✅ 완료(`b848fd5` → `3eda00e`) | **`2027 경남 뉴미디어 프렌즈` 공개 포트폴리오** (`narouter.kr/portfolio/` — **본진 잠금 유지, 비번 없이 열림**). 1단계 `b848fd5`: 1~5호 이식·`/portfolio/` 신설·`sitemap.xml` 반영. 2단계 `3eda00e`: **6호 공공시설**(평산동 이동노동자 간이쉼터 현장 확인기·사진 6장)·**7호 생활정보**(희망양산 아동급식카드 12/31 23:59 종료·하나카드 재발급·웅상권 선한영향력가게 3곳·식사 가맹점 후보 30곳·겨울방학 틈새돌봄 7곳·트리마제 입주민 대상 한끼 방학돌봄) 신설, `portfolio/index.html` 7편·필터 6종(공공시설·생활정보 추가)·`sitemap.xml` `/portfolio/6/`·`/portfolio/7/` 추가, 360px 히어로 아트(높이 78px·190% auto)와 필터 칩 2열 균형 그리드로 다듬기. 로컬 검증 `tools/verify-portfolio2-local.py` 75/75 PASS | — |
+| 4 | ✅ 완료(`b848fd5` → `3eda00e`) | **`2027 경남 뉴미디어 프렌즈` 공개 포트폴리오** (`narouter.kr/portfolio/` — **본진 잠금 유지, 비번 없이 열림**). 1단계 `b848fd5`: 1~5호 이식·`/portfolio/` 신설·`sitemap.xml` 반영. 2단계 `3eda00e`: **6호 공공시설**(평산동 이동노동자 간이쉼터 현장 확인기·사진 6장)·**7호 생활정보**(희망양산 아동급식카드 12/31 23:59 종료·하나카드 재발급·웅상권 선한영향력가게 3곳·식사 가맹점 후보 30곳·겨울방학 틈새돌봄 7곳·트리마제 입주민 대상 한끼 방학돌봄) 신설, `portfolio/index.html` 7편·필터 6종(공공시설·생활정보 추가)·`sitemap.xml` `/portfolio/6/`·`/portfolio/7/` 추가, 360px 히어로 아트(높이 78px·190% auto)와 필터 칩 2열 균형 그리드로 다듬기. 로컬 검증 `tools/verify-portfolio2-local.py` 75/75 PASS. **3단계 `7955dc4`(2026-12-22, 복원점 `safe-20261222-portfolio3` → `93e1e66`)**: 6호 문밖 유리 너머 정정·무인 QR 3단계·아까운 점 추가, 7호 급식카드 육하원칙·30곳 `<details>` 접이식·트리마제/틈새돌봄/한끼 분리, **8호 웅상권 겨울방학 틈새돌봄 7곳 신설**, index 8편·생활정보 2, 새 표지 커버(SVG·PNG), `tools/verify-portfolio3.py` 로컬·라이브 검증 | — |
 | 5 | ⚠️ 긴급 발견(12/21) | **HTML 원문 텍스트에 `나루TR` 문자열 0건** (`index.html`·`walk/1~5/index.html`) | **12/26 6호 발행 묶음 때** 메타·푸터/첫 단락에 텍스트로 심기 |
 | 6 | ✅ 6호로 발행(`portfolio/6/`, `3eda00e`) | `나루TR` 생활밀착 시리즈 1호 — **평산동 동부지역 이동노동자 간이쉼터** 현장 사진 9장 중 타인 얼굴·번호판·상가 전화번호가 없는 6장 선별 → `assets/posts/shelter-pyeongsan-6/` (900×1200·JPEG q85·EXIF 제거) | — |
 | 7 | ⏳ 대기 | 5호 3D 반응 버튼·상단 요약 배지 — 현재 `localStorage` 기기 저장 테스트판 | 실기기 확인 → Supabase 집계 테이블 → 전 호 확대 여부 결정 |
