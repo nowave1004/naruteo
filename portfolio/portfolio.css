@@ -69,9 +69,11 @@
   margin:4px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-3);
   word-break:keep-all;
 }
+/* 모바일 히어로 그림 — 360px에서도 나룻배(사공·배)와 부두·물결이 한 화면에 자연스럽게 담기도록
+   세로 높이를 78px로 늘리고, 배경을 190%로 잡아 SVG 가운데(x 437~1069 · y 242~380)를 비춘다 */
 .pf-hero-art{
-  height:52px;
-  background:url("/assets/hero.svg?v=20261217-5") no-repeat 72% 100%/155% auto;
+  height:78px;
+  background:url("/assets/hero.svg?v=20261217-5") no-repeat 77% 83%/190% auto;
 }
 
 /* ----- 2027 추진 방향 (준비 중·예정 배지 — 미발행 주제) ----- */
@@ -101,7 +103,13 @@
   padding:4px 5px 4px 9px;font-size:11.5px;font-weight:700;line-height:1.4;
   color:var(--navy-2);word-break:keep-all;
 }
+.pf-plan-list a{
+  display:inline-flex;align-items:center;gap:5px;
+  text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;
+}
+.pf-plan-list li.is-done{background:var(--white);border-style:solid;border-color:var(--line)}
 .pf-plan-list .pf-badge{font-size:9.5px;padding:1px 6px}
+.pf-plan-list .pf-badge--done{color:#fff;background:var(--navy);border-color:var(--navy)}
 .pf-plan-note{margin:8px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
 
 /* ----- 포트폴리오 게시판 ----- */
@@ -117,10 +125,16 @@
   background:var(--white);border:1px solid var(--line);border-radius:999px;
   padding:4px 9px;line-height:1.4;
 }
+/* 필터 칩 — 모바일(600px 미만)에서는 2열 균형 그리드로 깔끔하게 (칩 6개 = 3줄, 외톨이 줄바꿈 0)
+   600px 이상에서는 기존처럼 한 줄 flex-wrap */
 .pf-chips{padding:2px 1px 8px;margin:0}
 .pf-chip{
   min-height:44px;display:inline-flex;align-items:center;padding:0 12px;
   font-size:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+@media (max-width:599px){
+  .pf-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:2px 0 8px}
+  .pf-chip{justify-content:center;min-width:0;padding:0 8px;letter-spacing:-.02em}
 }
 .pf-card{-webkit-tap-highlight-color:transparent}
 .pf-card-meta{
@@ -173,6 +187,73 @@ a.reader-back{color:var(--navy)}
 }
 .pf-back-btn:active{transform:translateY(1px)}
 
+/* ----- 6호(공공시설)·7호(생활정보) 본문 부품 ----- */
+.pf-article a{
+  color:var(--navy);font-weight:700;
+  text-decoration:underline;text-decoration-color:rgba(31,42,68,.35);
+  text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere;
+}
+.pf-article a:hover{text-decoration-color:var(--coral)}
+.pf-nw{white-space:nowrap}
+/* 긴급 체크 박스 — 네이비 왼줄 + 웜 스톤 바탕 (코랄은 라벨에만 소량) */
+.pf-callout{
+  margin:2px 0 24px;padding:14px 15px 12px;border-radius:14px;
+  background:var(--stone-2);border:1px solid var(--line);border-left:4px solid var(--navy);
+}
+.pf-callout-k{
+  margin:0 0 7px !important;font-size:11px !important;font-weight:800;letter-spacing:1.2px;
+  color:var(--coral) !important;line-height:1.4 !important;
+}
+.pf-callout p{
+  margin:0 0 .55em !important;font-size:14.5px !important;line-height:1.72 !important;
+  color:var(--navy) !important;word-break:keep-all;
+}
+.pf-callout p:last-child{margin-bottom:0 !important}
+.pf-callout strong{font-weight:800}
+.pf-callout--note{border-left-color:var(--navy-2);background:var(--white)}
+/* 사실 정리 — 이름·값 두 칸 정의 목록 (360px에서도 한 줄 유지) */
+.pf-facts{
+  margin:2px 0 24px;padding:2px 14px;border:1px solid var(--line);
+  border-radius:14px;background:var(--stone-2);
+}
+.pf-fact{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.pf-fact:first-child{border-top:0}
+.pf-fact dt{
+  flex:0 0 62px;font-size:12px;font-weight:800;color:var(--navy);
+  line-height:1.65;letter-spacing:-.02em;word-break:keep-all;
+}
+.pf-fact dd{
+  margin:0;flex:1;min-width:0;font-size:13.5px;line-height:1.65;
+  color:var(--navy-2);word-break:keep-all;
+}
+.pf-fact dd b{color:var(--navy);font-weight:800}
+/* 소제목 — 네이비 왼줄 (코랄 남발 방지) */
+.walk-article .pf-h4{
+  margin:26px 0 10px;padding:0 0 0 10px;border-left:3px solid var(--navy);
+  font-size:16px;font-weight:800;line-height:1.5;letter-spacing:-.03em;
+  color:var(--navy);word-break:keep-all;text-wrap:balance;
+}
+/* 가게·기관 목록 */
+.pf-shops{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:6px}
+.pf-shops li{
+  display:flex;flex-direction:column;gap:1px;padding:9px 12px;
+  background:var(--white);border:1px solid var(--line);border-radius:11px;
+}
+.pf-shops b{font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.5;word-break:keep-all}
+.pf-shops span{font-size:12px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.pf-shops .pf-shop-meta{color:var(--navy-2);font-weight:600}
+/* 확인일·출처 링크 목록 */
+.pf-sources{margin:2px 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.pf-sources ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.pf-sources li{font-size:12.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.pf-sources li b{color:var(--navy);font-weight:800}
+.pf-sources a{overflow-wrap:anywhere}
+/* 본문 속 안내 한 줄 */
+.walk-article .pf-note{
+  margin:-6px 0 20px;font-size:12px !important;line-height:1.65 !important;
+  color:var(--ink-3) !important;
+}
+
 /* ----- 태블릿·PC (600px+) ----- */
 @media (min-width:600px){
   .pf-top-inner{height:60px;padding:0 22px}
@@ -197,6 +278,14 @@ a.reader-back{color:var(--navy)}
   .pf-board-sub{font-size:11.5px;margin-top:4px}
   .pf-chip{padding:0 14px;font-size:12.5px}
   .pf-card-meta{font-size:11.2px}
+  .pf-fact dt{flex-basis:74px;font-size:12.5px}
+  .pf-fact dd{font-size:14px}
+  .pf-facts{padding:2px 18px}
+  .pf-shops li{padding:10px 14px}
+  .pf-shops b{font-size:14px}
+  .pf-shops span{font-size:12.5px}
+  .walk-article .pf-h4{font-size:17px}
+  .pf-callout p{font-size:15px !important}
   .pf-foot{padding:18px 22px 30px}
 }
 @media (min-width:960px){
