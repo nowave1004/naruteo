@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="7호 생활정보 — 희망양산 아동급식카드, 12월 31일 23시 59분 사용 종료, 2027년 1월 1일부터 하나카드 아동급식 전용 IC카드로 교체">
+  <rect width="900" height="1200" fill="#F7F6F2"/>
+  <rect x="34" y="34" width="832" height="1132" rx="28" fill="none" stroke="#1F2A44" stroke-opacity=".14" stroke-width="2"/>
+
+  <!-- 상단 라벨 -->
+  <text x="78" y="118" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="26" font-weight="800" fill="#D94E41" letter-spacing="1">7호 생활정보 · 양산 웅상</text>
+  <text x="822" y="118" text-anchor="end" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="26" font-weight="800" fill="#1F2A44">나<tspan fill="#D94E41">·</tspan>루터 <tspan fill="#0F766E">나루TR</tspan></text>
+
+  <!-- 제목 -->
+  <text x="78" y="302" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="110" font-weight="800" fill="#1F2A44" letter-spacing="-3">희망양산</text>
+  <text x="78" y="430" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="110" font-weight="800" fill="#1F2A44" letter-spacing="-3">아동급식카드</text>
+
+  <!-- 딥 민트 날짜 밴드 -->
+  <rect x="78" y="492" width="744" height="196" rx="24" fill="#0F766E"/>
+  <text x="114" y="570" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="30" font-weight="700" fill="#D7F5EE" letter-spacing=".5">기존 카드 사용 종료</text>
+  <text x="114" y="654" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="76" font-weight="800" fill="#FFFFFF" letter-spacing="-1.5">12월 31일 23:59</text>
+
+  <!-- 왼쪽 문구 -->
+  <text x="78" y="778" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="32" font-weight="800" fill="#1F2A44">2027년 1월 1일부터</text>
+  <text x="78" y="826" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="32" font-weight="800" fill="#1F2A44">하나카드 전용 IC카드</text>
+  <text x="78" y="902" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="24" font-weight="700" fill="#5A6478">재발급 · 선한영향력가게 3곳</text>
+  <text x="78" y="938" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="24" font-weight="700" fill="#5A6478">우리 동네 밥집 30곳</text>
+
+  <!-- 카드 일러스트 -->
+  <g transform="translate(514 760) rotate(-4 168 112)">
+    <rect x="0" y="0" width="336" height="224" rx="22" fill="#FFFFFF" stroke="#1F2A44" stroke-width="4"/>
+    <rect x="26" y="42" width="58" height="44" rx="8" fill="#0F766E" fill-opacity=".14" stroke="#0F766E" stroke-width="3"/>
+    <rect x="112" y="42" width="160" height="8" rx="4" fill="#1F2A44" fill-opacity=".16"/>
+    <text x="26" y="140" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="30" font-weight="800" fill="#1F2A44">하나카드</text>
+    <text x="26" y="184" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="21" font-weight="700" fill="#5A6478">아동급식 전용 IC카드</text>
+    <circle cx="272" cy="164" r="24" fill="none" stroke="#D94E41" stroke-width="4"/>
+    <circle cx="300" cy="164" r="24" fill="none" stroke="#0F766E" stroke-width="4"/>
+  </g>
+
+  <!-- 하단 -->
+  <line x1="78" y1="1058" x2="822" y2="1058" stroke="#1F2A44" stroke-opacity=".14" stroke-width="2"/>
+  <text x="78" y="1110" font-family="'Pretendard Variable','Pretendard','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="22" font-weight="700" fill="#8B93A3">나·루터 (나루TR) 공개 포트폴리오 · 2026.12.21 확인</text>
+</svg>
