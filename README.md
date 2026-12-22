@@ -2,6 +2,7 @@
 
 > 이 문서는 똘똘이(Pickle)를 쓸 수 없는 비상 상황에서도 다른 코딩 AI(Claude Code · Codex · Cursor 등)가 **이 파일 1장만 읽고** 구조·규칙·배포·금지구역·미결 바통을 오해 없이 이어받도록 만든 인수인계서입니다.
 > **1~7장만 읽으면 바로 작업할 수 있고**, 8장 이후는 이전 README의 상세 기록을 빠짐없이 보존한 부록입니다. (최초 작성 2026-12-21 · 마지막 확인일 2026-12-22)
+> ⏰ **2027-01-15 본진 오픈 때 꼭 되돌려야 할 것 → 6장 맨 위 `[본진 오픈(2027-01-15) 시 필수 원복 체크리스트]` 를 먼저 확인하세요.** (현재 본진 6쪽 `noindex, follow` · `sitemap.xml` 포트폴리오 9개만)
 
 ## 1. 한눈에 보기 (Overview)
 
@@ -13,10 +14,11 @@
 | 저장소 | https://github.com/nowave1004/naruteo · 로컬 작업 폴더 `work/naruteo/` |
 | 호스팅·배포 | GitHub Pages — 배포 소스는 **`gh-pages` 브랜치 루트**, `CNAME` = `narouter.kr`, HTTPS 적용 |
 | 브랜치 | `main`(작업 원본) / `gh-pages`(배포, 항상 `main`과 같은 내용으로 유지). `origin/main`·`origin/gh-pages`를 항상 같은 커밋으로 함께 푸시 |
+| 색인 상태(2026-12-22~) | 본진 6쪽(`index.html`·`walk/1~5/index.html`) `<head>`에 `<meta name="robots" content="noindex, follow">` — 오픈 전까지 검색 색인 제외. 공개 포트폴리오 9쪽은 `index, follow` + 자기 canonical. `robots.txt`는 `Allow: /` 그대로 |
 | 현재 상태 | **오픈 베타 전 임시 오픈 준비 PIN 잠금 게이트 ON** — `/` 와 `/walk/1~5/` 6쪽 전체 잠금. 1~5호 발행 완료(1페이지 콘텐츠 중심, 4탭은 코드에만 유지). 공개 포트폴리오 `/portfolio/`는 **1~8호**(6호 공공시설 간이쉼터 · 7호 희망양산 아동급식카드 · 8호 겨울방학 틈새돌봄 7곳) |
 | 기술 스택 | 정적 HTML/CSS/JS(빌드 도구·프레임워크·서버 없음), Pretendard 웹폰트(jsDelivr CDN), 저장은 `localStorage`(게시판 서버 DB 아직 없음) |
-| 마지막 커밋 | `2fcc7f7` (2026-12-22, 포트폴리오 4단계 — 6·7·8호 미세 교정 15건 ①~⑮ + index 8호 카드 새 제목 · `portfolio.css?v=20261222-2`) · 그 뒤 이 README 갱신 커밋 |
-| 복원점 태그 | **`safe-20261222-portfolio4`** (`a4343b9`, 포트폴리오 4단계 직전) · `safe-20261222-portfolio3` (`93e1e66`) · `safe-20261221-portfolio2` (`b848fd5`) · `safe-20261221-readme` (`1d45b5f`) · `safe-20261220-gate2`(`2da153d`) · `safe-20261220-gate`(`9879c1a`) · `safe-20261219-2`(`493871f`) · `safe-20261219-1`(`d01c796`) · `safe-20261219-base`·`safe-20261218-base`(`74792c0`) |
+| 마지막 커밋 | `f1c7932` (2026-12-22, sitemap.xml 공개 포트폴리오 9개 정리 + 본진 6쪽 `noindex, follow`) · 그 뒤 이 README 갱신 커밋 |
+| 복원점 태그 | **`safe-20261222-sitemap-noindex`** (`b1f91f5`, sitemap·noindex 직전) · `safe-20261222-portfolio4` (`a4343b9`, 포트폴리오 4단계 직전) · `safe-20261222-portfolio3` (`93e1e66`) · `safe-20261221-portfolio2` (`b848fd5`) · `safe-20261221-readme` (`1d45b5f`) · `safe-20261220-gate2`(`2da153d`) · `safe-20261220-gate`(`9879c1a`) · `safe-20261219-2`(`493871f`) · `safe-20261219-1`(`d01c796`) · `safe-20261219-base`·`safe-20261218-base`(`74792c0`) |
 | 브랜드 표기 | 한글 **`나·루터`**(가운데 점만 테라 코랄 `#D94E41`) · 영문 `NA+ROUTER` · 검색 고유 코드 **`나루TR`**(대문자 TR, 모든 영상·글·메타에 고정 노출) · 법인명 예정 `메가히트` |
 | 마지막 확인일 | **2026-12-22** |
 
@@ -35,8 +37,8 @@
 | `data.js` | 콘텐츠 데이터 `window.NARUTEO` — `walk`~`walk5`(1~5호 메타), `cards` 4장, `posts` 시드 글 10개, `food` 맛집 초안 6곳, `guide` 준비가이드 7단계, `sources` 출처 링크. 운영자 작성 콘텐츠 전부에 숨은 표식 `origin: 'nr_core'` |
 | `manifest.json` | PWA 매니페스트. **`"display": "browser"` 유지**(설치형 앱 아님 → Play Protect 경고창 방지) |
 | `CNAME` | `narouter.kr` — **절대 지우지 마세요** |
-| `robots.txt` | `Allow: /` + `Sitemap: https://narouter.kr/sitemap.xml` |
-| `sitemap.xml` | 홈 + `/walk/1~5/` 6개 URL |
+| `robots.txt` | `Allow: /` + `Sitemap: https://narouter.kr/sitemap.xml` — **2026-12-22 noindex 작업 때도 무변경(절대 수정 금지)** |
+| `sitemap.xml` | **2026-12-22부터 공개 포트폴리오 9개 URL만** (`/portfolio/`·`/portfolio/1~8/` · 기존 `lastmod` 유지). 본진 `/`·`/walk/1~5/` 6개는 제외 — **2027-01-15 본진 오픈 때 복원(6장 체크리스트)** |
 | `.gitignore` | `node_modules/`, `.DS_Store` |
 | `README.md` | 이 AI 인수인계 문서 |
 
@@ -195,6 +197,7 @@ python3 tools/verify-static-walks-live.py  # /walk/1~5/ 정적 페이지
 - **평문 PIN은 어디에도 저장하지 않음.** `gate.js`·`GATE:HEAD`·`build-static-walks.py`·`verify-gate-live.py`에 SHA-256 해시(64자 hex)만 대조용으로 존재. **해시 값 자체를 README·커밋 메시지·이슈·보고서에 복사하지 마세요.**
 - PIN 교체가 필요하면(승인 후): `gate.js`의 해시, `index.html`·`walk/1~5/index.html`의 `GATE:HEAD`, `build-static-walks.py`·`verify-gate-live.py`의 해시를 함께 바꾸고 `gate.js?v=`를 올림. 기존 통과 기기는 옛 해시가 남아 새 해시와 달라 다시 잠김.
 - **게이트 해제(오픈 베타 때, 승인 후)**: 각 페이지의 `<!-- GATE:HEAD -->…<!-- /GATE:HEAD -->` 블록과 `assets/gate.css`·`assets/gate.js`를 지우면 원상복귀. 직전 복원점은 `safe-20261220-gate`(`9879c1a`). **승인 없이 해제·약화·우회 금지.**
+- **본진 6쪽 `noindex, follow` (2026-12-22 추가)**: `index.html`·`walk/1~5/index.html`의 `<head>`(canonical 바로 아래)에 `<meta name="robots" content="noindex, follow">` 1줄. 오픈 전까지 색인 제외용이며 **2027-01-15 본진 오픈 때 반드시 제거**(6장 체크리스트). `robots.txt`(`Allow: /`)는 건드리지 않음.
 - 게이트는 `narouter.kr`에만 적용. 다른 프로젝트(`one-cut` 등)는 건드리지 않음.
 
 ## 5. 절대 금지 사항 및 보안 (Security & Do-Not-Touch)
@@ -214,6 +217,16 @@ python3 tools/verify-static-walks-live.py  # /walk/1~5/ 정적 페이지
 
 > 근거: 저장소 실제 상태(`1d45b5f`, 2026-12-20) + `documents/수정-메모장.md`(2026-12-21) + `documents/업무일지-나루터.md`(2026-12-20). 추측 항목 없음.
 
+### 🔓 [본진 오픈(2027-01-15) 시 필수 원복 체크리스트] — 오픈 당일 반드시 실행
+
+> 2026-12-22 `ㄱㄱㄱㄱ` 승인으로 넣은 **오픈 전 임시 조치**입니다. 아래 4가지를 2027-01-15 본진 오픈 때 빠짐없이 되돌리세요. (직전 복원점: `safe-20261222-sitemap-noindex` = `b1f91f5` — sitemap·noindex 작업 직전)
+
+- [ ] ① **`assets/gate.js` 제거** — 본진 6쪽(`index.html`·`walk/1~5/index.html`)의 `<!-- GATE:HEAD -->…<!-- /GATE:HEAD -->` 블록과 `assets/gate.css`·`assets/gate.js` 삭제 (4.7절 절차, 승인 후).
+- [ ] ② **본진 6개 파일 `noindex, follow` 메타 제거** — `index.html`·`walk/1~5/index.html` `<head>`의 `<meta name="robots" content="noindex, follow">` 1줄씩 삭제(6쪽 모두). `robots.txt`는 `Allow: /` 그대로 유지.
+- [ ] ③ **`sitemap.xml`에 `/`·`/walk/1~5/` 6개 URL 복원 + `lastmod` 갱신** — 현재는 `/portfolio/`·`/portfolio/1~8/` 9개만 있음. 본진 6개를 다시 넣고 `lastmod`를 오픈일(2027-01-15) 또는 최종 수정일로 갱신.
+- [ ] ④ **구글 서치콘솔 URL 검사 → 색인 요청** — `https://narouter.kr/`와 `/walk/1~5/` 각각 URL 검사 후 "색인 생성 요청". noindex로 들어간 페이지 재색인은 **며칠~몇 주** 걸릴 수 있으니 오픈 직후 바로 요청. (네이버 서치어드바이저 사이트맵도 오픈 후 제출)
+- ⚠️ 참고: `tools/build-static-walks.py`로 `walk/1~5/index.html`을 재생성하면 현재 템플릿에는 `noindex` 메타가 없어 사라질 수 있음 — 오픈 전 재생성(예: 12/26 6호 묶음) 후 6쪽 `noindex, follow`를 다시 확인할 것.
+
 | # | 상태 | 항목 | 다음 한 걸음 |
 |---|---|---|---|
 | 1 | ✅ 완료(이 커밋) | AI 인수인계 `README.md` 개편 — 복원점 `safe-20261221-readme`(`1d45b5f`) | — |
@@ -227,8 +240,9 @@ python3 tools/verify-static-walks-live.py  # /walk/1~5/ 정적 페이지
 | 9 | ⏳ 대기 | 이용약관·개인정보처리방침·신고 창구 **3대 문서 미완** (수익화·게시판 단계 전 필수) | — |
 | 10 | 💬 논의 예정(12/22) | `나루TR` 0원 핸들 선점(`@narutr`, 대안 `@narutr_kr`) — 선점 8곳, 실제 업로드는 유튜브 쇼츠·인스타·네이버 블로그 3곳 집중. **사이트맵 제출(네이버·구글)은 `narouter.kr` 게이트 해제(오픈 베타) 이후로 보류** | — |
 | 11 | ⏳ 대기 | 6호 보류 사유였던 제목 후킹·`PARKYA` 간판 크롭 점검, 토끼 쇼츠 1080×1920 무자막본 재제작, 1·3·4·5호 쇼츠 비축 | — |
+| 12 | ✅ 완료(`f1c7932`, 2026-12-22) | **`sitemap.xml` 공개 포트폴리오 9개 정리 + 본진 6쪽 `noindex, follow`** — 복원점 `safe-20261222-sitemap-noindex`(`b1f91f5`). `sitemap.xml` `/`·`/walk/1~5/` 제거(9 URL `lastmod` 유지), `index.html`·`walk/1~5/index.html` `noindex, follow` 1줄씩, `robots.txt` `Allow: /` 무변경, 포트폴리오 9쪽 canonical 자기 주소 전수 확인 | 오픈(2027-01-15) 때 위 6장 원복 체크리스트 ①~④ 실행 |
 
-- 라이브 상태: 2026-12-21 `curl https://narouter.kr/` → **HTTP 200**(게이트 켜진 상태의 HTML). `main`·`gh-pages` 원격 모두 `1d45b5f`(이 README 커밋 전 기준).
+- 라이브 상태: 2026-12-22 `curl https://narouter.kr/` → **HTTP 200**(게이트 켜진 상태의 HTML). `main`·`gh-pages` 원격 모두 `f1c7932`(README 갱신 커밋 전 기준) — `sitemap.xml` 9개·본진 6쪽 `noindex, follow` 라이브 확인 PASS.
 - 참고 문서 위치(작업공간): `documents/나루터-6호-로또-클로드-검토용.md`, `documents/나루터-CI-브랜드-가이드.md`, `documents/업무일지-나루터.md`, `documents/수정-메모장.md`.
 
 ## 7. 타 AI 첫 지시문 예시 (Quick-Start Prompt for Any AI)
