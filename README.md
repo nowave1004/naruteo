@@ -15,10 +15,10 @@
 | 호스팅·배포 | GitHub Pages — 배포 소스는 **`gh-pages` 브랜치 루트**, `CNAME` = `narouter.kr`, HTTPS 적용 |
 | 브랜치 | `main`(작업 원본) / `gh-pages`(배포, 항상 `main`과 같은 내용으로 유지). `origin/main`·`origin/gh-pages`를 항상 같은 커밋으로 함께 푸시 |
 | 색인 상태(2026-12-22~) | 본진 6쪽(`index.html`·`walk/1~5/index.html`) `<head>`에 `<meta name="robots" content="noindex, follow">` — 오픈 전까지 검색 색인 제외. 공개 포트폴리오 9쪽은 `index, follow` + 자기 canonical. `robots.txt`는 `Allow: /` 그대로 |
-| 현재 상태 | **오픈 베타 전 임시 오픈 준비 PIN 잠금 게이트 ON** — `/` 와 `/walk/1~5/` 6쪽 전체 잠금. 1~5호 발행 완료(1페이지 콘텐츠 중심, 4탭은 코드에만 유지). 공개 포트폴리오 `/portfolio/`는 **1~8호**(6호 공공시설 간이쉼터 · 7호 희망양산 아동급식카드 · 8호 겨울방학 틈새돌봄 7곳) |
+| 현재 상태 | **오픈 베타 전 임시 오픈 준비 PIN 잠금 게이트 ON** — `/` 와 `/walk/1~5/` 6쪽 전체 잠금. 1~5호 발행 완료(1페이지 콘텐츠 중심, 4탭은 코드에만 유지). 공개 포트폴리오 `/portfolio/`는 **1~8호**(6호 공공시설 간이쉼터 · 7호 희망양산 아동급식카드 · 8호 겨울방학 틈새돌봄 7곳) · 대문 상단 소개(우리 동네 이야기) · 나루터 추천 피드(6호 `핫이슈`·7호 `히트`) · 다른 소식 더보기 · `#EFEADF` 제보·요청 박스 · 1~8호 글 하단 **황금 단추 V2 반응 바**(기기 저장 안전 선배포) · 6호 현장 사진 정돈(히어로 1 + 2열 그리드) |
 | 기술 스택 | 정적 HTML/CSS/JS(빌드 도구·프레임워크·서버 없음), Pretendard 웹폰트(jsDelivr CDN), 저장은 `localStorage`(게시판 서버 DB 아직 없음) |
-| 마지막 커밋 | `f1c7932` (2026-12-22, sitemap.xml 공개 포트폴리오 9개 정리 + 본진 6쪽 `noindex, follow`) · 그 뒤 이 README 갱신 커밋 |
-| 복원점 태그 | **`safe-20261222-sitemap-noindex`** (`b1f91f5`, sitemap·noindex 직전) · `safe-20261222-portfolio4` (`a4343b9`, 포트폴리오 4단계 직전) · `safe-20261222-portfolio3` (`93e1e66`) · `safe-20261221-portfolio2` (`b848fd5`) · `safe-20261221-readme` (`1d45b5f`) · `safe-20261220-gate2`(`2da153d`) · `safe-20261220-gate`(`9879c1a`) · `safe-20261219-2`(`493871f`) · `safe-20261219-1`(`d01c796`) · `safe-20261219-base`·`safe-20261218-base`(`74792c0`) |
+| 마지막 커밋 | `db07f06` (2026-12-22, 대문 6건 + 황금 단추 V2 반응 바 1~8호 + 6호 현장 사진 정돈) · 그 뒤 이 README 갱신 커밋 |
+| 복원점 태그 | **`safe-20261222-golden-v2`** (`589eaac`, 이번 묶음 직전) · `safe-20261222-sitemap-noindex` (`b1f91f5`, sitemap·noindex 직전) · `safe-20261222-portfolio4` (`a4343b9`, 포트폴리오 4단계 직전) · `safe-20261222-portfolio3` (`93e1e66`) · `safe-20261221-portfolio2` (`b848fd5`) · `safe-20261221-readme` (`1d45b5f`) · `safe-20261220-gate2`(`2da153d`) · `safe-20261220-gate`(`9879c1a`) · `safe-20261219-2`(`493871f`) · `safe-20261219-1`(`d01c796`) · `safe-20261219-base`·`safe-20261218-base`(`74792c0`) |
 | 브랜드 표기 | 한글 **`나·루터`**(가운데 점만 테라 코랄 `#D94E41`) · 영문 `NA+ROUTER` · 검색 고유 코드 **`나루TR`**(대문자 TR, 모든 영상·글·메타에 고정 노출) · 법인명 예정 `메가히트` |
 | 마지막 확인일 | **2026-12-22** |
 
@@ -63,6 +63,8 @@
 | `assets/posts/shelter-pyeongsan-6/` | 6호(공공시설 간이쉼터) 현장 사진 6장 — 내부 사진은 문밖 유리 너머 촬영분 |
 | `assets/posts/mealcare-7/` | 7호(희망양산 아동급식카드) 표지 `cover-mealcard.svg`·`.png`(900×1200, 웜 스톤·딥 민트) · `notice-hankki.jpg`는 더 이상 `/portfolio/` 어디에서도 참조하지 않음 |
 | `assets/posts/gapcare-8/` | 8호(웅상권 겨울방학 틈새돌봄 7곳) 표지 `cover-gapcare.svg`·`.png`(900×1200) |
+| `portfolio/assets/golden-buttons/icons/` · `sounds/` | 황금 단추 V2 에셋 — `icons/` 512×512 투명 RGBA PNG 6개(`like`·`empathy`·`followup` 각 `-off`/`-on`), `sounds/` 자체 합성 WAV 3개(`like-tok.wav` · `empathy-ttiring.wav` · `followup-ppyorong.wav`, 원본 패키지 `work/narutr-golden-buttons-v2/`에서 그대로 복사 · 원본 파일 무변경) |
+| `portfolio/golden-buttons.css` · `portfolio/golden-buttons.js` | `/portfolio/1~8/` 글 하단 공통 **황금 단추 V2 반응 바** (`?v=20261222-golden`). 3종(`like` 좋아요 · `empathy` 공감해요 · `followup` 후속 기사 원해요!) · 360px 3열·카드 높이 고정(150px) · 44px 아이콘 · 475ms/230ms 모션 · 체크 CSS 우측 상단 · 효과음 토글 기본 꺼짐 · **추후 Supabase 연동 시 `golden-buttons.js`의 `ReactionAdapter` 객체 하나만 교체** (`read`/`toggle`, localStorage 키 `narutr:reaction:v2:<postId>:<kind>` · 소리 설정 `narutr:reaction:v2:sound`) |
 
 ### 2.3 `walk/` — 글별 정적 페이지
 
@@ -70,7 +72,7 @@
 |---|---|
 | `walk/1/index.html` ~ `walk/5/index.html` | 1~5호 독립 정적 HTML. `tools/build-static-walks.py`가 `index.html`의 상세 읽기 뷰 글을 떼어내 생성 — title·description·canonical·og/twitter·JSON-LD(`BlogPosting`)·본문 정적 HTML 포함(크롤러·카톡 미리보기용). **6쪽 모두 `GATE:HEAD` 블록 포함**. 홈 인트로는 없음 |
 
-### 2.4 `tools/` (30개 — 배포에는 쓰이지 않는 작업·검증 스크립트)
+### 2.4 `tools/` (31개 — 배포에는 쓰이지 않는 작업·검증 스크립트)
 
 | 구분 | 파일 | 역할 |
 |---|---|---|
@@ -84,6 +86,7 @@
 | 검증 | `verify-portfolio2-local.py` | 공개 포트폴리오 2단계 로컬 검증(`/portfolio/`·`6/`·`7/`, 360·390·1280, 75항목 — 필터 6종· 칩 균형·히어로 높이 포함) |
 | 검증 | `verify-portfolio3.py` | 공개 포트폴리오 3단계 검증(`local`/`live` 인자, `/portfolio/`·`6/`·`7/`·`8/`, 360·390·1280, 164항목 — 금지어 0·`/` 링크 0·`<details>` 열기/닫기·카드 8장 포함) |
 | 검증 | `verify-portfolio4.py` | 공개 포트폴리오 4단계 검증(`local`/`live` 인자, `/portfolio/`·`6/`·`7/`·`8/`, 360·390·1280, 223항목 — 미세 교정 15건 ①~⑮ 반영·미확인 꼬리표 0·마감 배지 1곳·새 제목/엔딩/출처 포함) |
+| 검증 | `verify-golden-v2.py` | 2026-12-22 묶음 검증(`local`/`live` 인자, 190항목 — 대문 6건 문구·순서·핫이슈/히트 · 황금 단추 V2 3종 클릭/해제·카드 높이 0px 차이·localStorage 유지·효과음 토글/중첩 방지·reduced-motion · 6호 사진 정돈 · 보호 구역 SHA-256 · Cloudflare 9/9) |
 | 검증 | `verify-intro-local.py` · `verify-intro-live.py` | 해돋이 인트로 로컬/라이브 검증 |
 | 검증 | `verify-react-walk5.py` · `verify-summary-walk5.py` | 5호 반응 버튼·상단 요약 배지 |
 | 검증 | `verify-walk5-local.py` · `verify-walk5-live.py` · `verify-summary-walk5.py` | 5호 글·정적 페이지 |
@@ -242,6 +245,7 @@ python3 tools/verify-static-walks-live.py  # /walk/1~5/ 정적 페이지
 | 11 | ⏳ 대기 | 6호 보류 사유였던 제목 후킹·`PARKYA` 간판 크롭 점검, 토끼 쇼츠 1080×1920 무자막본 재제작, 1·3·4·5호 쇼츠 비축 | — |
 | 12 | ✅ 완료(`f1c7932`, 2026-12-22) | **`sitemap.xml` 공개 포트폴리오 9개 정리 + 본진 6쪽 `noindex, follow`** — 복원점 `safe-20261222-sitemap-noindex`(`b1f91f5`). `sitemap.xml` `/`·`/walk/1~5/` 제거(9 URL `lastmod` 유지), `index.html`·`walk/1~5/index.html` `noindex, follow` 1줄씩, `robots.txt` `Allow: /` 무변경, 포트폴리오 9쪽 canonical 자기 주소 전수 확인 | 오픈(2027-01-15) 때 위 6장 원복 체크리스트 ①~④ 실행 |
 | 13 | ✅ 완료(2026-12-22) | **Cloudflare Web Analytics 비공개 방문자 통계 스니펫 연동** — 복원점 `safe-20261222-cf-analytics`(`2583340`). 공개 포트폴리오 9쪽(`portfolio/index.html`·`portfolio/1~8/index.html`)의 `</body>` 직전에 Cloudflare Web Analytics 비콘 스니펫 1줄씩 삽입. 토큰 `b90117b29c1e4747830e18148e3f5b4d`는 HTML에 그대로 노출되는 **공개 클라이언트 비콘 토큰(비밀값 아님)**. 본진 `index.html`·`walk/1~5/index.html`·`assets/gate.js`·`sitemap.xml`·`robots.txt`·네이버/구글 소유확인 메타는 무변경. 통계 확인: `dash.cloudflare.com` → **Web Analytics** (`narouter.kr` 사이트 · 계정 이메일은 5장 1항에 따라 README 미기재) | 본진 오픈(2027-01-15) 시 `index.html`·`walk/1~5/index.html`에도 같은 스니펫을 넣을지 결정(넣는다면 `</body>` 직전 1줄) |
+| 14 | ✅ 완료(2026-12-22 · `db07f06` · 복원점 `safe-20261222-golden-v2`=`589eaac`) | **대문 6건 + 황금 단추 V2 반응 바(1~8호) + 6호 현장 사진 정돈** — 부록 B.8 참조. 보호 구역 SHA-256 무변경 · Cloudflare 9/9 · `tools/verify-golden-v2.py` 로컬·라이브 190/190 PASS | Supabase 실집계 연동 시 `golden-buttons.js`의 `ReactionAdapter`만 교체(별도 승인) |
 
 - 라이브 상태: 2026-12-22 `curl https://narouter.kr/` → **HTTP 200**(게이트 켜진 상태의 HTML). `main`·`gh-pages` 원격 모두 `f1c7932`(README 갱신 커밋 전 기준) — `sitemap.xml` 9개·본진 6쪽 `noindex, follow` 라이브 확인 PASS.
 - 참고 문서 위치(작업공간): `documents/나루터-6호-로또-클로드-검토용.md`, `documents/나루터-CI-브랜드-가이드.md`, `documents/업무일지-나루터.md`, `documents/수정-메모장.md`.
@@ -374,6 +378,16 @@ python3 tools/verify-static-walks-live.py  # /walk/1~5/ 정적 페이지
 - **헤더 우측 상단 아이콘 버튼**(`📍 양산` 칩 옆, 홈 화면 추가 글리프 · `aria-label="바로가기"`) → 앱 설치 경고창 없이 바탕화면 바로가기만 만드는 방법 안내(안드로이드 크롬 · 삼성 인터넷 · 아이폰 Safari · **PC 크롬·엣지 `⋮ → 전송, 저장 및 공유 → 바로가기 만들기` 또는 `Ctrl+D`**) + `주소 복사 (https://narouter.kr/)`.
 - 대문 포스터·뗏목 배너에 있던 `+ 바로가기` 버튼은 헤더로 일원화하며 없앴습니다(모든 탭·상세 뷰에서 같은 자리).
 - `manifest.json`의 `"display": "browser"` 유지 — 설치형 앱이 아니라서 Play Protect "앱 검사 권장" 경고창이 뜨지 않습니다.
+
+### B.8 황금 단추 V2 반응 바 · 대문 6건 · 6호 사진 정돈 (2026-12-22 · `db07f06` · 복원점 `safe-20261222-golden-v2`=`589eaac`)
+
+- **대문(`/portfolio/`) 6건**: ① 상단 소개 교체 — `우리 동네 이야기` / `우리가 미처 몰랐던 동네의 작은 이야기` / `익숙한 거리에도 새로운 이야기가 있습니다. 오늘도 우리 동네를 조금 더 가까이 들여다봅니다.` ② `지금 먼저 볼 글` → `나루터 추천 피드` ③ 6호(평산동 이동노동자 간이쉼터) 고정 슬롯 `핫이슈` 배지(점 코랄 `#D06A5D` 흰 글자) ④ 7호(희망양산 아동급식카드) 고정 슬롯 `히트` 배지(황금 `#E7C873` 네이비 글자) ⑤ `다른 글 보기` → `다른 소식 더보기` + `#EFEADF` 띠 위로 이동(추천 피드 → 다른 소식 더보기 → 제보 띠) ⑥ `#EFEADF` 띠 틀 재활용 → `나·루터 게시글 요청 · 동네 소식 제보` 박스 + `제보·요청 보내기`(`mailto:` 대문 연결). `portfolio.css?v=20261222-5` · 대문 규칙 전부 `body.pf-home` 스코프.
+- **황금 단추 V2**: `portfolio/golden-buttons.css` · `portfolio/golden-buttons.js` (`?v=20261222-golden`)로 `/portfolio/1~8/index.html` 본문 하단(`walk-more` 앞)에 3종 반응 바 부착. 에셋은 `portfolio/assets/golden-buttons/icons/`(512×512 RGBA PNG 6)·`sounds/`(WAV 3). 문구는 미선택 `눌러보세요.` / 선택 `좋아요 감사합니다.` · `공감해 주셔서 감사합니다.` · `후속 기사, 꼭 챙겨 볼게요.`.
+- **숫자는 가짜 예시 없음(0부터)**: 지금은 `localStorage` 안전 선배포 — 키 `narutr:reaction:v2:<postId>:<kind>`(값 `'1'`=선택), 켜짐 1·꺼짐 0. **추후 Supabase 실집계 연동 시 `golden-buttons.js` 맨 위 `ReactionAdapter` 객체의 `read(postId, kind)` / `toggle(postId, kind, nextOn)` 두 함수만 교체**하면 화면 코드는 그대로 쓴다(서버 집계·중복 방지·취소·오류 복구는 그때 별도 구현).
+- **효과음**: 기본 꺼짐 + `효과음 켜기` 토글(상태 저장 `narutr:reaction:v2:sound`). 선택할 때만 해당 WAV(`like-tok.wav` · `empathy-ttiring.wav` · `followup-ppyorong.wav`) 1개 재생 · 취소 시 무음 · 이전 소리는 `pause()` + `currentTime=0`으로 중첩 방지.
+- **레이아웃/모션**: 360px 3열 · 카드 높이 고정 150px(감사 문구 2줄도 들썩임 0px) · 44px 아이콘 · 카드 전체 44px 이상 터치 영역 · 선택 475ms 3D 전진+반동(쑤욱 확정안)/해제 230ms · `prefers-reduced-motion` 존중 · 체크 `✓`는 CSS 우측 상단 오버레이.
+- **6호 현장 사진 정돈(추가 지시)**: 원본 JPG는 그대로 두고 `portfolio/6/index.html`만 표시 비율 변경 — 01 도로명주소판 = 16/10 히어로(`max-height:220px`), 02~04 = 2열 그리드(`gap:8px` · 4/3 `object-fit:cover` · 마지막 홀수는 두 칸 전체), 05·06 = 같은 4/3 단장(`max-height:260px`). 사진을 누르면 원본 JPG를 새 탭에서 크게 볼 수 있다(`target="_blank" rel="noopener"`). 클래스 `.pf-photo-*`는 6호 문서에만 있어 1~5·7·8호 무영향.
+- **검증**: `python3 tools/verify-golden-v2.py local` / `live` — 190항목 PASS(보호 구역 SHA-256 무변경 · 9쪽 Cloudflare 9/9 · 대문 6건 · 3종 토글·높이 0px 차이·새로고침 유지·효과음 동작·reduced-motion · 6호 사진 정돈). 라이브 스크린샷 `downloads/golden-v2-home-360.png` · `golden-v2-home-full-360.png` · `golden-v2-home-1280.png` · `golden-v2-reaction-360.png` · `golden-v2-walk6-photos-360.png`.
 
 ## 부록 C. 콘텐츠·편집 상세 (1~5호)
 
