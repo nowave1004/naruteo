@@ -32,7 +32,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/styles.css?v=20261217-6">
-<link rel="stylesheet" href="/portfolio/portfolio.css?v=20261222-4">
+<link rel="stylesheet" href="/portfolio/portfolio.css?v=20261222-5">
+<link rel="stylesheet" href="/portfolio/golden-buttons.css?v=20261222-golden">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -170,6 +171,45 @@
             <button class="walk-share" type="button" data-share="https://narouter.kr/portfolio/1/" aria-label="1호 글 주소를 복사해 공유하기"><span class="ws-ico" aria-hidden="true">🔗</span> 이 글 공유하기</button>
           </div>
 
+          <!-- 황금 단추 V2 반응 바 — /portfolio/1~8/ 공통 (localStorage 안전 선배포 · Supabase 연동 시 golden-buttons.js 어댑터 1곳 교체) -->
+          <section class="gb-bar" id="goldenButtons" data-post-id="1" aria-labelledby="gb-title-1">
+            <div class="gb-head">
+              <h2 class="gb-title" id="gb-title-1">이 글은 어떠셨나요?</h2>
+              <label class="gb-sound" for="gbSound1">
+                <input class="gb-sound-input" id="gbSound1" type="checkbox" role="switch" aria-label="효과음 켜기">
+                <span class="gb-sound-track" aria-hidden="true"></span>
+                <span class="gb-sound-text">효과음 켜기</span>
+              </label>
+            </div>
+            <div class="gb-row" role="group" aria-label="기사 반응">
+              <button class="gb-card" type="button" data-kind="like" aria-pressed="false" aria-label="좋아요">
+                <span class="gb-tick" aria-hidden="true">✓</span>
+                <img class="gb-icon" src="/portfolio/assets/golden-buttons/icons/like-off.png" alt="" width="44" height="44" draggable="false">
+                <span class="gb-label">좋아요</span>
+                <span class="gb-count" aria-live="polite">0</span>
+                <span class="gb-msg">눌러보세요.</span>
+                <span class="gb-plus" aria-hidden="true">+1</span>
+              </button>
+              <button class="gb-card" type="button" data-kind="empathy" aria-pressed="false" aria-label="공감해요">
+                <span class="gb-tick" aria-hidden="true">✓</span>
+                <img class="gb-icon" src="/portfolio/assets/golden-buttons/icons/empathy-off.png" alt="" width="44" height="44" draggable="false">
+                <span class="gb-label">공감해요</span>
+                <span class="gb-count" aria-live="polite">0</span>
+                <span class="gb-msg">눌러보세요.</span>
+                <span class="gb-plus" aria-hidden="true">+1</span>
+              </button>
+              <button class="gb-card" type="button" data-kind="followup" aria-pressed="false" aria-label="후속 기사 원해요!">
+                <span class="gb-tick" aria-hidden="true">✓</span>
+                <img class="gb-icon" src="/portfolio/assets/golden-buttons/icons/followup-off.png" alt="" width="44" height="44" draggable="false">
+                <span class="gb-label">후속 기사 원해요!</span>
+                <span class="gb-count" aria-live="polite">0</span>
+                <span class="gb-msg">눌러보세요.</span>
+                <span class="gb-plus" aria-hidden="true">+1</span>
+              </button>
+            </div>
+            <p class="gb-note">지금은 이 기기에만 기록돼요.</p>
+          </section>
+
           <nav class="walk-more" aria-label="다른 이야기 이어 보기">
             <p class="walk-more-title">다른 이야기 이어 보기</p>
                         <a class="walk-more-card" href="/portfolio/2/">
@@ -259,6 +299,7 @@
   });
 })();
 </script>
+<script src="/portfolio/golden-buttons.js?v=20261222-golden" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b90117b29c1e4747830e18148e3f5b4d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/styles.css?v=20261217-6">
-<link rel="stylesheet" href="/portfolio/portfolio.css?v=20261222-4">
+<link rel="stylesheet" href="/portfolio/portfolio.css?v=20261222-5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -118,7 +118,11 @@
 <main class="pf-main">
 
   <div class="pf-head">
-    <p class="pf-intro">덕계·평산·서창·소주. 직접 가 보고, 확인한 것만 적는 동네 기록이에요.</p>
+    <div class="pf-intro-copy">
+      <p class="pf-eyebrow">우리 동네 이야기</p>
+      <h1 class="pf-intro-title">우리가 미처 몰랐던 동네의 작은 이야기</h1>
+      <p class="pf-intro-sub">익숙한 거리에도 새로운 이야기가 있습니다. 오늘도 우리 동네를 조금 더 가까이 들여다봅니다.</p>
+    </div>
     <div class="chips pf-chips" id="pfChips" role="tablist" aria-label="글 분류">
       <button type="button" class="chip pf-chip is-active" data-filter="all" role="tab" aria-selected="true">전체 (8)</button>
       <button type="button" class="chip pf-chip" data-filter="life" role="tab" aria-selected="false">생활정보</button>
@@ -134,7 +138,7 @@
 
     <section class="pf-sec pf-sec--top" data-pf-section="top" aria-labelledby="pf-top-title">
       <div class="pf-sec-head">
-        <h2 class="pf-sec-title" id="pf-top-title">지금 먼저 볼 글</h2>
+        <h2 class="pf-sec-title" id="pf-top-title">나루터 추천 피드</h2>
         <p class="pf-sec-sub">광고 0% · 직접 확인 기준</p>
       </div>
       <div class="pf-top2">
@@ -144,7 +148,11 @@
             <img src="/assets/posts/shelter-pyeongsan-6/02-shelter-sign.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async">
           </span>
           <span class="pf-feat-body">
-            <span class="pf-feat-badge">공공시설 · 1회</span>
+            <!-- 고정 슬롯 1번(6호) — 핫이슈 배지 (사진 위가 아닌 본문 배지 줄, 썸네일 가리지 않음) -->
+            <span class="pf-feat-badges">
+              <span class="pf-badge-flag pf-badge-hot">핫이슈</span>
+              <span class="pf-feat-badge">공공시설 · 1회</span>
+            </span>
             <span class="pf-feat-title">평산동 이동노동자 간이쉼터</span>
             <span class="pf-feat-desc">문이 잠긴 줄 알았던 24시간 무인 쉼터. 문밖 유리 너머로 확인한 내부와 QR 출입 방법까지 정리했어요.</span>
             <span class="pf-feat-meta">양산 평산 · 확인 12.21 현장</span>
@@ -156,7 +164,11 @@
             <img src="/assets/posts/mealcare-7/cover-mealcard.png" width="900" height="1200" alt="" loading="lazy" decoding="async">
           </span>
           <span class="pf-feat-body">
-            <span class="pf-feat-badge pf-feat-badge--deadline">12.31 마감</span>
+            <!-- 고정 슬롯 2번(7호) — 히트 배지 (1번 핫이슈와 색으로 구분, 썸네일 가리지 않음) -->
+            <span class="pf-feat-badges">
+              <span class="pf-badge-flag pf-badge-hit">히트</span>
+              <span class="pf-feat-badge pf-feat-badge--deadline">12.31 마감</span>
+            </span>
             <span class="pf-feat-title">희망양산 급식카드 12.31 마감</span>
             <span class="pf-feat-desc">하나카드 전용 IC카드로 재발급하는 기간과 선한영향력가게 3곳, 웅상권 식사 가맹점 참고 목록 30곳을 모았어요.</span>
             <span class="pf-feat-meta">양산 웅상 · 확인 12.21 공식</span>
@@ -166,13 +178,9 @@
       </div>
     </section>
 
-    <aside class="pf-series" data-pf-section="series" aria-label="시 예산 공공시설 시리즈 안내">
-      <p class="pf-series-tx"><strong>시 예산 공공시설, 직접 가서 봅니다</strong> — 1회 평산동 이동노동자 쉼터 · 다음엔 덕계 스마트도서관, 황토길</p>
-    </aside>
-
     <section class="pf-sec pf-sec--feed" data-pf-section="feed" aria-labelledby="pf-feed-title">
       <div class="pf-sec-head">
-        <h2 class="pf-sec-title" id="pf-feed-title">다른 글 보기</h2>
+        <h2 class="pf-sec-title" id="pf-feed-title">다른 소식 더보기</h2>
         <p class="pf-sec-sub">생활정보 · 걸어서 본 동네</p>
       </div>
       <div class="pf-feed">
@@ -245,6 +253,15 @@
 
       </div>
     </section>
+
+    <!-- #EFEADF 시리즈 띠 틀 재활용 — 나·루터 게시글 요청 · 동네 소식 제보 박스 (추천 피드 → 다른 소식 더보기 → 제보 순서) -->
+    <aside class="pf-series pf-report" data-pf-section="series" aria-label="나·루터 게시글 요청 · 동네 소식 제보">
+      <div class="pf-report-copy">
+        <p class="pf-report-t">나·루터 게시글 요청 · 동네 소식 제보</p>
+        <p class="pf-report-desc">우리 동네에서 꼭 알아야 할 소식이 있나요? 제보·취재 요청을 보내 주시면 직접 확인해 기록합니다.</p>
+      </div>
+      <a class="pf-report-btn" href="mailto:narutr.desk@gmail.com">제보·요청 보내기</a>
+    </aside>
 
   </div>
   <p class="pf-empty" id="pfEmpty" hidden>이 분류에는 아직 글이 없습니다.</p>
