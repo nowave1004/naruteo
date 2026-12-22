@@ -415,7 +415,7 @@
   /* ================= 상세 읽기 뷰 (#reader) ================= */
 
   /* 편의 동네 산책·쉼표를 한 리더(#reader) 안에서 갈아 끼운다
-     — walk1(덕계) / walk2(서창) / walk3(맥날 2층) / walk4(포항 불꽃) / walk5(진하 가출기) */
+     — walk1(덕계) / walk2(서창) / walk3(덕계 2층 통창) / walk4(포항 불꽃) / walk5(진하 가출기) */
   var WALK_TAG = { walk1: '1호 동네 산책', walk2: '2호 동네 산책', walk3: '3호 동네 쉼표', walk4: '4호 다른 동네 나들이', walk5: '5호 진하 나들이' };
   var WALK_IDS = ['walk1', 'walk2', 'walk3', 'walk4', 'walk5'];
   var currentWalk = '';       /* 지금 리더에 열린 글 id — 해시·공유 링크용 */
@@ -448,7 +448,7 @@
       thumb: 'assets/posts/deokgye-walk-1/overpass-blur.jpg' },
     { id: 'walk2', no: '2호 동네 산책', title: '까악~! 서창 길가 화단에서 움직이는 하얀 솜뭉치의 정체는?',
       thumb: 'assets/posts/seochang-rabbit-2/thumb-mystery.jpg' },
-    { id: 'walk3', no: '3호 동네 쉼표', title: '덕계 평일 오후 2시, 2층 통창을 통째로 빌리는 법',
+    { id: 'walk3', no: '3호 동네 쉼표', title: '덕계 평일 오후 2시, 텅 빈 2층 통창 자리',
       thumb: 'assets/posts/deokgye-mcd-3/window-seat.jpg' },
     { id: 'walk4', no: '4호 다른 동네 나들이', title: '출장 숙박비 15만 원 ㄷㄷ… 그래도 인정한 포항의 밤',
       thumb: 'assets/posts/pohang-fireworks-4/thumb-homigot.jpg', low: true },

@@ -16,7 +16,7 @@ import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SITE = 'https://narouter.kr'
-STYLE_VER = 'styles.css?v=20261217-6'
+STYLE_VER = 'styles.css?v=20261222-1'
 # 2026-12-20 임시 오픈 준비 PIN 잠금 게이트 — 오픈 베타 때 이 블록·gate.css·gate.js 삭제로 해제
 GATE_HEAD = '''<!-- GATE:HEAD — 2026-12-20 임시 오픈 준비 PIN 잠금 게이트. 오픈 베타 때 이 블록과 /assets/gate.css·/assets/gate.js 를 지우면 원상복귀(복원점 safe-20261220-gate) -->
 <style>html.gate-locked{overflow:hidden!important;background:#0E1525}html.gate-locked body{display:none!important}</style>

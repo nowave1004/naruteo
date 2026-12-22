@@ -563,6 +563,41 @@ body.reader-open{overflow:hidden}
 .walk-sign{margin:0 !important;font-size:10.5px !important;color:var(--ink-3) !important;line-height:1.5 !important}
 .walk-top{flex:none;background:var(--stone);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:700;color:var(--navy)}
 
+/* ===== '한눈에' 크림 요약 박스 (2026-12-22 3호 나그네 개편 — portfolio.css .pf-look 과 같은 시각 언어) ===== */
+.pf-facts{
+  margin:2px 0 24px;padding:2px 14px;border:1px solid var(--line);
+  border-radius:14px;background:var(--stone-2);
+}
+.pf-fact{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.pf-fact:first-child{border-top:0}
+.pf-fact dt{
+  flex:0 0 62px;font-size:12px;font-weight:800;color:var(--navy);
+  line-height:1.65;letter-spacing:-.02em;word-break:keep-all;
+}
+.pf-fact dd{
+  margin:0;flex:1;min-width:0;font-size:13.5px;line-height:1.65;
+  color:var(--navy-2);word-break:keep-all;
+}
+.pf-fact dd b{color:var(--navy);font-weight:800}
+.pf-look{
+  margin:2px 0 24px;padding:14px 15px 4px;border-radius:16px;
+  background:var(--stone-2);border:1px solid #EFE7D2;
+}
+.pf-look-k{
+  margin:0 0 6px !important;font-size:13px !important;font-weight:800 !important;
+  letter-spacing:.2px;color:var(--navy) !important;line-height:1.5 !important;
+}
+.pf-look .pf-facts{margin:0;padding:0;border:0;background:transparent;border-radius:0}
+.pf-look .pf-fact dt{flex:0 0 58px}
+@media (min-width:600px){
+  .pf-fact dt{flex-basis:74px;font-size:12.5px}
+  .pf-fact dd{font-size:14px}
+  .pf-facts{padding:2px 18px}
+  .pf-look{padding:18px 20px 6px}
+  .pf-look-k{font-size:13.5px !important}
+  .pf-look .pf-fact dt{flex-basis:70px}
+}
+
 /* ===== 모바일 대문(히어로) 컴팩트 — 첫 화면에서 동네 산책 카드가 더 위로 =====
    390px 실측: 제목 '내 길과 사람을 잇는 고요한 공간'을 한 줄로 (기존 <br>는 모바일에서 숨김) */
 @media (max-width:599px){
