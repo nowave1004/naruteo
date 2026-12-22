@@ -15,10 +15,10 @@
 | 호스팅·배포 | GitHub Pages — 배포 소스는 **`gh-pages` 브랜치 루트**, `CNAME` = `narouter.kr`, HTTPS 적용 |
 | 브랜치 | `main`(작업 원본) / `gh-pages`(배포, 항상 `main`과 같은 내용으로 유지). `origin/main`·`origin/gh-pages`를 항상 같은 커밋으로 함께 푸시 |
 | 색인 상태(2026-12-22~) | 본진 6쪽(`index.html`·`walk/1~5/index.html`) `<head>`에 `<meta name="robots" content="noindex, follow">` — 오픈 전까지 검색 색인 제외. 공개 포트폴리오 9쪽은 `index, follow` + 자기 canonical. `robots.txt`는 `Allow: /` 그대로 |
-| 현재 상태 | **오픈 베타 전 임시 오픈 준비 PIN 잠금 게이트 ON** — `/` 와 `/walk/1~5/` 6쪽 전체 잠금. 1~5호 발행 완료(1페이지 콘텐츠 중심, 4탭은 코드에만 유지). 공개 포트폴리오 `/portfolio/`는 **1~8호**(6호 공공시설 간이쉼터 · 7호 희망양산 아동급식카드 · 8호 겨울방학 틈새돌봄 7곳) · 대문 상단 소개(우리 동네 이야기) · 나루터 추천 피드(6호 `핫이슈`·7호 `히트`) · 다른 소식 더보기 · `#EFEADF` 제보·요청 박스 · 1~8호 글 하단 **황금 단추 V2 반응 바**(기기 저장 안전 선배포) · 6호 현장 사진 정돈(히어로 1 + 2열 그리드) |
+| 현재 상태 | **오픈 베타 전 임시 오픈 준비 PIN 잠금 게이트 ON** — `/` 와 `/walk/1~5/` 6쪽 전체 잠금. 1~5호 발행 완료(1페이지 콘텐츠 중심, 4탭은 코드에만 유지). 공개 포트폴리오 `/portfolio/`는 **1~8호**(6호 공공시설 간이쉼터 · 7호 희망양산 아동급식카드 · 8호 겨울방학 틈새돌봄 7곳) · 대문 상단 소개(우리 동네 이야기) · 나루터 추천 피드(6호 `핫이슈`·7호 `히트`) · 다른 소식 더보기 · `#EFEADF` 제보·요청 박스 · 1~8호 글 하단 **황금 단추 V2 반응 바**(Supabase 실시간 집계 연동 · `?v=20261222-sb`) · 6호 현장 사진 정돈(히어로 1 + 2열 그리드) |
 | 기술 스택 | 정적 HTML/CSS/JS(빌드 도구·프레임워크·서버 없음), Pretendard 웹폰트(jsDelivr CDN), 저장은 `localStorage`(게시판 서버 DB 아직 없음) |
-| 마지막 커밋 | `db07f06` (2026-12-22, 대문 6건 + 황금 단추 V2 반응 바 1~8호 + 6호 현장 사진 정돈) · 그 뒤 이 README 갱신 커밋 |
-| 복원점 태그 | **`safe-20261222-golden-v2`** (`589eaac`, 이번 묶음 직전) · `safe-20261222-sitemap-noindex` (`b1f91f5`, sitemap·noindex 직전) · `safe-20261222-portfolio4` (`a4343b9`, 포트폴리오 4단계 직전) · `safe-20261222-portfolio3` (`93e1e66`) · `safe-20261221-portfolio2` (`b848fd5`) · `safe-20261221-readme` (`1d45b5f`) · `safe-20261220-gate2`(`2da153d`) · `safe-20261220-gate`(`9879c1a`) · `safe-20261219-2`(`493871f`) · `safe-20261219-1`(`d01c796`) · `safe-20261219-base`·`safe-20261218-base`(`74792c0`) |
+| 마지막 커밋 | `a599ad7` (2026-12-22, 황금 단추 V2 Supabase 실시간 긍정 반응 연동 1~8호) · 그 뒤 이 README 갱신 커밋 |
+| 복원점 태그 | **`safe-20261222-supabase-reactions`** (`26a74c0`, 이번 연동 직전) · `safe-20261222-golden-v2` (`589eaac`) · `safe-20261222-sitemap-noindex` (`b1f91f5`, sitemap·noindex 직전) · `safe-20261222-portfolio4` (`a4343b9`, 포트폴리오 4단계 직전) · `safe-20261222-portfolio3` (`93e1e66`) · `safe-20261221-portfolio2` (`b848fd5`) · `safe-20261221-readme` (`1d45b5f`) · `safe-20261220-gate2`(`2da153d`) · `safe-20261220-gate`(`9879c1a`) · `safe-20261219-2`(`493871f`) · `safe-20261219-1`(`d01c796`) · `safe-20261219-base`·`safe-20261218-base`(`74792c0`) |
 | 브랜드 표기 | 한글 **`나·루터`**(가운데 점만 테라 코랄 `#D94E41`) · 영문 `NA+ROUTER` · 검색 고유 코드 **`나루TR`**(대문자 TR, 모든 영상·글·메타에 고정 노출) · 법인명 예정 `메가히트` |
 | 마지막 확인일 | **2026-12-22** |
 
@@ -64,7 +64,7 @@
 | `assets/posts/mealcare-7/` | 7호(희망양산 아동급식카드) 표지 `cover-mealcard.svg`·`.png`(900×1200, 웜 스톤·딥 민트) · `notice-hankki.jpg`는 더 이상 `/portfolio/` 어디에서도 참조하지 않음 |
 | `assets/posts/gapcare-8/` | 8호(웅상권 겨울방학 틈새돌봄 7곳) 표지 `cover-gapcare.svg`·`.png`(900×1200) |
 | `portfolio/assets/golden-buttons/icons/` · `sounds/` | 황금 단추 V2 에셋 — `icons/` 512×512 투명 RGBA PNG 6개(`like`·`empathy`·`followup` 각 `-off`/`-on`), `sounds/` 자체 합성 WAV 3개(`like-tok.wav` · `empathy-ttiring.wav` · `followup-ppyorong.wav`, 원본 패키지 `work/narutr-golden-buttons-v2/`에서 그대로 복사 · 원본 파일 무변경) |
-| `portfolio/golden-buttons.css` · `portfolio/golden-buttons.js` | `/portfolio/1~8/` 글 하단 공통 **황금 단추 V2 반응 바** (`?v=20261222-golden`). 3종(`like` 좋아요 · `empathy` 공감해요 · `followup` 후속 기사 원해요!) · 360px 3열·카드 높이 고정(150px) · 44px 아이콘 · 475ms/230ms 모션 · 체크 CSS 우측 상단 · 효과음 토글 기본 꺼짐 · **추후 Supabase 연동 시 `golden-buttons.js`의 `ReactionAdapter` 객체 하나만 교체** (`read`/`toggle`, localStorage 키 `narutr:reaction:v2:<postId>:<kind>` · 소리 설정 `narutr:reaction:v2:sound`) |
+| `portfolio/golden-buttons.css` · `portfolio/golden-buttons.js` | `/portfolio/1~8/` 글 하단 공통 **황금 단추 V2 반응 바** (CSS `?v=20261222-golden` · JS `?v=20261222-sb`). 3종(`like` 좋아요 · `empathy` 공감해요 · `followup` 후속 기사 원해요!) · 360px 3열·카드 높이 고정(150px) · 44px 아이콘 · 475ms/230ms 모션 · 체크 CSS 우측 상단 · 효과음 토글 기본 꺼짐. **전체 숫자는 Supabase `public.narutr_reactions` 실시간 조회(GET) · 증감은 원자적 RPC `narutr_reaction_toggle`(+1/-1)이 돌려준 count 로 확정**(자세한 내용 부록 B.9). 내 선택만 localStorage 키 `narutr:reaction:v2:<postId>:<kind>`(값 `'1'`) · 소리 설정 `narutr:reaction:v2:sound`. 조회 실패 시 localStorage 값으로 조용히 폴백 · RPC 실패 시 원복 + 반응 바 아래 문구로 조용히 안내 · 같은 버튼 요청 중(`inFlight`) 연타 무시. Supabase URL·publishable(anon) 공개 키는 `golden-buttons.js` 상단 `SB_URL`/`SB_KEY` 상수(원문은 README 미기재) · 테이블/RPC SQL 원문은 작업문서 `documents/narutr-reactions-setup.sql` |
 
 ### 2.3 `walk/` — 글별 정적 페이지
 
@@ -72,7 +72,7 @@
 |---|---|
 | `walk/1/index.html` ~ `walk/5/index.html` | 1~5호 독립 정적 HTML. `tools/build-static-walks.py`가 `index.html`의 상세 읽기 뷰 글을 떼어내 생성 — title·description·canonical·og/twitter·JSON-LD(`BlogPosting`)·본문 정적 HTML 포함(크롤러·카톡 미리보기용). **6쪽 모두 `GATE:HEAD` 블록 포함**. 홈 인트로는 없음 |
 
-### 2.4 `tools/` (31개 — 배포에는 쓰이지 않는 작업·검증 스크립트)
+### 2.4 `tools/` (38개 — 배포에는 쓰이지 않는 작업·검증 스크립트)
 
 | 구분 | 파일 | 역할 |
 |---|---|---|
@@ -87,6 +87,7 @@
 | 검증 | `verify-portfolio3.py` | 공개 포트폴리오 3단계 검증(`local`/`live` 인자, `/portfolio/`·`6/`·`7/`·`8/`, 360·390·1280, 164항목 — 금지어 0·`/` 링크 0·`<details>` 열기/닫기·카드 8장 포함) |
 | 검증 | `verify-portfolio4.py` | 공개 포트폴리오 4단계 검증(`local`/`live` 인자, `/portfolio/`·`6/`·`7/`·`8/`, 360·390·1280, 223항목 — 미세 교정 15건 ①~⑮ 반영·미확인 꼬리표 0·마감 배지 1곳·새 제목/엔딩/출처 포함) |
 | 검증 | `verify-golden-v2.py` | 2026-12-22 묶음 검증(`local`/`live` 인자, 190항목 — 대문 6건 문구·순서·핫이슈/히트 · 황금 단추 V2 3종 클릭/해제·카드 높이 0px 차이·localStorage 유지·효과음 토글/중첩 방지·reduced-motion · 6호 사진 정돈 · 보호 구역 SHA-256 · Cloudflare 9/9) |
+| 검증 | `verify-supabase-reactions.py` | 2026-12-22 황금 단추 V2 Supabase 실시간 연동 검증(`local`/`live` 인자 — 로컬 210항목 · 라이브 178항목: `?v=20261222-sb`·안내 문구 · 실시간 GET 200·apikey 헤더 · A·B 교차 브라우저 합산 실측(0→1→B 1→0→DB 0) · 3종 왕복 · local 전용 실패 원복·폴백·연타 방지·효과음·reduced-motion · 보호 구역 SHA-256 · 보호 `<head>` 스니펫 · 콘솔 에러 0) |
 | 검증 | `verify-intro-local.py` · `verify-intro-live.py` | 해돋이 인트로 로컬/라이브 검증 |
 | 검증 | `verify-react-walk5.py` · `verify-summary-walk5.py` | 5호 반응 버튼·상단 요약 배지 |
 | 검증 | `verify-walk5-local.py` · `verify-walk5-live.py` · `verify-summary-walk5.py` | 5호 글·정적 페이지 |
@@ -245,7 +246,7 @@ python3 tools/verify-static-walks-live.py  # /walk/1~5/ 정적 페이지
 | 11 | ⏳ 대기 | 6호 보류 사유였던 제목 후킹·`PARKYA` 간판 크롭 점검, 토끼 쇼츠 1080×1920 무자막본 재제작, 1·3·4·5호 쇼츠 비축 | — |
 | 12 | ✅ 완료(`f1c7932`, 2026-12-22) | **`sitemap.xml` 공개 포트폴리오 9개 정리 + 본진 6쪽 `noindex, follow`** — 복원점 `safe-20261222-sitemap-noindex`(`b1f91f5`). `sitemap.xml` `/`·`/walk/1~5/` 제거(9 URL `lastmod` 유지), `index.html`·`walk/1~5/index.html` `noindex, follow` 1줄씩, `robots.txt` `Allow: /` 무변경, 포트폴리오 9쪽 canonical 자기 주소 전수 확인 | 오픈(2027-01-15) 때 위 6장 원복 체크리스트 ①~④ 실행 |
 | 13 | ✅ 완료(2026-12-22) | **Cloudflare Web Analytics 비공개 방문자 통계 스니펫 연동** — 복원점 `safe-20261222-cf-analytics`(`2583340`). 공개 포트폴리오 9쪽(`portfolio/index.html`·`portfolio/1~8/index.html`)의 `</body>` 직전에 Cloudflare Web Analytics 비콘 스니펫 1줄씩 삽입. 토큰 `b90117b29c1e4747830e18148e3f5b4d`는 HTML에 그대로 노출되는 **공개 클라이언트 비콘 토큰(비밀값 아님)**. 본진 `index.html`·`walk/1~5/index.html`·`assets/gate.js`·`sitemap.xml`·`robots.txt`·네이버/구글 소유확인 메타는 무변경. 통계 확인: `dash.cloudflare.com` → **Web Analytics** (`narouter.kr` 사이트 · 계정 이메일은 5장 1항에 따라 README 미기재) | 본진 오픈(2027-01-15) 시 `index.html`·`walk/1~5/index.html`에도 같은 스니펫을 넣을지 결정(넣는다면 `</body>` 직전 1줄) |
-| 14 | ✅ 완료(2026-12-22 · `db07f06` · 복원점 `safe-20261222-golden-v2`=`589eaac`) | **대문 6건 + 황금 단추 V2 반응 바(1~8호) + 6호 현장 사진 정돈** — 부록 B.8 참조. 보호 구역 SHA-256 무변경 · Cloudflare 9/9 · `tools/verify-golden-v2.py` 로컬·라이브 190/190 PASS | Supabase 실집계 연동 시 `golden-buttons.js`의 `ReactionAdapter`만 교체(별도 승인) |
+| 14 | ✅ 완료(2026-12-22 · `db07f06` · 복원점 `safe-20261222-golden-v2`=`589eaac`) | **대문 6건 + 황금 단추 V2 반응 바(1~8호) + 6호 현장 사진 정돈** — 부록 B.8 참조. 보호 구역 SHA-256 무변경 · Cloudflare 9/9 · `tools/verify-golden-v2.py` 로컬·라이브 190/190 PASS | — (후속 완료: Supabase 실집계 연동 `a599ad7` · 복원점 `safe-20261222-supabase-reactions`=`26a74c0` — 부록 B.9) |
 
 - 라이브 상태: 2026-12-22 `curl https://narouter.kr/` → **HTTP 200**(게이트 켜진 상태의 HTML). `main`·`gh-pages` 원격 모두 `f1c7932`(README 갱신 커밋 전 기준) — `sitemap.xml` 9개·본진 6쪽 `noindex, follow` 라이브 확인 PASS.
 - 참고 문서 위치(작업공간): `documents/나루터-6호-로또-클로드-검토용.md`, `documents/나루터-CI-브랜드-가이드.md`, `documents/업무일지-나루터.md`, `documents/수정-메모장.md`.
@@ -388,6 +389,21 @@ python3 tools/verify-static-walks-live.py  # /walk/1~5/ 정적 페이지
 - **레이아웃/모션**: 360px 3열 · 카드 높이 고정 150px(감사 문구 2줄도 들썩임 0px) · 44px 아이콘 · 카드 전체 44px 이상 터치 영역 · 선택 475ms 3D 전진+반동(쑤욱 확정안)/해제 230ms · `prefers-reduced-motion` 존중 · 체크 `✓`는 CSS 우측 상단 오버레이.
 - **6호 현장 사진 정돈(추가 지시)**: 원본 JPG는 그대로 두고 `portfolio/6/index.html`만 표시 비율 변경 — 01 도로명주소판 = 16/10 히어로(`max-height:220px`), 02~04 = 2열 그리드(`gap:8px` · 4/3 `object-fit:cover` · 마지막 홀수는 두 칸 전체), 05·06 = 같은 4/3 단장(`max-height:260px`). 사진을 누르면 원본 JPG를 새 탭에서 크게 볼 수 있다(`target="_blank" rel="noopener"`). 클래스 `.pf-photo-*`는 6호 문서에만 있어 1~5·7·8호 무영향.
 - **검증**: `python3 tools/verify-golden-v2.py local` / `live` — 190항목 PASS(보호 구역 SHA-256 무변경 · 9쪽 Cloudflare 9/9 · 대문 6건 · 3종 토글·높이 0px 차이·새로고침 유지·효과음 동작·reduced-motion · 6호 사진 정돈). 라이브 스크린샷 `downloads/golden-v2-home-360.png` · `golden-v2-home-full-360.png` · `golden-v2-home-1280.png` · `golden-v2-reaction-360.png` · `golden-v2-walk6-photos-360.png`.
+
+### B.9 황금 단추 V2 Supabase 실시간 긍정 반응 연동 (2026-12-22 · `a599ad7` · 복원점 `safe-20261222-supabase-reactions`=`26a74c0`)
+
+- **무엇**: `/portfolio/1~8/` 글 하단 황금 단추 V2 반응 바의 전체 숫자를 기기 저장(`localStorage`)에서 **Supabase 실시간 집계**로 전환. 공개 읽기 테이블 `public.narutr_reactions`(`post_id` · `kind` · `count`, 개인정보 0건 · RLS 공개 SELECT만 허용) + 원자적 증감 RPC `public.narutr_reaction_toggle(p_post_id, p_kind, p_delta)`(+1/-1 · `greatest(0, count + delta)` · 반환값은 새 정수 count · 항상 >= 0). 직접 INSERT/UPDATE/DELETE는 RLS로 차단되어 RPC로만 변경된다. SQL 원문은 작업문서 `documents/narutr-reactions-setup.sql`(저장소 밖) · 프로젝트 URL·publishable(anon) 공개 키는 `portfolio/golden-buttons.js` 상단 `SB_URL`·`SB_KEY` 상수에 있음(**README에는 원문 미기재**).
+- **동작**:
+  - 페이지 진입: `GET /rest/v1/narutr_reactions?post_id=eq.<postId>&select=kind,count` 1회로 3종 전체 숫자를 받아 표시. 실패하면 콘솔 에러 없이 `localStorage` 값 그대로 조용히 폴백(UX 막지 않음).
+  - 버튼 클릭: 즉시 낙관적 UI(+1/-1 · 모션 · 효과음) → `POST /rest/v1/rpc/narutr_reaction_toggle` body `{"p_post_id":"<postId>","p_kind":"like|empathy|followup","p_delta":1|-1}` → 서버가 돌려준 실제 count 로 확정. 실패하면 숫자·선택 상태를 원복하고 반응 바 아래 문구를 3.2초간 `지금은 연결이 잠시 느려요. 잠시 후 다시 눌러 주세요.`로 바꿨다가 되돌린다(콘솔 에러 없음).
+  - 연타 방지: 같은 버튼 요청 진행 중(`inFlight`)은 중복 클릭 무시. 요청 타임아웃 8초(`AbortController`). 내가 이미 누른 버튼은 늦게 도착한 초기 조회 값으로 덮지 않는다(`touched`).
+  - 내 선택 여부(`selected`)는 기존 `localStorage` 키 `narutr:reaction:v2:<postId>:<kind>`(값 `'1'`) 그대로 · 효과음 설정 `narutr:reaction:v2:sound` 그대로. (RPC 성공 시에만 저장, 실패 시 미변경)
+- **문구·캐시**: `portfolio/1~8/index.html` 스크립트 `?v=20261222-sb` · 하단 안내 1줄 `지금은 이 기기에만 기록돼요.` → **`모두의 응원이 실시간으로 모여요.`** (CSS `?v=20261222-golden` 유지 · 그 외 마크업·보호 구역 무변경). 반응 바 주석 1줄도 상태에 맞게 갱신.
+- **검증**: `tools/verify-supabase-reactions.py local` / `live` — **로컬 210/210 PASS · 라이브 178/178 PASS (FAIL 0)**.
+  - **A·B 교차 브라우저 실측(라이브)**: A(새 컨텍스트) `/portfolio/6/` 좋아요 클릭(즉시 0→1) → RPC 응답 1 → B(**빈 localStorage** 새 브라우저 컨텍스트) 접속 시 **1 표시**(전체 합산 증명, B 는 미선택) → A 취소(즉시 1→0) → RPC 응답 0 → B 새로고침 0 → DB `post_id=6 kind=like count=0` 원복 · `empathy`·`followup` 도 0→1→0 왕복 · 최종 DB 모든 행 count 0.
+  - 공통: `?v=20261222-sb` 1~8호 · 안내 문구 1~8호 · 360×800 가로 넘침 0 · 콘솔/페이지 에러 0 · 실시간 GET 200 + apikey·Authorization 헤더 · 보호 구역 SHA-256 무변경 11/11 · 포트폴리오 9쪽 보호 `<head>` 스니펫 무변경 · Cloudflare 9/9.
+  - 로컬 전용: RPC 실패(잘못된 JSON·HTTP 500) 원복 + 안내 문구 · 초기 GET 실패 시 `localStorage` 폴백 · 3연타 → RPC 1회만(1) · 효과음 토글 저장·선택 시만 재생·취소 무음 · `prefers-reduced-motion` 모션 0.
+  - 라이브 스크린샷 `downloads/supabase-live-reaction-360.png`(360×800 · 좋아요 1 선택 상태 · `모두의 응원이 실시간으로 모여요.`).
 
 ## 부록 C. 콘텐츠·편집 상세 (1~5호)
 
