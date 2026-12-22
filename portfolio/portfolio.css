@@ -1,170 +1,241 @@
-/* ===== 나·루터 공개 포트폴리오 (/portfolio/) 전용 스타일 — 2026-12-21 =====
-   토큰(--stone·--stone-2·--navy·--coral·--line…)·폰트·리더(.reader)·본문(.walk-article)은
-   /styles.css 를 그대로 재사용한다. 이 파일은 포트폴리오 전용
-   상단 바 · 소개 띠(히어로) · 2027 예정 시리즈 · 게시판 카드 · 푸터만 덧붙인다.
-   (본진 / 의 잠금·인트로 자산은 여기서 불러오지 않는다 — 비번 없이 열리는 공개 페이지) */
+/* ===== 나·루터 (/portfolio/) 홈 대문 전용 스타일 — 2026-12-22 네이버 피드형 리디자인 =====
+   · 대문의 모든 규칙은 body.pf-home 범위로 한정한다 → 상세 글(/portfolio/1~8/)은 영향 0.
+   · 색 토큰(--stone·--navy·--line…)·폰트는 /styles.css 를 재사용하고,
+     대문 전용 크림(#FAF6EC)·시리즈 띠(#EFEADF)·점 코랄(#D06A5D)만 이 범위에서 정의한다. */
 
-/* ----- 상단 바 ----- */
-.pf-top{
-  position:sticky;top:0;z-index:30;
-  background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+body.pf-home{
+  --pf-cream:#FAF6EC;
+  --pf-strip:#EFEADF;
+  --pf-dot:#D06A5D;
+  background:var(--stone);
+}
+
+/* ----- 상단 바 (sticky) ----- */
+body.pf-home .pf-top{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);
 }
-.pf-top-inner{
-  max-width:960px;margin:0 auto;height:50px;padding:0 16px;
+body.pf-home .pf-top-inner{
+  max-width:1120px;margin:0 auto;height:56px;padding:0 16px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-.pf-brand{
+body.pf-home .pf-brand{
   display:flex;align-items:center;gap:8px;min-width:0;
   text-decoration:none;color:var(--navy);-webkit-tap-highlight-color:transparent;
 }
-.pf-brand img{display:block;flex:none;width:30px;height:30px;border-radius:9px}
-.pf-brand-text{font-size:18px;font-weight:800;letter-spacing:-.6px;line-height:1;white-space:nowrap}
-.pf-brand-sub{font-size:8.5px;font-weight:800;letter-spacing:1.6px;color:var(--coral);white-space:nowrap}
-.pf-top-code{
-  flex:none;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:var(--ink-2);
-  background:var(--stone);border:1px solid var(--line);border-radius:999px;
-  padding:5px 10px;line-height:1.35;white-space:nowrap;
+body.pf-home .pf-brand img{display:block;flex:none;width:32px;height:32px;border-radius:9px}
+body.pf-home .pf-brand-text{font-size:19px;font-weight:800;letter-spacing:-.6px;line-height:1;white-space:nowrap}
+body.pf-home .pf-brand-sub{font-size:8.5px;font-weight:800;letter-spacing:1.5px;color:#7E8798;white-space:nowrap}
+body.pf-home .brand-dot{color:var(--pf-dot)}
+body.pf-home .pf-top-code{
+  flex:none;display:inline-flex;align-items:center;
+  font-size:11.5px;font-weight:800;letter-spacing:.1px;line-height:1.3;color:var(--navy);
+  background:var(--white);border:1px solid #D9D3C4;border-radius:999px;
+  padding:6px 12px;white-space:nowrap;
 }
-.pf-top-code b{color:var(--coral);font-weight:800}
+body.pf-home .pf-top-code b{font-weight:800;color:var(--navy)}
 
 /* ----- 본문 컨테이너 ----- */
-.pf-main{
-  max-width:960px;margin:0 auto;
-  padding:12px 16px calc(10px + env(safe-area-inset-bottom));
+body.pf-home .pf-main{
+  max-width:1120px;margin:0 auto;
+  padding:14px 16px calc(12px + env(safe-area-inset-bottom));
 }
 
-/* ----- 소개 띠 (히어로) ----- */
-.pf-hero{
-  position:relative;overflow:hidden;
-  background:var(--stone-2);border:1px solid var(--line);border-radius:18px;
-  box-shadow:var(--shadow);margin:0 0 12px;
+/* ----- 한 줄 소개 + 분류 칩 (360px: 소개 아래 3×2 균형 그리드) ----- */
+body.pf-home .pf-head{margin:0 0 16px;min-width:0}
+body.pf-home .pf-intro{
+  margin:2px 0 12px;font-size:15px;font-weight:700;line-height:1.52;
+  letter-spacing:-.02em;color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;
+  text-wrap:pretty;
 }
-.pf-hero-copy{padding:15px 16px 10px}
-.pf-hero-eyebrow{
-  margin:0 0 7px;font-size:9px;font-weight:800;letter-spacing:2px;
-  color:var(--coral);line-height:1.4;
+body.pf-home .pf-chips{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
+  margin:0;padding:0;
 }
-.pf-hero-title{
-  margin:0;font-size:clamp(22px,6.2vw,30px);font-weight:800;line-height:1.28;
-  letter-spacing:-.05em;color:var(--navy);word-break:keep-all;
+body.pf-home .pf-chip{
+  min-width:0;min-height:40px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 4px;font-size:12.5px;font-weight:700;letter-spacing:-.03em;line-height:1.2;
+  white-space:nowrap;border-radius:999px;
+  background:var(--white);border:1px solid #DCD6C7;color:var(--navy);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
-.pf-hero-code{
-  display:inline-block;font-size:.6em;font-weight:800;letter-spacing:-.02em;
-  color:var(--navy-2);white-space:nowrap;vertical-align:2px;
+body.pf-home .pf-chip.is-active{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:800}
+
+/* ----- 섹션 머리 (지금 먼저 볼 글 / 다른 글 보기) ----- */
+body.pf-home .pf-sec{margin:0 0 18px}
+body.pf-home .pf-sec-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  margin:0 2px 10px;
 }
-.pf-hero-tags{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0}
-.pf-tag{
-  display:inline-flex;align-items:center;white-space:nowrap;
-  font-size:10px;font-weight:800;letter-spacing:-.01em;line-height:1.3;
-  color:var(--navy);background:var(--white);border:1px solid var(--line);
-  border-radius:999px;padding:4px 8px;
+body.pf-home .pf-sec-title{
+  margin:0;font-size:18px;font-weight:800;line-height:1.3;letter-spacing:-.04em;
+  color:var(--navy);white-space:nowrap;
 }
-.pf-tag--coral{color:var(--coral);background:var(--coral-soft);border-color:#F0C6BF}
-.pf-hero-lead{
-  margin:8px 0 0;font-size:12.5px;font-weight:600;line-height:1.55;
-  color:var(--navy-2);word-break:keep-all;text-wrap:pretty;
-}
-.pf-hero-note{
-  margin:4px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-3);
-  word-break:keep-all;
-}
-/* 모바일 히어로 그림 — 360px에서도 나룻배(사공·배)와 부두·물결이 한 화면에 자연스럽게 담기도록
-   세로 높이를 78px로 늘리고, 배경을 190%로 잡아 SVG 가운데(x 437~1069 · y 242~380)를 비춘다 */
-.pf-hero-art{
-  height:78px;
-  background:url("/assets/hero.svg?v=20261217-5") no-repeat 77% 83%/190% auto;
+body.pf-home .pf-sec-sub{
+  margin:0;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:-.02em;
+  color:var(--ink-2);text-align:right;white-space:nowrap;
 }
 
-/* ----- 2027 추진 방향 (준비 중·예정 배지 — 미발행 주제) ----- */
-.pf-plan{
-  margin:0 0 12px;padding:12px 13px 11px;
+/* ----- 지금 먼저 볼 글 — 360px부터 항상 2열 ----- */
+body.pf-home .pf-top2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.pf-home .pf-card{
+  display:block;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;
+}
+body.pf-home .pf-card[hidden]{display:none !important}
+body.pf-home .pf-feat{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--white);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 1px 3px rgba(31,42,68,.05);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+body.pf-home .pf-feat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+body.pf-home .pf-feat-media{
+  display:block;width:100%;aspect-ratio:10 / 9;overflow:hidden;background:var(--pf-cream);
+}
+body.pf-home .pf-feat-media img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+}
+/* 7호(급식카드) 표지는 세로 포스터 — 잘림 0: 통째로 담는다(contain + 크림 바탕) */
+body.pf-home .pf-feat-media--poster img{object-fit:contain;object-position:50% 50%}
+body.pf-home .pf-feat-body{
+  display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  flex:1;min-width:0;padding:10px 11px 12px;
+}
+body.pf-home .pf-feat-badge{
+  display:inline-flex;align-items:center;align-self:flex-start;max-width:100%;
+  font-size:10.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;
+  color:#fff;background:var(--navy);border-radius:6px;padding:3px 7px;white-space:nowrap;
+}
+body.pf-home .pf-feat-badge--deadline{
+  font-size:11px;color:var(--navy);background:var(--pf-cream);
+  border:1.5px solid #1F2A44;border-radius:8px;padding:2px 7px;
+}
+body.pf-home .pf-feat-title{
+  margin:1px 0 0;font-size:15.5px;font-weight:800;line-height:1.36;letter-spacing:-.04em;
+  color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;
+}
+body.pf-home .pf-feat-desc{
+  display:none;margin:0;font-size:12.5px;font-weight:500;line-height:1.55;
+  letter-spacing:-.02em;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere;
+}
+body.pf-home .pf-feat-meta{
+  margin-top:auto;padding-top:2px;font-size:10px;font-weight:600;line-height:1.4;
+  letter-spacing:-.03em;color:var(--ink-2);white-space:nowrap;
+}
+
+/* ----- 시리즈 한 줄 띠 ----- */
+body.pf-home .pf-series{
+  margin:12px 0 18px;padding:11px 12px;
+  background:var(--pf-strip);border-left:3px solid var(--navy);border-radius:0 10px 10px 0;
+}
+body.pf-home .pf-series-tx{
+  margin:0;font-size:12.5px;font-weight:600;line-height:1.55;letter-spacing:-.02em;
+  color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;
+}
+body.pf-home .pf-series-tx strong{font-weight:800}
+
+/* ----- 다른 글 보기 피드 (360px 1열 → PC 2열) ----- */
+body.pf-home .pf-feed{display:flex;flex-direction:column;gap:10px}
+body.pf-home .pf-row{
+  display:flex;align-items:center;gap:12px;width:100%;padding:8px;
   background:var(--white);border:1px solid var(--line);border-radius:16px;
   box-shadow:0 1px 3px rgba(31,42,68,.04);
+  transition:transform .15s ease,box-shadow .15s ease;
 }
-.pf-plan-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
-.pf-plan-title{margin:0;font-size:15px;font-weight:800;letter-spacing:-.4px;color:var(--navy)}
-.pf-badge{
-  flex:none;display:inline-flex;align-items:center;white-space:nowrap;
-  font-size:10px;font-weight:800;letter-spacing:.1px;line-height:1.4;
-  color:var(--ink-2);background:var(--stone);border:1px solid var(--line);
-  border-radius:999px;padding:2px 8px;
+body.pf-home .pf-row:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+body.pf-home .pf-row-thumb{
+  display:block;flex:none;width:104px;height:112px;border-radius:11px;
+  overflow:hidden;background:var(--pf-cream);
 }
-.pf-badge--plan{color:var(--coral);background:var(--coral-soft);border-color:#F0C6BF}
-.pf-plan-lead{
-  margin:0 0 8px;font-size:12px;line-height:1.58;color:var(--ink-2);
-  word-break:keep-all;text-wrap:pretty;
+body.pf-home .pf-row-thumb img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;
 }
-.pf-plan-lead strong{color:var(--navy);font-weight:800}
-.pf-plan-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.pf-plan-list li{
-  display:inline-flex;align-items:center;gap:5px;
-  background:var(--stone-2);border:1px dashed #DAD3C3;border-radius:10px;
-  padding:4px 5px 4px 9px;font-size:11.5px;font-weight:700;line-height:1.4;
-  color:var(--navy-2);word-break:keep-all;
+/* 8호(틈새돌봄) 표지도 세로 포스터 — 잘림 0: 통째로 담는다(contain + 크림 바탕) */
+body.pf-home .pf-row-thumb--poster img{object-fit:contain;object-position:50% 50%}
+body.pf-home .pf-row-body{
+  display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;padding:2px 4px 2px 0;
 }
-.pf-plan-list a{
-  display:inline-flex;align-items:center;gap:5px;
-  text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;
+body.pf-home .pf-row-tag{
+  font-size:11px;font-weight:700;line-height:1.4;letter-spacing:-.02em;
+  color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.pf-plan-list li.is-done{background:var(--white);border-style:solid;border-color:var(--line)}
-.pf-plan-list .pf-badge{font-size:9.5px;padding:1px 6px}
-.pf-plan-list .pf-badge--done{color:#fff;background:var(--navy);border-color:var(--navy)}
-.pf-plan-note{margin:8px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
+body.pf-home .pf-row-title{
+  font-size:16px;font-weight:800;line-height:1.38;letter-spacing:-.035em;
+  color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;
+}
+body.pf-home .pf-row-meta{
+  margin-top:2px;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:-.02em;
+  color:var(--ink-2);white-space:nowrap;
+}
 
-/* ----- 포트폴리오 게시판 ----- */
-.pf-board{margin:0 0 16px}
-.pf-board-head{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
-  margin:0 0 6px;padding:0 2px;
-}
-.pf-board-title{margin:0;font-size:17px;font-weight:800;letter-spacing:-.5px;color:var(--navy)}
-.pf-board-sub{margin:3px 0 0;font-size:11px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
-.pf-count{
-  flex:none;white-space:nowrap;font-size:11px;font-weight:700;color:var(--ink-2);
-  background:var(--white);border:1px solid var(--line);border-radius:999px;
-  padding:4px 9px;line-height:1.4;
-}
-/* 필터 칩 — 모바일(600px 미만)에서는 2열 균형 그리드로 깔끔하게 (칩 6개 = 3줄, 외톨이 줄바꿈 0)
-   600px 이상에서는 기존처럼 한 줄 flex-wrap */
-.pf-chips{padding:2px 1px 8px;margin:0}
-.pf-chip{
-  min-height:44px;display:inline-flex;align-items:center;padding:0 12px;
-  font-size:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;
-}
-@media (max-width:599px){
-  .pf-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:2px 0 8px}
-  .pf-chip{justify-content:center;min-width:0;padding:0 8px;letter-spacing:-.02em}
-}
-.pf-card{-webkit-tap-highlight-color:transparent}
-.pf-card-meta{
-  font-size:10.8px;color:var(--ink-3);line-height:1.45;letter-spacing:-.01em;
-  word-break:keep-all;
-}
-.pf-card .walk-card-cta{margin-top:6px}
-.pf-card[hidden]{display:none !important}
-.pf-empty{
+/* ----- 빈 목록 안내 ----- */
+body.pf-home .pf-empty{
   margin:8px 0 0;padding:18px 0;text-align:center;
   font-size:12.5px;color:var(--ink-3);
 }
 
-/* ----- 푸터 (목록) ----- */
-.pf-foot{
-  max-width:960px;margin:0 auto;
-  padding:14px 16px calc(26px + env(safe-area-inset-bottom));
+/* ----- 푸터 ----- */
+body.pf-home .pf-foot{
+  max-width:1120px;margin:0 auto;
+  padding:16px 16px calc(28px + env(safe-area-inset-bottom));
   border-top:1px solid var(--line);
 }
-.pf-foot-brand{
+body.pf-home .pf-foot-brand{
   margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:-.02em;
   color:var(--navy);line-height:1.55;word-break:keep-all;
 }
-.pf-foot-code{
-  display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1px;
-  color:var(--coral);background:var(--coral-soft);border-radius:5px;
-  padding:1px 5px;vertical-align:1px;
+body.pf-home .pf-foot-desc{
+  margin:0 0 8px;font-size:11.5px;line-height:1.65;color:var(--ink-2);word-break:keep-all;
 }
-.pf-foot-desc{margin:0 0 8px;font-size:11.5px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
-.pf-foot-copy{margin:0;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
+body.pf-home .pf-foot-copy{margin:0;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
+
+/* ----- PC (840px+) — 소개·칩 한 줄, 대표 글 2열 큰 카드, 피드 2열 ----- */
+@media (min-width:840px){
+  body.pf-home .pf-top-inner{height:64px;padding:0 32px}
+  body.pf-home .pf-brand img{width:34px;height:34px}
+  body.pf-home .pf-brand-text{font-size:20px}
+  body.pf-home .pf-top-code{font-size:12px;padding:7px 14px}
+  body.pf-home .pf-main{padding:20px 32px 16px}
+  body.pf-home .pf-head{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    margin:2px 0 18px;
+  }
+  body.pf-home .pf-intro{margin:0;flex:1;min-width:0;font-size:16px}
+  body.pf-home .pf-chips{
+    display:flex;flex:0 0 auto;flex-wrap:nowrap;gap:8px;margin:0;padding:0;
+  }
+  body.pf-home .pf-chip{min-height:34px;padding:0 14px;font-size:12.5px}
+  body.pf-home .pf-sec{margin:0 0 22px}
+  body.pf-home .pf-sec-head{margin:0 2px 12px}
+  body.pf-home .pf-sec-title{font-size:20px}
+  body.pf-home .pf-sec-sub{font-size:13px}
+  body.pf-home .pf-top2{gap:16px}
+  body.pf-home .pf-feat-media{aspect-ratio:16 / 10}
+  body.pf-home .pf-feat-body{gap:6px;padding:15px 18px 18px}
+  body.pf-home .pf-feat-badge{font-size:11px;padding:3px 8px}
+  body.pf-home .pf-feat-badge--deadline{font-size:12px;padding:3px 9px}
+  body.pf-home .pf-feat-title{font-size:20px;line-height:1.32}
+  body.pf-home .pf-feat-desc{display:block;font-size:13.5px}
+  body.pf-home .pf-feat-meta{font-size:12px;padding-top:4px}
+  body.pf-home .pf-series{margin:16px 0 22px;padding:12px 16px}
+  body.pf-home .pf-series-tx{font-size:13.5px}
+  body.pf-home .pf-feed{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+  }
+  body.pf-home .pf-row{gap:14px;padding:10px}
+  body.pf-home .pf-row-thumb{width:112px;height:124px}
+  body.pf-home .pf-row-tag{font-size:12.5px}
+  body.pf-home .pf-row-title{font-size:17px}
+  body.pf-home .pf-row-meta{font-size:13px}
+  body.pf-home .pf-foot{padding:20px 32px 34px}
+  body.pf-home .pf-foot-brand{font-size:14px}
+  body.pf-home .pf-foot-desc{font-size:12.5px}
+  body.pf-home .pf-foot-copy{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  body.pf-home .pf-feat,body.pf-home .pf-row{transition:none}
+}
 
 /* ----- 상세 페이지 (/portfolio/{n}/) — styles.css 의 .reader·.walk-article 재사용 ----- */
 body.reader-open{overflow:hidden}
@@ -254,30 +325,9 @@ a.reader-back{color:var(--navy)}
   color:var(--ink-3) !important;
 }
 
-/* ----- 태블릿·PC (600px+) ----- */
+
+/* ----- 상세 페이지(/portfolio/{n}/) 태블릿·PC (600px+) ----- */
 @media (min-width:600px){
-  .pf-top-inner{height:60px;padding:0 22px}
-  .pf-brand img{width:34px;height:34px}
-  .pf-brand-text{font-size:20px}
-  .pf-main{padding:18px 22px 12px}
-  .pf-hero{margin-bottom:16px}
-  .pf-hero-copy{padding:28px 28px 18px}
-  .pf-hero-title{font-size:32px}
-  .pf-hero-tags{margin-top:12px;gap:6px}
-  .pf-tag{font-size:11px;padding:5px 10px}
-  .pf-hero-lead{font-size:14.5px;max-width:620px;margin-top:12px}
-  .pf-hero-note{font-size:11px;margin-top:6px}
-  .pf-hero-art{height:132px;background-position:center 72%;background-size:cover}
-  .pf-plan{padding:18px 20px 16px;margin-bottom:16px}
-  .pf-plan-title{font-size:16.5px}
-  .pf-plan-lead{font-size:13.2px}
-  .pf-plan-list li{font-size:12.6px;padding:5px 6px 5px 10px}
-  .pf-plan-note{font-size:11px}
-  .pf-board-head{margin-bottom:8px}
-  .pf-board-title{font-size:18px}
-  .pf-board-sub{font-size:11.5px;margin-top:4px}
-  .pf-chip{padding:0 14px;font-size:12.5px}
-  .pf-card-meta{font-size:11.2px}
   .pf-fact dt{flex-basis:74px;font-size:12.5px}
   .pf-fact dd{font-size:14px}
   .pf-facts{padding:2px 18px}
@@ -286,11 +336,6 @@ a.reader-back{color:var(--navy)}
   .pf-shops span{font-size:12.5px}
   .walk-article .pf-h4{font-size:17px}
   .pf-callout p{font-size:15px !important}
-  .pf-foot{padding:18px 22px 30px}
-}
-@media (min-width:960px){
-  .pf-main{padding-top:22px}
-  .pf-hero-title{font-size:34px}
 }
 
 /* ===== 포트폴리오 3단계 (2026-12-22) — 6·7·8호 지킴이 개편 부품 ===== */
