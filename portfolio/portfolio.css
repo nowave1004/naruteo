@@ -5,6 +5,16 @@
    · 2026-12-22 묶음: 상단 소개(우리 동네 이야기) 교체 · 나루터 추천 피드(핫이슈/히트 배지) ·
      다른 소식 더보기 → #EFEADF 제보·요청 박스 순서. */
 
+/* ===== 2026-12-23 인앱 글꼴 배율 방어 (YouTube·카카오톡 인앱 브라우저) =====
+   · Android WebView/인앱 브라우저가 시스템 글꼴 배율·텍스트 자동 확대(text autosizing)를 걸어도
+     대문·상세 레이아웃이 밀려나지 않게 한다.
+   · html·body 에 text-size-adjust:100% 를 못박는다(자동 확대 차단).
+   · 이 파일의 글자 크기는 전부 px 고정이다 — 루트 배율에 곱해지는 rem/em 글자는 0개.
+   · 대문 카드·칩·배지·메타는 min-width:0 + 필요할 때만 줄바꿈하도록 해
+     글자가 1.3배로 커져도 카드 밖 넘침·잘림 없이 읽히게 한다. */
+html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
+
 body.pf-home{
   --pf-cream:#FAF6EC;
   --pf-strip:#EFEADF;
@@ -68,7 +78,7 @@ body.pf-home .pf-chips{
 body.pf-home .pf-chip{
   min-width:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
   padding:0 4px;font-size:12.5px;font-weight:700;letter-spacing:-.03em;line-height:1.2;
-  white-space:nowrap;border-radius:999px;
+  white-space:normal;word-break:keep-all;text-align:center;border-radius:999px;
   background:var(--white);border:1px solid #DCD6C7;color:var(--navy);
   cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
@@ -77,26 +87,26 @@ body.pf-home .pf-chip.is-active{background:var(--navy);border-color:var(--navy);
 /* ----- 섹션 머리 (나루터 추천 피드 / 다른 소식 더보기) ----- */
 body.pf-home .pf-sec{margin:0 0 18px}
 body.pf-home .pf-sec-head{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
-  margin:0 2px 10px;
+  display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;
+  margin:0 2px 10px;min-width:0;
 }
 body.pf-home .pf-sec-title{
   margin:0;font-size:18px;font-weight:800;line-height:1.3;letter-spacing:-.04em;
-  color:var(--navy);white-space:nowrap;
+  color:var(--navy);white-space:nowrap;min-width:0;
 }
 body.pf-home .pf-sec-sub{
   margin:0;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:-.02em;
-  color:var(--ink-2);text-align:right;white-space:nowrap;
+  color:var(--ink-2);text-align:right;white-space:nowrap;min-width:0;
 }
 
 /* ----- 추천 피드 — 360px부터 항상 2열 ----- */
 body.pf-home .pf-top2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 body.pf-home .pf-card{
-  display:block;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;
+  display:block;min-width:0;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;
 }
 body.pf-home .pf-card[hidden]{display:none !important}
 body.pf-home .pf-feat{
-  display:flex;flex-direction:column;overflow:hidden;
+  display:flex;flex-direction:column;min-width:0;overflow:hidden;
   background:var(--white);border:1px solid var(--line);border-radius:16px;
   box-shadow:0 1px 3px rgba(31,42,68,.05);
   transition:transform .15s ease,box-shadow .15s ease;
@@ -115,9 +125,10 @@ body.pf-home .pf-feat-body{
   flex:1;min-width:0;padding:10px 11px 12px;
 }
 body.pf-home .pf-feat-badge{
-  display:inline-flex;align-items:center;align-self:flex-start;max-width:100%;
+  display:inline-flex;align-items:center;align-self:flex-start;min-width:0;max-width:100%;
   font-size:10.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;
-  color:#fff;background:var(--navy);border-radius:6px;padding:3px 7px;white-space:nowrap;
+  color:#fff;background:var(--navy);border-radius:6px;padding:3px 7px;
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:left;
 }
 body.pf-home .pf-feat-badge--deadline{
   font-size:11px;color:var(--navy);background:var(--pf-cream);
@@ -127,7 +138,7 @@ body.pf-home .pf-feat-badge--deadline{
    · 사진(썸네일) 위를 가리지 않고 본문 배지 줄(pf-feat-badges) 맨 앞에 붙는다.
    · 핫이슈=점 코럴 #D06A5D 흰 글자 / 히트=황금 #E7C873 네이비 글자로 서로 구분. */
 body.pf-home .pf-feat-badges{
-  display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%;
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;max-width:100%;
 }
 body.pf-home .pf-badge-flag{
   display:inline-flex;align-items:center;flex:none;
@@ -142,16 +153,17 @@ body.pf-home .pf-badge-hit{
   color:var(--navy);background:#E7C873;border:1px solid #C4A05C;
 }
 body.pf-home .pf-feat-title{
-  margin:1px 0 0;font-size:15.5px;font-weight:800;line-height:1.36;letter-spacing:-.04em;
-  color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;
+  margin:1px 0 0;min-width:0;max-width:100%;font-size:15.5px;font-weight:800;line-height:1.36;letter-spacing:-.04em;
+  color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;
 }
 body.pf-home .pf-feat-desc{
   display:none;margin:0;font-size:12.5px;font-weight:500;line-height:1.55;
   letter-spacing:-.02em;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere;
 }
 body.pf-home .pf-feat-meta{
-  margin-top:auto;padding-top:2px;font-size:10px;font-weight:600;line-height:1.4;
-  letter-spacing:-.03em;color:var(--ink-2);white-space:nowrap;
+  margin-top:auto;padding-top:2px;min-width:0;max-width:100%;font-size:10px;font-weight:600;line-height:1.4;
+  letter-spacing:-.03em;color:var(--ink-2);
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
 }
 
 /* ----- #EFEADF 제보·요청 띠 (기존 시리즈 띠 틀 재활용 — 추천 피드 아래) ----- */
@@ -183,7 +195,7 @@ body.pf-home .pf-report-btn:active{transform:translateY(1px)}
 /* ----- 다른 소식 더보기 피드 (360px 1열 → PC 2열) ----- */
 body.pf-home .pf-feed{display:flex;flex-direction:column;gap:10px}
 body.pf-home .pf-row{
-  display:flex;align-items:center;gap:12px;width:100%;padding:8px;
+  display:flex;align-items:center;gap:12px;width:100%;min-width:0;padding:8px;
   background:var(--white);border:1px solid var(--line);border-radius:16px;
   box-shadow:0 1px 3px rgba(31,42,68,.04);
   transition:transform .15s ease,box-shadow .15s ease;
@@ -202,7 +214,7 @@ body.pf-home .pf-row-body{
   display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;padding:2px 4px 2px 0;
 }
 body.pf-home .pf-row-tag{
-  font-size:11px;font-weight:700;line-height:1.4;letter-spacing:-.02em;
+  min-width:0;max-width:100%;font-size:11px;font-weight:700;line-height:1.4;letter-spacing:-.02em;
   color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 body.pf-home .pf-row-title{
@@ -210,8 +222,8 @@ body.pf-home .pf-row-title{
   color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;
 }
 body.pf-home .pf-row-meta{
-  margin-top:2px;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:-.02em;
-  color:var(--ink-2);white-space:nowrap;
+  margin-top:2px;min-width:0;max-width:100%;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:-.02em;
+  color:var(--ink-2);white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
 }
 
 /* ----- 빈 목록 안내 ----- */
