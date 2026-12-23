@@ -9,8 +9,9 @@
      · 페이지 진입 조회가 실패하면 콘솔 에러 없이 localStorage 값으로 조용히 폴백.
      · 클릭 후 RPC 가 실패하면 숫자·선택 상태를 안전하게 원복하고 반응 바 아래 안내 문구로 조용히 알린다.
      · 같은 버튼에 요청이 진행 중일 때(inFlight)는 중복 클릭을 무시한다(연타 방지).
-   · 효과음: 기본 꺼짐. '효과음 켜기' 토글을 켠 기기에서만 선택 시 해당 WAV 1개 재생, 취소 시 무음.
-       · 토글 상태 저장 키: narutr:reaction:v2:sound
+   · 효과음: 기본 켜짐(수동 끄기 토글 유지). 저장된 값이 없으면 ON, '효과음 켜기' 토글을 끄면 '0' 저장으로 OFF 유지 · 켜면 '1' 저장.
+       · 선택 시 해당 WAV 1개 재생, 취소 시 무음. 모바일 자동재생 거부(play() reject)는 조용히 삼킨다.
+       · 토글 상태 저장 키: narutr:reaction:v2:sound (값 '0' = 꺼짐 · 그 밖/없음 = 켜짐)
        · 이전 소리는 pause() + currentTime = 0 으로 끊어 중첩 재생 방지.
    · 475ms 3D 전진+반동(쑤욱 확정안) / 해제 230ms / prefers-reduced-motion 존중. */
 (function () {
@@ -125,13 +126,11 @@
   };
 
   function getSoundPref() {
-    try { return localStorage.getItem(SOUND_KEY) === '1'; } catch (e) { return false; }
+    // 기본 켜짐: 저장된 값이 없거나 '1' 이면 ON, 명시적으로 끈 '0' 일 때만 OFF.
+    try { return localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) { return true; }
   }
   function setSoundPref(on) {
-    try {
-      if (on) localStorage.setItem(SOUND_KEY, '1');
-      else localStorage.removeItem(SOUND_KEY);
-    } catch (e) {}
+    try { localStorage.setItem(SOUND_KEY, on ? '1' : '0'); } catch (e) {}
   }
 
   var playing = null;
@@ -225,7 +224,7 @@
     var noteEl = bar.querySelector('.gb-note');
     var noteTimer = null;
 
-    // 효과음 토글: 기본 꺼짐 + 저장된 상태 복원
+    // 효과음 토글: 기본 켜짐 + 저장된 상태 복원(끄면 '0' 저장으로 꺼짐 유지)
     var soundOn = getSoundPref();
     if (soundInput) {
       soundInput.checked = soundOn;
