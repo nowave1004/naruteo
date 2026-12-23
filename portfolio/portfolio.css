@@ -113,8 +113,18 @@ body.pf-home .pf-feat{
 }
 body.pf-home .pf-feat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 body.pf-home .pf-feat-media{
-  display:block;width:100%;aspect-ratio:10 / 9;overflow:hidden;background:var(--pf-cream);
+  position:relative;display:block;width:100%;aspect-ratio:10 / 9;overflow:hidden;background:var(--pf-cream);
 }
+/* 6호 메인 카드 터치 유도 배지 — 사진 우하단 가장자리에 조용히 얹는 얇은 알약 */
+body.pf-home .pf-tap-cue{
+  position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;
+  padding:4px 9px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;
+  font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.01em;
+  box-shadow:0 3px 10px rgba(15,23,42,.22);pointer-events:none;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  word-break:keep-all;white-space:nowrap;
+}
+body.pf-home .pf-tap-cue-ico{display:block;flex:none;width:13px;height:13px}
 body.pf-home .pf-feat-media img{
   display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
 }
