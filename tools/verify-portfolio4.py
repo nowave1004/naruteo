@@ -10,7 +10,7 @@
 · 6·7·8호: 금지·제거 문자열 0 (배달 가방 · 편해요 · 아이가 가기 전 · 미확인이에요 · 세부 메뉴 미확인 ·
   현 메뉴 미확인 · 확인한 공식 출처 · 2026.12.21 · 운영 ‘X’ · 취약층 · 숨길 일 · 트리마제 · 미확인 · 정리해 보니 등)
 · 6호 ①: 지나다 궁금해서 들러 본 골목 + 무인 QR 3단계·사진 6장·한눈에 보기 7행 회귀
-· 7호 ③④⑤⑥⑦⑧⑨⑩: 새 콜아웃 헤더(챙겨 두면 좋을 것 먼저 알려 드립니다. / 마감 12/31 배지 1개 / 12월 31일까지입니다.)
+· 7호 ③④⑤⑥⑦⑧⑨⑩: 새 콜아웃 헤더(챙겨 두면 좋을 것 먼저 알려 드립니다. / 교체 안내 배지 1개 / 기존 카드 사용은 12/31 23:59까지입니다. …)
   + 육하원칙 6행 + details 4개(기본 닫힘) 클릭 열기/닫기 + 가게 30곳 + 출처 7개 + 새 엔딩
 · 8호 ⑪⑫⑬⑮: 새 제목·훅·리드·지역아동센터 7곳 명칭·2027년 1월 이후 운영 문구 + 한눈에 보기 6행·센터 7곳·출처 6개
 · /portfolio/: 카드 8장·8호 카드 제목 교체·칩 6종(전체8/산책2/쉼표1/나들이2/공공1/생활2)·카드 제목 잘림 0
@@ -40,7 +40,7 @@ BANNED = [
 ]
 ALL_TITLES = {
     '6': '문이 잠긴 줄 알았어요 — 평산동 이동노동자 간이쉼터',
-    '7': '희망양산 아동급식카드, 12월 31일 밤 11시 59분에 끝나요',
+    '7': '희망양산 아동급식카드, 새해 전에 재발급받으세요',
     '8': '아이는 최고의 방학, 부모님은 근심 걱정의 시간',
 }
 NEW8_FULL = '아이는 최고의 방학, 부모님은 근심 걱정의 시간 — 우리 아이 돌봄 정보 찾고 계신가요?'
@@ -150,8 +150,8 @@ def main():
     check(f'{MODE} 6호 walk-more: 8호 새 제목·7/8/1 링크', all(f'href="/portfolio/{n}/"' in wm6 for n in [7, 8, 1]) and '아이는 최고의 방학, 부모님은 근심 걱정의 시간' in wm6 and '방학에 아이 맡길 곳' not in wm6)
 
     h7 = htmls['/portfolio/7/']
-    check(f'{MODE} 7호 ③: 콜아웃 새 제목·부제', '챙겨 두면 좋을 것 먼저 알려 드립니다.' in h7 and '12월 31일까지입니다.' in h7 and '왜 12월 31일인가요?' not in h7)
-    check(f'{MODE} 7호 ④: 마감 배지 1곳만', h7.count('class="pf-deadline"') == 1 and '>마감 12/31<' in h7, h7.count('class="pf-deadline"'))
+    check(f'{MODE} 7호 ③: 콜아웃 새 제목·부제', '챙겨 두면 좋을 것 먼저 알려 드립니다.' in h7 and '기존 카드 사용은 12/31 23:59까지입니다.' in h7 and '왜 12월 31일인가요?' not in h7)
+    check(f'{MODE} 7호 ④: 교체 안내 배지 1곳만', h7.count('class="pf-deadline"') == 1 and '>교체 안내<' in h7, h7.count('class="pf-deadline"'))
     check(f'{MODE} 7호 ③: 육하원칙 6행', h7.count('pf-yukha-row') == 6 and all(f'<dt>{k}</dt>' in h7 for k in ['누가', '언제', '어디서', '무엇을', '왜', '어떻게']), h7.count('pf-yukha-row'))
     check(f'{MODE} 7호 ⑤: 보호자 시점 안내', '미리 가게에 한 번 전화로 확인해 두시면 헛걸음 없습니다' in h7 and '아이가 가기 전' not in h7)
     check(f'{MODE} 7호 ⑥: 선한영향력가게 안내 문구', all(s in h7 for s in ['이번 확인은 ‘선한영향력가게 가게찾기’로 검색했지만, 자발적 나눔 가게도 있을 수 있어 모든 가게 정보는 찾지 못하였답니다. 추후 참여 가게는', '에서 직접 알아보실 수 있게 준비해 드릴게요.']))
@@ -299,9 +299,9 @@ def main():
                               tf:ts.fontSize, tc:ts.color, lf:ls.fontSize, df:ds.fontSize, dright:Math.round(dr.right), dleft:Math.round(dr.left), inCall: dr.top>=cr.top-1 && dr.bottom<=cr.bottom+1 && dr.left>=cr.left-1 && dr.right<=cr.right+1,
                               leadLines: Math.round(lr.height / parseFloat(ls.lineHeight))};
                     }""")
-                    check(f'{tag}: 콜아웃 헤더·부제·배지 내용', call['txt'] == '챙겨 두면 좋을 것 먼저 알려 드립니다.' and call['lt'] == '마감 12/31 12월 31일까지입니다.' and call['dtxt'] == '마감 12/31' and call['dbadges'] == 1, call)
+                    check(f'{tag}: 콜아웃 헤더·부제·배지 내용', call['txt'] == '챙겨 두면 좋을 것 먼저 알려 드립니다.' and call['lt'].startswith('교체 안내 기존 카드 사용은 12/31 23:59까지입니다. 급식 지원 자체가 끝나는 것은 아니며, 12/25~27 연휴로 방문 재발급은 12/28~31 중 주소지 행정복지센터 업무시간을 확인해 방문하세요.') and call['dtxt'] == '교체 안내' and call['dbadges'] == 1, call)
                     check(f'{tag}: 콜아웃 배지 콜아웃 안·화면 안', call['inCall'] and call['dright'] <= w and call['dleft'] >= 0, call)
-                    check(f'{tag}: 콜아웃 타이포(라벨 11px 코랄·부제 17/18px)', call['tf'] == '11px' and call['tc'] == 'rgb(217, 78, 65)' and call['lf'] == ('17px' if w < 600 else '18px') and call['leadLines'] == 1, call)
+                    check(f'{tag}: 콜아웃 타이포(라벨 11px 코랄·부제 17/18px · 여러 줄)', call['tf'] == '11px' and call['tc'] == 'rgb(217, 78, 65)' and call['lf'] == ('17px' if w < 600 else '18px') and call['leadLines'] >= 2, call)
                     pg.evaluate("() => document.getElementById('readerScroll').scrollTop = 0")
                     pg.wait_for_timeout(150)
 

@@ -37,7 +37,7 @@ FEAT = {
     '6': dict(cat='public', badge='공공시설 · 1회', title='평산동 이동노동자 간이쉼터',
               desc='문이 잠긴 줄 알았던 24시간 무인 쉼터. 문밖 유리 너머로 확인한 내부와 QR 출입 방법까지 정리했어요.',
               meta='양산 평산 · 확인 12.21 현장', img='/assets/posts/shelter-pyeongsan-6/02-shelter-sign.jpg', fit='cover'),
-    '7': dict(cat='life', badge='12.31 마감', title='희망양산 급식카드 12.31 마감',
+    '7': dict(cat='life', badge='12.31 마감', title='희망양산 급식카드 재발급 안내',
               desc='하나카드 전용 IC카드로 재발급하는 기간과 선한영향력가게 3곳, 웅상권 식사 가맹점 참고 목록 30곳을 모았어요.',
               meta='양산 웅상 · 확인 12.21 공식', img='/assets/posts/mealcare-7/cover-mealcard.png', fit='contain'),
 }
