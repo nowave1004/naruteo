@@ -130,6 +130,35 @@ body.pf-home .pf-feat-media img{
 }
 /* 7호(급식카드) 표지는 세로 포스터 — 잘림 0: 통째로 담는다(contain + 크림 바탕) */
 body.pf-home .pf-feat-media--poster img{object-fit:contain;object-position:50% 50%}
+/* ----- 2026-12-24 추천 피드 v3 시그니처 프레임 (6호 핫이슈·7호 히트) — 수평선 바탕 + 사진/포스터
+   · 6호: card-horizon-boat.svg(나룻배) 위에 사진을 라운드·가장자리 페이드로 얹고, 터치 배지는 수평선 위로 올림
+   · 7호: card-horizon-raft.svg(뗏목) 위에 세로 포스터를 -3° 살짝 기울여 그림자와 함께
+   · href 한정 선택자라 다른 카드(1~5·8호)와 상세 페이지에는 영향 0. */
+body.pf-home .pf-feat[href="/portfolio/6/"] .pf-feat-media,
+body.pf-home .pf-feat[href="/portfolio/7/"] .pf-feat-media{
+  display:flex;align-items:center;justify-content:center;
+  padding:12px 8px calc(22% + 12px) 8px;box-sizing:border-box;overflow:hidden;
+  background-color:#FDFAF2;background-repeat:no-repeat;background-position:center bottom;background-size:100% auto;
+}
+body.pf-home .pf-feat[href="/portfolio/6/"] .pf-feat-media{background-image:url("/assets/card-horizon-boat.svg")}
+body.pf-home .pf-feat[href="/portfolio/7/"] .pf-feat-media{background-image:url("/assets/card-horizon-raft.svg")}
+body.pf-home .pf-feat[href="/portfolio/6/"] .pf-feat-media img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 52%;
+  border-radius:12px;
+  filter:saturate(0.84) contrast(0.93) sepia(0.08);
+  -webkit-mask-image:radial-gradient(ellipse 96% 94% at 50% 50%, #000 76%, transparent 100%);
+  mask-image:radial-gradient(ellipse 96% 94% at 50% 50%, #000 76%, transparent 100%);
+}
+body.pf-home .pf-feat[href="/portfolio/7/"] .pf-feat-media img{
+  width:auto;height:100%;max-width:96%;object-fit:contain;
+  border-radius:6px;transform:rotate(-3deg);
+  box-shadow:0 4px 10px rgba(31,42,68,.14);
+  filter:saturate(0.97);
+}
+body.pf-home .pf-feat[href="/portfolio/6/"] .pf-tap-cue{
+  bottom:calc(22% + 10px);right:8px;font-size:9px;padding:2.5px 6.5px;opacity:.94;
+}
+body.pf-home .pf-feat[href="/portfolio/6/"] .pf-tap-cue-ico{width:10px;height:10px}
 body.pf-home .pf-feat-body{
   display:flex;flex-direction:column;align-items:flex-start;gap:5px;
   flex:1;min-width:0;padding:10px 11px 12px;
