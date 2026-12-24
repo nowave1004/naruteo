@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""나·루터 7호 희망양산 아동급식카드 — 오해 방지 문구 수정 검증 (2026-12-24)
+"""나·루터 7호 희망양산 아동급식카드 — 오해 방지 문구 수정 + 배지·요약 박스 폴리싱 검증 (2026-12-24)
 
 사용:
   LD_LIBRARY_PATH=/workspace/tmp-libs/libs python3 tools/verify-meal7.py local
   LD_LIBRARY_PATH=/workspace/tmp-libs/libs python3 tools/verify-meal7.py live
 
-검증 항목
-· 4쪽(/portfolio/, 6/, 7/, 8/) HTTP 200 (live 는 ?v=20261224-meal7 포함) · 서빙 HTML == 로컬 파일 바이트
+검증 항목 (2차 폴리싱 — 복원점 safe-20261224-mealcard7-polish 대비)
+· 대문 7호 배지 '12.31 마감' → '교체 안내' (스타일 유지 · 360·130% 1줄)
+· 7호 요약 박스 리드: 첫 문장만 <strong> 17px/800, 뒤 안내 문장 .pf-yukha-lead-sub 14.5px/400/1.55
+· 4쪽(/portfolio/, 6/, 7/, 8/) HTTP 200 (live 는 ?v=20261224-meal7b 포함) · 서빙 HTML == 로컬 파일 바이트
 · 7호: title·og:title·twitter:title·JSON-LD headline·h1 = '희망양산 아동급식카드, 새해 전에 재발급받으세요'
   · 옛 제목('12월 31일 밤 11시 59분에 끝나요') 4쪽 0건
   · meta description·JSON-LD description: 기존 카드 사용만 12/31 23:59 종료(급식 지원 자체 종료 아님) ·
@@ -17,15 +19,16 @@
 · 대문: JSON-LD name 새 제목 · 7호 카드 aria-label '7호 생활정보 전문 읽기 — 희망양산 급식카드 재발급 안내'
   · .pf-feat-title '희망양산 급식카드 재발급 안내' · 옛 대문 제목 0건 · 배지 줄(히트·12.31 마감) 유지
 · 6·8호 하단 walk-more 7호 제목 새 제목
-· 표지 원본(cover-mealcard.svg/.png) safe-20261224-mealcard7 대비 바이트 동일 · 미변경
+· 표지 원본(cover-mealcard.svg/.png) safe 태그 대비 바이트 동일 · 미변경
 · 보호 구역(safe 태그 대비) 무변경: 본진 index.html·styles.css·robots·sitemap·walk/1~5·portfolio/1~5·
-  portfolio.css/js·golden-buttons.*·assets/posts/mealcare-7/*(notice-hankki.jpg 포함)
-· local diff == 승인된 변경뿐(index 3곳 · 7호 9곳 · 6·8호 각 1곳 · 검증 스크립트)
+  portfolio.js·golden-buttons.*·assets/posts/mealcare-7/*(notice-hankki.jpg 포함)
+· portfolio.css diff == 추가한 리드 폴리싱 블록뿐(기존 규칙 무변경)
+· local diff == 승인된 변경뿐(대문·7호·portfolio.css·검증 스크립트)
 · 360×800 DPR2 Playwright: 4쪽 콘솔/페이지 에러 0 · 4xx/5xx 0 · 가로 넘침 0 · 텍스트 넘침 0 · 이미지 로드
   · 7호 h1·요약 박스·육하원칙 6행·출처 링크 겹침/잘림 0 · 대문 7호 카드 제목 잘림 0
 · 130% 글꼴 확대(모든 요소 font-size ×1.3) 모사: 4쪽 가로 넘침 0 · 글자·카드 밖 넘침 0 · 잘림 0
-· 스크린샷: local → /workspace/tmp/meal7-verify/*.png · live → downloads/narutr-meal7-home-360.png
-  · downloads/narutr-meal7-post-360.png
+· 스크린샷: local → /workspace/tmp/meal7-verify/*.png · live → downloads/narutr-meal7b-home-360.png
+  · downloads/narutr-meal7b-callout-360.png · downloads/narutr-meal7b-post-360.png
 """
 import functools
 import hashlib
@@ -43,8 +46,11 @@ VERIFY_DIR = '/workspace/tmp/meal7-verify'
 PORT = 8896
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'local'
 BASE = f'http://127.0.0.1:{PORT}' if MODE == 'local' else 'https://narouter.kr'
-Q = '20261224-meal7'
-SAFE_TAG = 'safe-20261224-mealcard7'
+Q = '20261224-meal7b'
+SAFE_TAG = 'safe-20261224-mealcard7-polish'
+CSS_OLD_HOME = '/portfolio/portfolio.css?v=20261223-tapcue'
+CSS_OLD_7 = '/portfolio/portfolio.css?v=20261223-fontdef'
+CSS_NEW = '/portfolio/portfolio.css?v=20261224-meal7b'
 
 OLD_TITLE = '희망양산 아동급식카드, 12월 31일 밤 11시 59분에 끝나요'
 NEW_TITLE = '희망양산 아동급식카드, 새해 전에 재발급받으세요'
@@ -52,9 +58,23 @@ OLD_DESC = '기존 희망양산 아동급식카드는 2026년 12월 31일 23:59 
 NEW_DESC = '기존 카드 사용만 2026년 12월 31일 23:59 종료(급식 지원 자체 종료 아님). 2027년 1월 1일부터 하나카드 아동급식 전용 IC카드로 개편. 12/25~27 연휴로 재발급은 12/28~31 중 주소지 행정복지센터 업무시간을 확인해 방문하세요. 재발급 방법, 웅상권 선한영향력가게 3곳, 덕계·평산·서창·소주 식사 가맹점 후보 30곳을 2026.12.21 확인 기준으로 정리했습니다. · 나·루터(나루TR) 공개 포트폴리오'
 OLD_ALT = '7호 생활정보 — 희망양산 아동급식카드, 12월 31일 23시 59분 사용 종료, 2027년 1월 1일부터 하나카드 아동급식 전용 IC카드'
 NEW_ALT = '7호 생활정보 — 희망양산 아동급식카드, 새해 전에 재발급받으세요 (기존 카드 사용은 2026년 12월 31일 23시 59분까지, 2027년 1월 1일부터 하나카드 아동급식 전용 IC카드)'
-OLD_LEAD = '<p class="pf-yukha-lead"><span class="pf-deadline">마감 12/31</span> 12월 31일까지입니다.</p>'
-NEW_LEAD = '<p class="pf-yukha-lead"><span class="pf-deadline">교체 안내</span> 기존 카드 사용은 12/31 23:59까지입니다. 급식 지원 자체가 끝나는 것은 아니며, 12/25~27 연휴로 방문 재발급은 12/28~31 중 주소지 행정복지센터 업무시간을 확인해 방문하세요.</p>'
+KEY_SENTENCE = '기존 카드 사용은 12/31 23:59까지입니다.'
+SUB_SENTENCE = '급식 지원 자체가 끝나는 것은 아니며, 12/25~27 연휴로 방문 재발급은 12/28~31 중 주소지 행정복지센터 업무시간을 확인해 방문하세요.'
+OLD_LEAD = '<p class="pf-yukha-lead"><span class="pf-deadline">교체 안내</span> 기존 카드 사용은 12/31 23:59까지입니다. 급식 지원 자체가 끝나는 것은 아니며, 12/25~27 연휴로 방문 재발급은 12/28~31 중 주소지 행정복지센터 업무시간을 확인해 방문하세요.</p>'
+NEW_LEAD = '<p class="pf-yukha-lead"><span class="pf-deadline">교체 안내</span> <strong>기존 카드 사용은 12/31 23:59까지입니다.</strong> <span class="pf-yukha-lead-sub">급식 지원 자체가 끝나는 것은 아니며, 12/25~27 연휴로 방문 재발급은 12/28~31 중 주소지 행정복지센터 업무시간을 확인해 방문하세요.</span></p>'
 LEAD_TEXT = '교체 안내 기존 카드 사용은 12/31 23:59까지입니다. 급식 지원 자체가 끝나는 것은 아니며, 12/25~27 연휴로 방문 재발급은 12/28~31 중 주소지 행정복지센터 업무시간을 확인해 방문하세요.'
+OLD_BADGE_POLISH = '<span class="pf-feat-badge pf-feat-badge--deadline">12.31 마감</span>'
+NEW_BADGE_POLISH = '<span class="pf-feat-badge pf-feat-badge--deadline">교체 안내</span>'
+CSS_ANCHOR = '.pf-deadline{\n  display:inline-flex;'
+CSS_ADDED = '''/* 2026-12-24 폴리싱 — 리드 첫 문장(기존 17px bold)만 강조, 뒤 안내 문장은 보통 굵기·작은 크기로 분리 */
+.pf-callout .pf-yukha-lead strong{font-weight:800}
+.pf-callout .pf-yukha-lead-sub{
+  flex:1 1 100%;min-width:0;margin-top:1px;
+  font-size:14.5px;font-weight:400;
+  line-height:1.55;letter-spacing:-.01em;
+  color:var(--navy);
+}
+'''
 OLD_WHEN = '<div class="pf-yukha-row"><dt>언제</dt><dd>2026년 12월 31일 23시 59분까지</dd></div>'
 NEW_WHEN = '<div class="pf-yukha-row"><dt>언제</dt><dd>기존 카드 사용 2026년 12월 31일 23시 59분까지 / 방문 재발급은 12/28~31 평일 업무시간</dd></div>'
 WHEN_TEXT = '기존 카드 사용 2026년 12월 31일 23시 59분까지 / 방문 재발급은 12/28~31 평일 업무시간'
@@ -72,16 +92,16 @@ PROTECTED_FILES = ['index.html', 'styles.css', 'robots.txt', 'sitemap.xml',
                    'walk/4/index.html', 'walk/5/index.html',
                    'portfolio/1/index.html', 'portfolio/2/index.html', 'portfolio/3/index.html',
                    'portfolio/4/index.html', 'portfolio/5/index.html',
-                   'portfolio/portfolio.css', 'portfolio/portfolio.js',
+                   'portfolio/portfolio.js',
                    'portfolio/golden-buttons.css', 'portfolio/golden-buttons.js',
                    'assets/posts/mealcare-7/cover-mealcard.svg', 'assets/posts/mealcare-7/cover-mealcard.png',
                    'assets/posts/mealcare-7/notice-hankki.jpg']
-ALLOWED_CHANGED = {'portfolio/index.html', 'portfolio/6/index.html', 'portfolio/7/index.html',
-                   'portfolio/8/index.html', 'tools/verify-portfolio4.py', 'tools/verify-door.py',
+ALLOWED_CHANGED = {'portfolio/index.html', 'portfolio/7/index.html', 'portfolio/portfolio.css',
                    'tools/verify-meal7.py'}
 
-SHOT_HOME = os.path.join(OUT, 'narutr-meal7-home-360.png')
-SHOT_POST = os.path.join(OUT, 'narutr-meal7-post-360.png')
+SHOT_HOME = os.path.join(OUT, 'narutr-meal7b-home-360.png')
+SHOT_POST = os.path.join(OUT, 'narutr-meal7b-post-360.png')
+SHOT_CALLOUT = os.path.join(OUT, 'narutr-meal7b-callout-360.png')
 
 results = []
 
@@ -152,7 +172,7 @@ SCALE_JS = """(factor) => {
     const cs = getComputedStyle(el);
     base.push(parseFloat(cs.fontSize));
   }
-  els.forEach((el, i) => { el.style.fontSize = (base[i] * factor).toFixed(2) + 'px'; });
+  els.forEach((el, i) => { el.style.setProperty('font-size', (base[i] * factor).toFixed(2) + 'px', 'important'); });
   return els.length;
 }"""
 
@@ -192,10 +212,25 @@ CARD7_JS = """() => {
   const tr = t.getBoundingClientRect();
   const badges = c.querySelector('.pf-feat-badges');
   const aria = c.getAttribute('aria-label');
+  const dl = c.querySelector('.pf-feat-badge--deadline');
+  const dlcs = dl ? getComputedStyle(dl) : null;
+  const dlr = dl ? dl.getBoundingClientRect() : null;
+  const hit = c.querySelector('.pf-badge-flag');
+  const hitr = hit ? hit.getBoundingClientRect() : null;
+  const dlLh = dlcs ? parseFloat(dlcs.lineHeight) : null;
   return {
     aria, title: t.textContent.trim(), titleH: Math.round(tr.height), titleW: Math.round(tr.width),
     titleClipped: t.scrollHeight > t.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1,
     badgeText: badges ? badges.textContent.replace(/\\s+/g, ' ').trim() : null,
+    badge: dl ? dl.textContent.trim() : null,
+    badgeFs: dlcs ? dlcs.fontSize : null, badgeFw: dlcs ? dlcs.fontWeight : null,
+    badgeBorder: dlcs ? dlcs.borderTopWidth + ' ' + dlcs.borderTopColor : null,
+    badgeH: dlr ? Math.round(dlr.height) : null, badgeLh: dlLh,
+    badgeOneLine: dlr && dlcs ? dlr.height < dlLh * 1.5 : false,
+    badgeInsideCard: dlr ? (dlr.left >= tr.left - 1 && dlr.right <= c.getBoundingClientRect().right + 1) : false,
+    hitAndBadgeSameRow: dlr && hitr ? Math.abs(dlr.top - hitr.top) < 6 : false,
+    deadlineCount: document.querySelectorAll('.pf-feat-badge--deadline').length,
+    oldDeadline: document.body.textContent.includes('12.31 마감'),
     insideCard: (() => { const cr = c.getBoundingClientRect(); return tr.left >= cr.left - 1 && tr.right <= cr.right + 1; })(),
   };
 }"""
@@ -217,10 +252,24 @@ POST7_JS = """() => {
   const hb = h1 ? h1.getBoundingClientRect() : null;
   const sb = sub ? sub.getBoundingClientRect() : null;
   const lb = lead ? lead.getBoundingClientRect() : null;
+  const key = lead ? lead.querySelector('strong') : null;
+  const subx = lead ? lead.querySelector('.pf-yukha-lead-sub') : null;
+  const kcs = key ? getComputedStyle(key) : null;
+  const scs = subx ? getComputedStyle(subx) : null;
+  const kb = key ? key.getBoundingClientRect() : null;
+  const sxb = subx ? subx.getBoundingClientRect() : null;
   return {
     h1: h1 ? h1.textContent : null, sub: sub ? sub.textContent : null,
     lead: lead ? lead.textContent : null, deadline: deadline ? deadline.textContent : null,
     deadlineCount: document.querySelectorAll('.pf-deadline').length,
+    keyText: key ? key.textContent : null, keyFs: kcs ? kcs.fontSize : null, keyFw: kcs ? kcs.fontWeight : null,
+    keyInsideCall: insideCall(key),
+    subText: subx ? subx.textContent : null, subFs: scs ? scs.fontSize : null, subFw: scs ? scs.fontWeight : null,
+    subLhRatio: scs ? +(parseFloat(scs.lineHeight) / parseFloat(scs.fontSize)).toFixed(3) : null,
+    subInsideCall: insideCall(subx), subBelowKey: (kb && sxb) ? sxb.top >= kb.bottom - 1 : false,
+    subAboveList: sxb && rows.length ? sxb.bottom <= rows[0].getBoundingClientRect().top + 1 : false,
+    keyLines: kb && kcs ? +(kb.height / parseFloat(kcs.lineHeight)).toFixed(2) : null,
+    subLines: sxb && scs ? +(sxb.height / parseFloat(scs.lineHeight)).toFixed(2) : null,
     when: when ? when.querySelector('dd').textContent : null,
     rowCount: rows.length,
     leadInsideCall: insideCall(lead), deadlineInsideCall: insideCall(deadline),
@@ -281,22 +330,22 @@ def main():
     safe = {p: git_show(p.lstrip('/') + 'index.html').decode('utf-8') for p in PAGES}
 
     exp7 = safe['/portfolio/7/']
-    exp7 = exp7.replace(OLD_TITLE, NEW_TITLE)
-    exp7 = exp7.replace(OLD_DESC, NEW_DESC)
-    exp7 = exp7.replace(OLD_ALT, NEW_ALT)
     exp7 = exp7.replace(OLD_LEAD, NEW_LEAD)
-    exp7 = exp7.replace(OLD_WHEN, NEW_WHEN)
-    check('local 7호 diff == 승인된 수정(제목 5곳·설명 2곳·og:image:alt·요약 박스·언제 행)뿐', exp7 == local['/portfolio/7/'])
+    exp7 = exp7.replace(CSS_OLD_7, CSS_NEW)
+    check('local 7호 diff == 승인된 폴리싱(요약 박스 리드 분리 · CSS 버전)뿐', exp7 == local['/portfolio/7/'])
 
     exph = safe['/portfolio/']
-    exph = exph.replace(f'"name": "{OLD_TITLE}"', f'"name": "{NEW_TITLE}"')
-    exph = exph.replace(OLD_ARIA, NEW_ARIA)
-    exph = exph.replace(OLD_FEAT, NEW_FEAT)
-    check('local 대문 diff == 승인된 수정(JSON-LD name·aria-label·카드 제목)뿐', exph == local['/portfolio/'])
+    exph = exph.replace(OLD_BADGE_POLISH, NEW_BADGE_POLISH)
+    exph = exph.replace(CSS_OLD_HOME, CSS_NEW)
+    check('local 대문 diff == 승인된 폴리싱(배지 교체 안내 · CSS 버전)뿐', exph == local['/portfolio/'])
 
     for n in ['6', '8']:
-        expn = safe[f'/portfolio/{n}/'].replace(OLD_WALK_MORE, NEW_WALK_MORE)
-        check(f'local {n}호 diff == 승인된 수정(walk-more 7호 제목)뿐', expn == local[f'/portfolio/{n}/'])
+        check(f'local {n}호 무변경', safe[f'/portfolio/{n}/'] == local[f'/portfolio/{n}/'])
+
+    css_now = open(os.path.join(ROOT, 'portfolio/portfolio.css'), encoding='utf-8').read()
+    css_safe = git_show('portfolio/portfolio.css').decode('utf-8')
+    check('local portfolio.css diff == 추가한 리드 폴리싱 블록뿐(기존 규칙 무변경)',
+          css_safe.replace(CSS_ANCHOR, CSS_ADDED + CSS_ANCHOR, 1) == css_now)
 
     for rel in PROTECTED_FILES:
         base = git_show(rel)
@@ -307,7 +356,8 @@ def main():
         changed = subprocess.run(['git', '-C', ROOT, 'diff', '--name-only', SAFE_TAG], capture_output=True, text=True).stdout.split()
         status = subprocess.run(['git', '-C', ROOT, 'status', '--porcelain'], capture_output=True, text=True).stdout.splitlines()
         untracked = [l[3:] for l in status if l.startswith('?? ')]
-        check('local 변경 파일 범위 = 승인 4쪽 + 검증 스크립트', set(changed) | set(untracked) <= ALLOWED_CHANGED, sorted(set(changed) | set(untracked)))
+        check('local 변경 파일 범위 = 승인 3파일 + 검증 스크립트', set(changed) | set(untracked) <= ALLOWED_CHANGED, sorted(set(changed) | set(untracked)))
+        check('local 변경 파일 핵심 4개 포함', {'portfolio/index.html', 'portfolio/7/index.html', 'portfolio/portfolio.css', 'tools/verify-meal7.py'} <= set(changed) | set(untracked), sorted(set(changed) | set(untracked)))
         imgs = subprocess.run(['git', '-C', ROOT, 'diff', '--name-only', SAFE_TAG, '--', 'assets'], capture_output=True, text=True).stdout.strip()
         check('local assets/ 무변경(표지 SVG·PNG 포함)', imgs == '', imgs)
 
@@ -334,8 +384,12 @@ def main():
         check(f'{MODE} 7호 설명에 핵심 4구(기존 카드 사용만·급식 지원 자체 종료 아님·12/25~27·12/28~31)',
               all(s in NEW_DESC and s in head7 for s in ['기존 카드 사용만 2026년 12월 31일 23:59 종료(급식 지원 자체 종료 아님)', '12/25~27 연휴', '12/28~31 중 주소지 행정복지센터 업무시간을 확인해 방문']))
         check(f'{MODE} 7호 og:image:alt 새 문구', f'<meta property="og:image:alt" content="{NEW_ALT}">' in head7)
-        check(f'{MODE} 7호 요약 박스 배지 교체 안내 · 승인 문구 원문', NEW_LEAD in h7)
+        check(f'{MODE} 7호 요약 박스 리드 — 첫 문장 strong · 뒤 안내 .pf-yukha-lead-sub', NEW_LEAD in h7)
+        check(f'{MODE} 7호 요약 박스 옛 한덩어리 리드 0건', OLD_LEAD not in h7)
+        check(f'{MODE} 7호 리드 첫 문장 강조 원문', f'<strong>{KEY_SENTENCE}</strong>' in h7)
+        check(f'{MODE} 7호 리드 뒤 안내 보통 문장 원문', f'<span class="pf-yukha-lead-sub">{SUB_SENTENCE}</span>' in h7)
         check(f'{MODE} 7호 요약 박스 .pf-deadline 1개', h7.count('class="pf-deadline"') == 1 and h7.count('>교체 안내</span>') == 1, h7.count('class="pf-deadline"'))
+        check(f'{MODE} 7호 CSS 링크 {CSS_NEW}', CSS_NEW in h7)
         check(f'{MODE} 7호 언제 행 정리 문구', NEW_WHEN in h7)
         check(f'{MODE} 7호 옛 마감 문구 0건', '>마감 12/31<' not in h7 and '12월 31일까지입니다.' not in h7)
         src7 = h7.split('class="pf-sources"')[1].split('</div>')[0]
@@ -350,7 +404,14 @@ def main():
         check(f'{MODE} 대문 7호 카드 aria-label', NEW_ARIA in hi)
         check(f'{MODE} 대문 7호 카드 .pf-feat-title', NEW_FEAT in hi)
         check(f'{MODE} 대문 7호 옛 카드 제목 0건', '급식카드 12.31 마감' not in hi)
-        check(f'{MODE} 대문 7호 배지 줄 유지(히트 · 12.31 마감)', '>히트</span>' in hi and '>12.31 마감</span>' in hi)
+        check(f'{MODE} 대문 7호 배지 교체 안내 · 히트 유지', NEW_BADGE_POLISH in hi and '>히트</span>' in hi)
+        check(f'{MODE} 대문 옛 배지 12.31 마감 0건', OLD_BADGE_POLISH not in hi and '12.31 마감' not in hi and hi.count('pf-feat-badge--deadline') == 1)
+        check(f'{MODE} 대문 CSS 링크 {CSS_NEW}', CSS_NEW in hi)
+
+        stc, css_live = fetch(BASE + '/portfolio/portfolio.css?v=' + Q if MODE == 'live' else BASE + '/portfolio/portfolio.css')
+        check(f'{MODE} HTTP {stc} portfolio.css · 리드 폴리싱 규칙 내려옴',
+              stc == 200 and '.pf-callout .pf-yukha-lead-sub{' in css_live and 'font-size:14.5px;font-weight:400;' in css_live
+              and 'line-height:1.55' in css_live and '.pf-callout .pf-yukha-lead strong{font-weight:800}' in css_live)
 
         for n in ['6', '8']:
             hn = htmls[f'/portfolio/{n}/']
@@ -391,13 +452,19 @@ def main():
                     c7 = pg.evaluate(CARD7_JS)
                     check(f'{tag}: 7호 카드 제목·aria-label 새 문구',
                           c7 and c7['title'] == '희망양산 급식카드 재발급 안내' and c7['aria'] == '7호 생활정보 전문 읽기 — 희망양산 급식카드 재발급 안내', c7)
-                    check(f'{tag}: 7호 카드 제목 잘림 0 · 카드 안 · 배지 줄 유지',
-                          c7 and not c7['titleClipped'] and c7['insideCard'] and c7['titleH'] > 0 and '히트' in (c7['badgeText'] or '') and '12.31 마감' in (c7['badgeText'] or ''), c7)
+                    check(f'{tag}: 7호 카드 제목 잘림 0 · 카드 안 · 배지 줄 유지(히트 · 교체 안내)',
+                          c7 and not c7['titleClipped'] and c7['insideCard'] and c7['titleH'] > 0 and '히트' in (c7['badgeText'] or '') and '교체 안내' in (c7['badgeText'] or '') and '12.31 마감' not in (c7['badgeText'] or ''), c7['badgeText'] if c7 else None)
+                    check(f'{tag}: 7호 카드 배지 = 교체 안내 1개 · 1줄 · 카드 안(히트와 같은 줄)',
+                          c7 and c7['badge'] == '교체 안내' and c7['deadlineCount'] == 1 and c7['badgeOneLine'] and c7['badgeInsideCard'] and c7['hitAndBadgeSameRow'],
+                          {k: c7[k] for k in ('badge', 'badgeH', 'badgeLh', 'badgeFs', 'badgeFw', 'deadlineCount')} if c7 else None)
+                    check(f'{tag}: 7호 카드 배지 스타일 유지(--deadline 11px/800)',
+                          c7 and c7['badgeFs'] == '11px' and c7['badgeFw'] == '800', (c7['badgeFs'], c7['badgeFw']) if c7 else None)
+                    check(f'{tag}: 대문 12.31 마감 문구 0건', c7 and c7['oldDeadline'] is False)
                     check(f'{tag}: 대문 7호 카드 제목 1줄 또는 2줄 이내(과도한 줄바꿈 0)', c7 and c7['titleH'] <= 56, c7['titleH'] if c7 else None)
 
                     pg.evaluate("() => { const c=document.querySelector('.pf-card.pf-feat[href=\"/portfolio/7/\"]'); c.scrollIntoView({block:'center'}); }")
                     pg.wait_for_timeout(400)
-                    shot = SHOT_HOME if MODE == 'live' else os.path.join(VERIFY_DIR, 'meal7-home-360.png')
+                    shot = SHOT_HOME if MODE == 'live' else os.path.join(VERIFY_DIR, 'meal7b-home-360.png')
                     pg.screenshot(path=shot)
                     check(f'{tag}: 홈 스크린샷 저장', os.path.isfile(shot) and os.path.getsize(shot) > 10000, shot)
                     pg.evaluate("() => window.scrollTo(0, 0)")
@@ -411,16 +478,25 @@ def main():
                     check(f'{tag}: 육하원칙 6행', info['rowCount'] == 6, info['rowCount'])
                     check(f'{tag}: h1 → 요약 박스 → 문구 → 6행 순서(겹침 0)', info['h1AboveCall'] and info['h1AboveLead'] and info['leadAboveList'], {k: info[k] for k in ('h1AboveCall', 'h1AboveLead', 'leadAboveList')})
                     check(f'{tag}: 요약 문구·배지·6행 모두 콜아웃 안', info['leadInsideCall'] and info['deadlineInsideCall'] and info['rowsInsideCall'] and info['deadlineOneLine'])
-                    check(f'{tag}: 요약 문구 여러 줄(1~8줄) · 통째로 표시', 2 <= info['leadLines'] <= 8, info['leadLines'])
+                    check(f'{tag}: 요약 문구 여러 줄(1~10줄) · 통째로 표시', 2 <= info['leadLines'] <= 10, info['leadLines'])
+                    check(f'{tag}: 리드 첫 문장 strong 17px/800 · 안내 문장 14.5px/400/1.55',
+                          info['keyText'] == KEY_SENTENCE and info['subText'] == SUB_SENTENCE
+                          and info['keyFs'] == '17px' and info['keyFw'] == '800'
+                          and info['subFs'] == '14.5px' and info['subFw'] == '400' and info['subLhRatio'] == 1.55,
+                          {k: info[k] for k in ('keyFs', 'keyFw', 'subFs', 'subFw', 'subLhRatio')})
+                    check(f'{tag}: 리드 안내 문장은 첫 문장 아래 별도 줄 · 콜아웃 안 · 6행 위(겹침 0)',
+                          info['subBelowKey'] and info['keyInsideCall'] and info['subInsideCall'] and info['subAboveList'],
+                          {k: info[k] for k in ('subBelowKey', 'keyInsideCall', 'subInsideCall', 'subAboveList')})
+                    check(f'{tag}: 리드 첫 문장 1~2줄 · 안내 문장 2~6줄', info['keyLines'] is not None and 1 <= info['keyLines'] <= 2.1 and 2 <= info['subLines'] <= 6, (info['keyLines'], info['subLines']))
                     check(f'{tag}: 출처 7개 · 양산시 공식 링크 2곳', info['srcCount'] == 7 and info['officialInCall'] and info['officialInSources'])
                     check(f'{tag}: 옛 마감 배지 문구 0건', info['oldBadge'] is False)
 
-                    shot = SHOT_POST if MODE == 'live' else os.path.join(VERIFY_DIR, 'meal7-post-360.png')
+                    shot = SHOT_POST if MODE == 'live' else os.path.join(VERIFY_DIR, 'meal7b-post-360.png')
                     pg.screenshot(path=shot)
                     check(f'{tag}: 포스트 스크린샷 저장', os.path.isfile(shot) and os.path.getsize(shot) > 10000, shot)
                     pg.evaluate("() => document.querySelector('.pf-yukha').scrollIntoView({block:'start'})")
                     pg.wait_for_timeout(350)
-                    shot_c = os.path.join(VERIFY_DIR if MODE == 'local' else OUT, 'narutr-meal7-callout-360.png')
+                    shot_c = SHOT_CALLOUT if MODE == 'live' else os.path.join(VERIFY_DIR, 'narutr-meal7b-callout-360.png')
                     pg.screenshot(path=shot_c)
                     check(f'{tag}: 요약 박스 스크린샷 저장', os.path.isfile(shot_c) and os.path.getsize(shot_c) > 10000, shot_c)
                 ctx.close()
@@ -444,22 +520,27 @@ def main():
                 check(f'{tag}: 글자 잘림 0', len(zo['clipped']) == 0, str(zo['clipped'][:4]))
                 check(f'{tag}: 콘솔/페이지 에러 0', not logs['console'] and not logs['pageerror'], logs)
                 if path == '/portfolio/7/':
-                    chk = pg.evaluate("""() => { const l=document.querySelector('.pf-yukha-lead'); const c=document.querySelector('.pf-yukha'); const lr=l.getBoundingClientRect(), cr=c.getBoundingClientRect(); return {inside: lr.left>=cr.left-1 && lr.right<=cr.right+1 && lr.bottom<=cr.bottom+1, text: l.textContent}; }""")
-                    check(f'{tag}: 요약 문구 130%에서도 콜아웃 안', chk['inside'] and chk['text'] == LEAD_TEXT, chk.get('inside'))
+                    chk = pg.evaluate("""() => { const l=document.querySelector('.pf-yukha-lead'); const c=document.querySelector('.pf-yukha'); const k=l.querySelector('strong'); const s=l.querySelector('.pf-yukha-lead-sub'); const r=e=>e.getBoundingClientRect(); const lr=r(l), cr=r(c); const inside=e=>{const b=r(e);return b.left>=cr.left-1&&b.right<=cr.right+1&&b.bottom<=cr.bottom+1;}; const kcs=getComputedStyle(k), scs=getComputedStyle(s); return {inside: lr.left>=cr.left-1 && lr.right<=cr.right+1 && lr.bottom<=cr.bottom+1 && inside(k) && inside(s), below: r(s).top>=r(k).bottom-1, kfs:kcs.fontSize, kfw:kcs.fontWeight, sfs:scs.fontSize, sfw:scs.fontWeight, slh:+(parseFloat(scs.lineHeight)/parseFloat(scs.fontSize)).toFixed(3), text: l.textContent}; }""")
+                    check(f'{tag}: 요약 문구·첫 문장·안내 문장 130%에서도 콜아웃 안', chk['inside'] and chk['text'] == LEAD_TEXT, chk.get('inside'))
+                    check(f'{tag}: 리드 순서(첫 문장 아래 안내 문장) 유지', chk['below'] is True)
+                    check(f'{tag}: 130%에서 첫 문장 굵게(800) · 안내 문장 보통(400) · 행간 1.55 유지', chk['kfw'] == '800' and chk['sfw'] == '400' and chk['slh'] == 1.55, {k: chk[k] for k in ('kfs', 'kfw', 'sfs', 'sfw', 'slh')})
                     pg.evaluate("() => document.querySelector('.pf-yukha').scrollIntoView({block:'start'})")
                     pg.wait_for_timeout(250)
                     if MODE == 'local':
-                        pg.screenshot(path=os.path.join(VERIFY_DIR, 'meal7-zoom130-callout-360.png'))
+                        pg.screenshot(path=os.path.join(VERIFY_DIR, 'meal7b-zoom130-callout-360.png'))
                 if path == '/portfolio/':
+                    c7z = pg.evaluate(CARD7_JS)
+                    check(f'{tag}: 대문 7호 배지 130%에서도 교체 안내 1줄 · 카드 안', c7z and c7z['badge'] == '교체 안내' and c7z['badgeOneLine'] and c7z['badgeInsideCard'], {k: c7z[k] for k in ('badge', 'badgeH', 'badgeLh', 'badgeFs', 'hitAndBadgeSameRow')} if c7z else None)
                     if MODE == 'local':
                         pg.evaluate("() => { const c=document.querySelector('.pf-card.pf-feat[href=\"/portfolio/7/\"]'); c.scrollIntoView({block:'center'}); }")
                         pg.wait_for_timeout(250)
-                        pg.screenshot(path=os.path.join(VERIFY_DIR, 'meal7-zoom130-home-360.png'))
+                        pg.screenshot(path=os.path.join(VERIFY_DIR, 'meal7b-zoom130-home-360.png'))
                 ctx.close()
             b.close()
 
         if MODE == 'live':
             check('live 홈 스크린샷 파일 존재', os.path.isfile(SHOT_HOME) and os.path.getsize(SHOT_HOME) > 10000, SHOT_HOME)
+            check('live 요약 박스 스크린샷 파일 존재', os.path.isfile(SHOT_CALLOUT) and os.path.getsize(SHOT_CALLOUT) > 10000, SHOT_CALLOUT)
             check('live 포스트 스크린샷 파일 존재', os.path.isfile(SHOT_POST) and os.path.getsize(SHOT_POST) > 10000, SHOT_POST)
     finally:
         if srv:
