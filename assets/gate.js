@@ -50,6 +50,7 @@
           '<p class="nr-gate-msg" id="nrGateMsg" role="alert" aria-live="assertive"></p>' +
           '<button type="submit" class="nr-gate-btn" id="nrGateBtn">입장하기</button>' +
         '</form>' +
+        '<a class="nr-gate-preview" href="/portfolio/">나루터 미리보기 바로가기 <span class="nr-gate-preview-arrow" aria-hidden="true">→</span></a>' +
       '</div>' +
       '<p class="nr-gate-foot">NA+ROUTER · narouter.kr</p>' +
     '</div>';
