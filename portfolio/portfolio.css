@@ -691,3 +691,167 @@ a.reader-back{color:var(--navy)}
   .pf-photo-link img{transition:none}
   .pf-photo-link:active img{transform:none}
 }
+
+/* ===== 2026-12-27 업뎃 소식 배너(대문 전용) + /portfolio/extra/ 알쓸신잡 예고 페이지 =====
+   · 대문 배너는 body.pf-home 한정, 예고 페이지는 body.pf-extra 한정 → 기존 대문 규칙·1~8호 상세에는 영향 0.
+   · 글자 크기는 전부 px 고정(인앱 글꼴 배율 방어 규칙과 동일), 360px·130% 확대에서 줄바꿈으로 대응. */
+
+/* ----- 대문: 분류 칩 3×2 바로 아래 '업뎃 소식' 배너 (알쓸신잡 예고로 이동) ----- */
+body.pf-home .pf-update-banner{
+  display:flex;align-items:center;gap:8px;min-height:48px;
+  margin:0 0 18px;padding:6px 14px 6px 8px;
+  background:#FCF6E2;border:1.5px solid var(--pf-dot);border-radius:999px;
+  text-decoration:none;color:var(--navy);-webkit-tap-highlight-color:transparent;
+  box-shadow:0 1px 3px rgba(31,42,68,.04);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+body.pf-home .pf-update-banner:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+body.pf-home .pf-update-banner:active{transform:translateY(1px)}
+body.pf-home .pf-update-pill{
+  flex:none;display:inline-flex;align-items:center;min-height:26px;padding:0 11px;
+  border-radius:999px;background:var(--pf-dot);color:#fff;
+  font-size:11px;font-weight:800;line-height:1.2;letter-spacing:.02em;white-space:nowrap;
+}
+body.pf-home .pf-update-text{
+  flex:1;min-width:0;font-size:13px;font-weight:800;line-height:1.35;letter-spacing:-.02em;
+  color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;
+}
+body.pf-home .pf-update-arrow{
+  flex:none;display:inline-flex;align-items:center;font-size:17px;font-weight:800;line-height:1;
+  color:var(--pf-dot);
+}
+@media (min-width:840px){
+  body.pf-home .pf-update-banner{gap:10px;min-height:52px;margin:0 0 20px;padding:6px 20px 6px 9px}
+  body.pf-home .pf-update-pill{min-height:28px;padding:0 13px;font-size:12px}
+  body.pf-home .pf-update-text{font-size:14.5px}
+  body.pf-home .pf-update-arrow{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  body.pf-home .pf-update-banner{transition:none}
+}
+
+/* ----- /portfolio/extra/ (알쓸신잡) 예고 페이지 — body.pf-extra 한정 ----- */
+body.pf-extra{
+  --pf-cream:#FAF6EC;
+  --pf-strip:#EFEADF;
+  --pf-dot:#D06A5D;
+  --pfe-bg:#F7F4EC;
+  --pfe-line:#E4DFD2;
+  --pfe-pill-line:#DCD6C7;
+  background:var(--pfe-bg);
+  min-height:100vh;
+  color:var(--navy);
+}
+body.pf-extra .pfe-top{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+body.pf-extra .pfe-top-inner{
+  max-width:680px;margin:0 auto;min-height:56px;padding:6px 14px;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
+}
+body.pf-extra .pfe-back{
+  justify-self:start;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 6px;
+  border-radius:999px;text-decoration:none;color:var(--navy);
+  font-size:13.5px;font-weight:800;line-height:1.25;letter-spacing:-.02em;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+body.pf-extra .pfe-back-ico{font-size:15px;line-height:1}
+body.pf-extra .pfe-top-title{
+  justify-self:center;min-width:0;
+  font-size:19px;font-weight:800;line-height:1.25;letter-spacing:-.05em;color:var(--navy);white-space:nowrap;
+}
+body.pf-extra .pfe-badge{
+  justify-self:end;display:inline-flex;align-items:center;min-height:28px;padding:0 12px;
+  border-radius:999px;background:var(--pf-cream);border:1px solid var(--pfe-pill-line);
+  color:var(--pf-dot);font-size:11.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;
+}
+body.pf-extra .pfe-main{max-width:680px;margin:0 auto;padding:18px 16px 12px;min-width:0}
+body.pf-extra .pfe-head{min-width:0;margin:0 0 14px}
+body.pf-extra .pfe-eyebrow{
+  margin:0 0 5px;font-size:11px;font-weight:800;line-height:1.4;letter-spacing:1.2px;
+  color:var(--pf-dot);word-break:keep-all;
+}
+body.pf-extra .pfe-title{
+  margin:0 0 4px;font-size:19px;font-weight:800;line-height:1.32;letter-spacing:-.045em;
+  color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;
+}
+body.pf-extra .pfe-sub{
+  margin:0;font-size:13px;font-weight:700;line-height:1.5;letter-spacing:-.02em;
+  color:var(--navy-2);word-break:keep-all;overflow-wrap:anywhere;
+}
+body.pf-extra .pfe-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px;padding:0}
+body.pf-extra .pfe-chip{
+  flex:1 1 auto;min-width:0;min-height:42px;max-width:100%;
+  display:inline-flex;align-items:center;justify-content:center;padding:0 10px;
+  border-radius:999px;background:var(--white);border:1px solid var(--pfe-pill-line);color:var(--navy);
+  font-size:12.5px;font-weight:800;line-height:1.25;letter-spacing:-.03em;text-align:center;
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+body.pf-extra .pfe-chip.is-active{background:var(--navy);border-color:var(--navy);color:#fff}
+body.pf-extra .pfe-list{display:flex;flex-direction:column;gap:12px}
+body.pf-extra .pfe-card{
+  min-width:0;padding:15px 16px;background:var(--white);
+  border:1px solid var(--pfe-line);border-radius:16px;
+  box-shadow:0 1px 3px rgba(31,42,68,.04);
+}
+body.pf-extra .pfe-card[hidden]{display:none !important}
+body.pf-extra .pfe-card-top{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0}
+body.pf-extra .pfe-tag{
+  flex:none;display:inline-flex;align-items:center;min-height:22px;padding:0 10px;
+  border-radius:999px;font-size:11px;font-weight:800;line-height:1.25;letter-spacing:-.01em;white-space:nowrap;
+}
+body.pf-extra .pfe-tag--alssul{background:#FCF6E2;color:#8C6916}
+body.pf-extra .pfe-tag--job{background:#EBF2FC;color:#1E4096}
+body.pf-extra .pfe-kind{
+  flex:0 1 auto;min-width:0;font-size:12.5px;font-weight:700;line-height:1.4;letter-spacing:-.02em;
+  color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere;
+}
+body.pf-extra .pfe-soon{
+  flex:none;margin-left:auto;font-size:11.5px;font-weight:800;line-height:1.3;
+  letter-spacing:-.01em;color:var(--pf-dot);white-space:nowrap;
+}
+body.pf-extra .pfe-card-title{
+  margin:8px 0 0;font-size:16px;font-weight:800;line-height:1.38;letter-spacing:-.035em;
+  color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;
+}
+body.pf-extra .pfe-card-desc{
+  margin:5px 0 0;font-size:12.5px;font-weight:500;line-height:1.6;letter-spacing:-.02em;
+  color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;
+}
+body.pf-extra .pfe-card-note{
+  margin:12px 0 0;font-size:11.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em;
+  color:var(--pf-dot);word-break:keep-all;overflow-wrap:anywhere;
+}
+body.pf-extra .pfe-empty{margin:8px 0 0;padding:18px 0;text-align:center;font-size:12.5px;color:var(--ink-3)}
+body.pf-extra .pfe-foot{
+  max-width:680px;margin:10px auto 0;padding:16px 16px calc(28px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);
+}
+body.pf-extra .pfe-foot-brand{
+  display:flex;align-items:center;gap:8px;margin:0 0 5px;min-width:0;
+  font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.55;
+  color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;
+}
+body.pf-extra .pfe-foot-brand>span{flex:1;min-width:0}
+body.pf-extra .pfe-foot-logo{flex:none;display:block;width:24px;height:24px;border-radius:7px}
+body.pf-extra .pfe-foot .brand-dot{color:var(--pf-dot)}
+body.pf-extra .pfe-foot-desc{
+  margin:0 0 8px;font-size:11.5px;font-weight:500;line-height:1.65;color:var(--ink-2);word-break:keep-all;
+}
+body.pf-extra .pfe-foot-copy{margin:0;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
+@media (min-width:600px){
+  body.pf-extra .pfe-top-inner{min-height:62px;padding:6px 20px}
+  body.pf-extra .pfe-main{padding:24px 20px 16px}
+  body.pf-extra .pfe-title{font-size:23px}
+  body.pf-extra .pfe-sub{font-size:14px}
+  body.pf-extra .pfe-chip{min-height:44px;padding:0 14px;font-size:13px}
+  body.pf-extra .pfe-list{gap:14px}
+  body.pf-extra .pfe-card{padding:18px 20px}
+  body.pf-extra .pfe-card-title{font-size:18px}
+  body.pf-extra .pfe-card-desc{font-size:13.5px}
+  body.pf-extra .pfe-card-note{font-size:12.5px}
+  body.pf-extra .pfe-foot{padding:20px 20px 34px}
+}
