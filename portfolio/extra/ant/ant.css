@@ -1,0 +1,349 @@
+/* ===== 나·루터 알쓸신잡 1편 · 비에 떠내려간 개미, 콩이 (/portfolio/extra/ant/) — 2026-12-28 =====
+   · 올리브 그린 시그니처(#6B7F4A · #7F945B · 틴트 #F1F3EA · 허니 골드 #E7BE60 · 코랄 #D06A5D 5% 미만)
+   · 배경 한지 크림 #FBF9F2 / 본문 잉크 #242C22 / 보조 #586054 / 구분선 #D4DBC8
+   · 360px 최우선 · 130% 글꼴 확대 방어(고정 px 글자 + 줄바꿈 허용, rem/em font-size 0건)
+   · 기존 /portfolio/portfolio.css · /portfolio/golden-buttons.* 는 손대지 않고 이 파일에서만 이 페이지를 꾸민다. */
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+body.ant-page{
+  --ant-cream:#FBF9F2;
+  --ant-olive:#6B7F4A;
+  --ant-olive-2:#7F945B;
+  --ant-olive-ink:#3D4C27;
+  --ant-tint:#F1F3EA;
+  --ant-tint-line:#D9E0CC;
+  --ant-gold:#E7BE60;
+  --ant-gold-tint:#FDF6E1;
+  --ant-gold-line:#EEDFB2;
+  --ant-coral:#D06A5D;
+  --ant-ink:#242C22;
+  --ant-ink-2:#586054;
+  --ant-line:#D4DBC8;
+  --ant-white:#FFFFFF;
+  margin:0;
+  background:var(--ant-cream);
+  color:var(--ant-ink);
+  min-height:100vh;
+  font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+body.ant-page :focus-visible{outline:2px solid var(--ant-olive);outline-offset:2px;border-radius:8px}
+
+/* ---------- 상단 바 (sticky · #6B7F4A) ---------- */
+.ant-top{
+  position:sticky;top:0;z-index:40;
+  background:var(--ant-olive);
+  border-bottom:1px solid rgba(255,255,255,.14);
+}
+.ant-top-inner{
+  max-width:680px;margin:0 auto;min-height:54px;padding:5px 10px;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;
+}
+.ant-back{
+  justify-self:start;display:inline-flex;align-items:center;gap:4px;
+  min-height:44px;padding:0 6px;border-radius:999px;
+  text-decoration:none;color:#fff;font-size:13px;font-weight:800;line-height:1.25;letter-spacing:-.02em;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.ant-back-ico{font-size:15px;line-height:1}
+.ant-brand{
+  justify-self:center;display:inline-flex;align-items:center;gap:5px;min-width:0;
+  min-height:44px;padding:0 4px;text-decoration:none;color:#fff;
+  -webkit-tap-highlight-color:transparent;
+}
+.ant-brand-logo{flex:none;display:block;width:24px;height:24px;border-radius:7px}
+.ant-brand-name{font-size:15px;font-weight:800;line-height:1.2;letter-spacing:-.04em;white-space:nowrap}
+.ant-brand-dot{color:var(--ant-gold)}
+.ant-brand-sub{
+  font-size:12px;font-weight:800;line-height:1.2;letter-spacing:-.02em;
+  color:#F2E4B8;white-space:nowrap;
+}
+.ant-badge{
+  justify-self:end;display:inline-flex;align-items:center;min-height:27px;padding:0 10px;
+  border-radius:999px;background:var(--ant-cream);color:var(--ant-olive-ink);
+  font-size:11.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;
+}
+
+/* ---------- 히어로 (올리브 그린) ---------- */
+.ant-hero{
+  position:relative;overflow:hidden;
+  background:var(--ant-olive);
+  border-radius:0 0 22px 22px;
+}
+.ant-hero::before{
+  content:"";position:absolute;right:-58px;top:-46px;width:190px;height:190px;border-radius:50%;
+  border:22px solid rgba(231,190,96,.16);pointer-events:none;
+}
+.ant-hero::after{
+  content:"";position:absolute;left:-42px;bottom:-64px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 70%);pointer-events:none;
+}
+.ant-hero-inner{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:12px 16px 24px;min-width:0}
+.ant-hero-face{
+  display:block;width:62px;height:62px;border-radius:50%;object-fit:cover;
+  border:3px solid var(--ant-gold);background:#fff;box-shadow:0 2px 8px rgba(24,32,14,.22);
+  margin:0 0 10px;
+}
+.ant-hero-eyebrow{
+  margin:0 0 3px;font-size:11.5px;font-weight:800;line-height:1.4;letter-spacing:.02em;
+  color:rgba(255,255,255,.82);word-break:keep-all;
+}
+.ant-hero-sub{
+  margin:0 0 9px;font-size:13px;font-weight:800;line-height:1.45;letter-spacing:-.015em;
+  color:#F3E3B1;word-break:keep-all;
+}
+.ant-hero-title{
+  margin:0;font-size:26px;font-weight:800;line-height:1.34;letter-spacing:-.045em;
+  color:#fff;word-break:keep-all;text-wrap:pretty;
+}
+
+/* ---------- 본문 컨테이너 ---------- */
+.ant-main{max-width:680px;margin:0 auto;padding:0 14px 18px;min-width:0}
+
+/* ---------- 도입부 인용 카드 ---------- */
+.ant-lead{
+  margin:14px 0 0;padding:14px 14px;min-width:0;
+  background:var(--ant-white);border:1px solid var(--ant-line);border-left:4px solid var(--ant-olive);
+  border-radius:14px;box-shadow:0 1px 3px rgba(36,44,34,.05);
+}
+.ant-lead p{margin:0;font-size:14px;font-weight:600;line-height:1.68;letter-spacing:-.02em;color:var(--ant-ink)}
+.ant-lead p + p{margin-top:5px}
+.ant-lead .ant-lead-q{font-weight:800;color:var(--ant-olive-ink)}
+
+/* ---------- 섹션 머리 ---------- */
+.ant-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px;min-width:0}
+.ant-sec-title{
+  display:flex;align-items:center;gap:7px;min-width:0;margin:0;
+  font-size:17px;font-weight:800;line-height:1.35;letter-spacing:-.035em;color:var(--ant-ink);word-break:keep-all;
+}
+.ant-sec-title::before{content:"";flex:none;display:block;width:5px;height:16px;border-radius:3px;background:var(--ant-olive)}
+.ant-page-count{
+  flex:none;display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;
+  background:var(--ant-tint);color:var(--ant-olive-ink);
+  font-size:12px;font-weight:800;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+
+/* ---------- 만화 뷰어(캐러셀) ---------- */
+.ant-comic{margin:20px 0 0;min-width:0}
+.ant-viewer{
+  overflow:hidden;border:1px solid var(--ant-line);border-radius:18px;background:var(--ant-white);
+  box-shadow:0 2px 8px rgba(36,44,34,.06);
+}
+.ant-track{
+  display:flex;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+  touch-action:pan-x pan-y;
+}
+.ant-track::-webkit-scrollbar{display:none}
+.ant-slide{
+  flex:0 0 100%;min-width:100%;margin:0;padding:0;
+  scroll-snap-align:center;scroll-snap-stop:always;
+  background:var(--ant-white);
+}
+.ant-slide img{
+  display:block;width:100%;height:auto;aspect-ratio:760/796;object-fit:contain;background:var(--ant-white);
+  user-select:none;-webkit-user-drag:none;
+}
+.ant-ctrl{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;
+  min-height:58px;padding:6px 8px;background:var(--ant-olive);
+}
+.ant-nav{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:74px;padding:0 10px;
+  border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;
+  font-family:inherit;font-size:13px;font-weight:800;line-height:1.2;letter-spacing:-.02em;white-space:nowrap;
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:background .18s ease,opacity .18s ease;
+}
+.ant-nav:active{background:rgba(255,255,255,.28)}
+.ant-nav[disabled]{opacity:.36;cursor:default}
+.ant-dots{display:flex;align-items:center;justify-content:center;gap:0;min-width:0}
+.ant-dot{
+  display:inline-flex;align-items:center;justify-content:center;width:30px;height:44px;padding:0;
+  border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.ant-dot::before{
+  content:"";display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);
+  transition:width .2s ease,background .2s ease;
+}
+.ant-dot.is-active::before{width:22px;border-radius:999px;background:var(--ant-gold)}
+
+/* ---------- 아빠가 들려주는 배너 (밝은 올리브 틴트) ---------- */
+.ant-dad{
+  display:flex;align-items:center;gap:12px;min-width:0;margin:18px 0 0;padding:11px 13px;
+  background:var(--ant-tint);border:1px solid var(--ant-tint-line);border-radius:16px;
+}
+.ant-dad-face{
+  flex:none;display:block;width:52px;height:52px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--ant-gold);background:#fff;
+}
+.ant-dad-body{min-width:0}
+.ant-dad-k{margin:0;font-size:14px;font-weight:800;line-height:1.4;letter-spacing:-.03em;color:var(--ant-olive-ink);word-break:keep-all}
+.ant-dad-t{margin:2px 0 0;font-size:12.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:var(--ant-ink-2);word-break:keep-all}
+
+/* ---------- 흰 카드 공통 (상단 얇은 올리브 바) ---------- */
+.ant-card{
+  margin:16px 0 0;min-width:0;overflow:hidden;
+  background:var(--ant-white);border:1px solid var(--ant-line);border-top:5px solid var(--ant-olive);
+  border-radius:16px;box-shadow:0 1px 3px rgba(36,44,34,.05);
+  padding:13px 14px 15px;
+}
+
+/* 핵심 답변 카드 */
+.ant-answer-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+.ant-answer-quote{
+  margin:0;min-width:0;
+  font-size:15px;font-weight:800;line-height:1.56;letter-spacing:-.03em;color:var(--ant-ink);word-break:keep-all;
+}
+.ant-answer-quote strong{color:var(--ant-olive-ink);font-weight:800}
+.ant-sniff{flex:none;width:112px;max-width:112px;margin:0;text-align:center}
+.ant-sniff-frame{
+  display:block;padding:3px;border:1.5px solid var(--ant-gold);border-radius:12px;background:#fff;
+  box-shadow:0 1px 3px rgba(36,44,34,.08);
+}
+.ant-sniff-frame img{display:block;width:100%;height:auto;aspect-ratio:232/122;object-fit:cover;border-radius:9px}
+.ant-sniff figcaption{margin:4px 0 0;font-size:10.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--ant-ink-2);white-space:nowrap}
+.ant-sep{border:0;border-top:2px dotted #C3CDB4;margin:12px 0 10px}
+.ant-answer-body p{margin:0;font-size:13.5px;font-weight:500;line-height:1.74;letter-spacing:-.02em;color:var(--ant-ink);word-break:keep-all}
+.ant-answer-body p + p{margin-top:6px}
+.ant-answer-body b{font-weight:800;color:var(--ant-olive-ink)}
+.ant-h2-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 예외 콜아웃 (허니 틴트) */
+.ant-except{
+  display:flex;align-items:flex-start;gap:10px;min-width:0;margin:16px 0 0;padding:13px 13px 14px;
+  background:var(--ant-gold-tint);border:1px solid var(--ant-gold-line);border-radius:16px;
+}
+.ant-except-badge{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;background:var(--ant-olive);color:#fff;
+  font-size:15px;font-weight:900;line-height:1;margin-top:1px;
+}
+.ant-except-body{min-width:0}
+.ant-except-body h2{margin:0;font-size:15px;font-weight:800;line-height:1.42;letter-spacing:-.03em;color:var(--ant-ink);word-break:keep-all}
+.ant-except-body p{margin:6px 0 0;font-size:13px;font-weight:500;line-height:1.7;letter-spacing:-.02em;color:#3E4638;word-break:keep-all}
+.ant-except-body b{font-weight:800;color:#7A5A12}
+
+/* 요약 띠 */
+.ant-remember{
+  margin:16px 0 0;padding:11px 12px;border-radius:12px;text-align:center;
+  background:var(--ant-tint);border:1px dashed #BCC8AA;
+  font-size:13.5px;font-weight:800;line-height:1.5;letter-spacing:-.02em;color:var(--ant-olive-ink);word-break:keep-all;
+}
+
+/* 개미 박사님 실험 카드 */
+.ant-prof-title{margin:1px 0 0;font-size:16px;font-weight:800;line-height:1.42;letter-spacing:-.035em;color:var(--ant-ink);word-break:keep-all}
+.ant-prof-desc{margin:6px 0 12px;font-size:13px;font-weight:500;line-height:1.7;letter-spacing:-.02em;color:var(--ant-ink);word-break:keep-all}
+.ant-prof-desc b{font-weight:800;color:var(--ant-olive-ink)}
+.ant-prof-img{
+  display:block;width:100%;height:auto;aspect-ratio:1400/788;object-fit:cover;
+  border:1px solid var(--ant-line);border-radius:12px;background:var(--ant-cream);
+}
+.ant-legend{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ant-legend li{
+  display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-width:0;
+  padding:8px 10px;border-radius:10px;background:var(--ant-cream);border:1px solid #E4E9DA;
+}
+.ant-legend-name{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:12.5px;font-weight:800;line-height:1.4;letter-spacing:-.02em;color:var(--ant-ink);word-break:keep-all}
+.ant-legend-dot{flex:none;display:block;width:10px;height:10px;border-radius:50%}
+.ant-legend-val{flex:none;font-size:12.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:var(--ant-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ant-legend-res{margin-left:auto;font-size:11.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:var(--ant-ink-2);word-break:keep-all}
+.ant-legend li.is-orig .ant-legend-dot{background:#6B7F4A}
+.ant-legend li.is-long .ant-legend-dot{background:#E7BE60}
+.ant-legend li.is-short .ant-legend-dot{background:#D06A5D}
+.ant-legend li.is-orig .ant-legend-res{color:#4A5C30}
+.ant-legend li.is-long .ant-legend-res{color:#8A6A1C}
+.ant-legend li.is-short .ant-legend-res{color:#9E4A40}
+
+/* 따뜻한 마무리 카드 */
+.ant-warm{
+  margin:18px 0 0;padding:20px 16px 18px;text-align:center;min-width:0;
+  background:var(--ant-tint);border:1px solid var(--ant-tint-line);border-radius:18px;
+}
+.ant-warm-face{
+  display:block;width:104px;height:104px;margin:0 auto 12px;border-radius:50%;object-fit:cover;
+  border:3px solid var(--ant-gold);background:#fff;box-shadow:0 0 0 5px rgba(231,190,96,.24);
+}
+.ant-warm p{margin:0;font-size:13.5px;font-weight:600;line-height:1.8;letter-spacing:-.015em;color:#3A4334;word-break:keep-all}
+.ant-warm p + p{margin-top:8px}
+
+/* ---------- 반응 3종(황금 단추 V2) — 알쓸신잡 올리브 톤으로만 바꿔 얹는다 ---------- */
+.ant-page .gb-bar{
+  --gb-cream:#FBF9F2;
+  --gb-sel:#E4EAD7;
+  --gb-navy:#2E3A20;
+  --gb-line:#D4DBC8;
+  --gb-gold:#E7BE60;
+  --gb-coral:#D06A5D;
+  background:var(--ant-tint);
+  border-color:var(--ant-tint-line);
+  margin:18px 0 0;
+  padding:14px 10px 10px;
+}
+.ant-page .gb-card[aria-pressed="true"]{border-color:#6B7F4A}
+.ant-page .gb-tick{background:#6B7F4A}
+.ant-page .gb-sound-input:checked + .gb-sound-track{background:#6B7F4A}
+.ant-page .gb-sound-input:checked ~ .gb-sound-text{color:#3E4F2A}
+.ant-page .gb-title{color:#33411F}
+.ant-page .gb-count,.ant-page .gb-label{color:#2E3A20}
+.ant-page .gb-msg{color:#5F6853}
+.ant-page .gb-card[aria-pressed="true"] .gb-msg{color:#33411F}
+.ant-page .gb-plus{color:#8C6524}
+.ant-page .gb-bar .gb-note{color:#5F6853}
+
+/* ---------- 푸터 박스 (#F1F3EA) ---------- */
+.ant-foot{
+  margin:16px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom));min-width:0;
+  background:var(--ant-tint);border:1px solid var(--ant-tint-line);border-radius:16px;text-align:center;
+}
+.ant-foot-brand{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0 0 4px;min-width:0;
+  font-size:13px;font-weight:800;line-height:1.5;letter-spacing:-.02em;color:var(--ant-olive-ink);word-break:keep-all;
+}
+.ant-foot-logo{flex:none;display:block;width:22px;height:22px;border-radius:6px}
+.ant-foot-src{margin:0;font-size:11.5px;font-weight:600;line-height:1.6;letter-spacing:-.01em;color:var(--ant-ink-2);word-break:keep-all}
+.ant-foot-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin:12px 0 0;padding:0 18px;
+  border-radius:999px;background:var(--ant-olive);color:#fff;text-decoration:none;
+  font-size:13.5px;font-weight:800;line-height:1.2;letter-spacing:-.02em;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.ant-foot-btn:active{background:#5E7140}
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width:600px){
+  .ant-top-inner{min-height:60px;padding:6px 18px}
+  .ant-hero-inner{padding:18px 22px 30px}
+  .ant-hero-face{width:72px;height:72px}
+  .ant-hero-title{font-size:34px}
+  .ant-main{padding:0 20px 22px}
+  .ant-lead{padding:18px 18px}
+  .ant-lead p{font-size:15px}
+  .ant-sec-title{font-size:20px}
+  .ant-card{padding:18px 18px 18px}
+  .ant-answer-quote{font-size:17px}
+  .ant-sniff{width:132px;max-width:132px}
+  .ant-answer-body p{font-size:14.5px}
+  .ant-prof-title{font-size:18px}
+  .ant-prof-desc{font-size:14px}
+  .ant-warm-face{width:120px;height:120px}
+  .ant-warm p{font-size:14.5px}
+  .ant-page .gb-bar{padding:16px 14px 12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ant-dot::before,.ant-nav{transition:none}
+  .ant-track{scroll-behavior:auto}
+}
+
+/* 130% 글꼴 확대 방어 — 글자가 커져도 칸 안에서 줄바꿈되고 높이를 밀어내도록 */
+@media (max-width:599px){
+  .ant-lead p,.ant-answer-quote,.ant-answer-body p,.ant-except-body p,.ant-prof-desc,.ant-warm p{overflow-wrap:anywhere}
+  .ant-legend li{padding:8px 9px}
+}
