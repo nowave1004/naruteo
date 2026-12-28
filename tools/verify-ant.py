@@ -583,7 +583,7 @@ def main():
                     pg.evaluate(CAROUSEL_JS, [{'btn': 'next', 'wait': 650}, {'btn': 'next', 'wait': 650}, {'btn': 'next', 'wait': 650}, {'btn': 'next', 'wait': 650}, {'btn': 'next', 'wait': 650}])
                     pg.wait_for_timeout(500)
                     # 로컬 검증용(로컬 서버)에서도 라이브 파일명 안 건드리게 분기
-                    pg.evaluate("document.getElementById('antViewer').scrollIntoView({block:'start'}); window.scrollBy(0,-62);")
+                    pg.evaluate("const hd=document.querySelector('.ant-sec-head'); const tb=document.querySelector('.ant-top'); window.scrollTo(0, hd.getBoundingClientRect().top + window.scrollY - (tb.getBoundingClientRect().height + 8));")
                     pg.wait_for_timeout(500)
                     pg.screenshot(path=cut6_p)
                     pg.evaluate('window.scrollTo(0, document.documentElement.scrollHeight)')
